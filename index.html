@@ -209,10 +209,176 @@
             #tab-rekap.container.active, #tab-log.container.active, #tab-admin.container.active, #tab-peraturan.container.active { max-width: 1200px !important; }
             .nav-tabs { max-width: 1200px !important; }
         }
-        .header-brand { background: #f8fafc; padding: 12px 15px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .header-brand { background: #f8fafc; padding: 14px 15px; text-align: center; border-bottom: 1px solid #e2e8f0; }
         .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; }
         .logo-text { font-size: 12px; font-weight: 700; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; }
         h1 { font-size: 17px; color: #1e293b; font-weight: 800; text-transform: uppercase; }
+
+        /* --- STYLING TOOLBAR JADWAL BULANAN (ELEGAN & PROFESIONAL) --- */
+        .jadwal-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .jadwal-search-group {
+            flex: 1 1 260px;
+            position: relative;
+        }
+
+        .jadwal-search-group .search-input {
+            padding-left: 36px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 13px;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+
+        .jadwal-search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .jadwal-month-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 0 1 auto;
+            flex-wrap: wrap;
+        }
+
+        .month-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+        .month-pill-current {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        .month-pill-past {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .month-pill-future {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .month-select-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            min-width: 205px;
+        }
+
+        .month-select-icon {
+            position: absolute;
+            left: 12px;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .month-select-elegant {
+            width: 100%;
+            height: 40px;
+            padding: 0 36px 0 36px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        .month-select-elegant:hover {
+            border-color: #93c5fd;
+            background-color: #f8fafc;
+        }
+
+        .month-select-elegant:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background-color: #ffffff;
+        }
+
+        .btn-refresh-jadwal {
+            height: 40px;
+            width: 40px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            flex-shrink: 0;
+        }
+
+        .btn-refresh-jadwal:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        @media screen and (max-width: 640px) {
+            .jadwal-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .jadwal-search-group {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .jadwal-month-control {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .month-select-wrapper {
+                flex: 1;
+                min-width: 0;
+            }
+        }
 
         .clock-box { background: #eff6ff; padding: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #1d4ed8; border-bottom: 1px solid #dbeafe; }
         .wifi-info-box { background: #f0fdf4; color: #15803d; padding: 8px; font-size: 13px; font-weight: 600; text-align: center; border-bottom: 1px solid #dcfce7; }
@@ -482,6 +648,7 @@
 
         .badge-shift { display: inline-block; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 8px; text-align: center; min-width: 32px; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
         .shift-s1, .shift-s2, .shift-s3 { background-color: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .shift-m { background-color: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
         .shift-off { background-color: #fef2f2; color: #b91c1c; border-color: #fecaca; }
         .shift-cuti, .shift-tlt { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
         .shift-wfh { background-color: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
@@ -610,8 +777,32 @@
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1 id="judulBulanHeader">JADWAL BULANAN</h1>
     </div>
-    <div class="search-box-wrapper">
-        <input type="text" id="searchNamaJadwal" class="search-input" placeholder="🔍 Cari nama staff ..." onkeyup="filterTabelJadwal()">
+    <div class="jadwal-toolbar">
+        <div class="jadwal-search-group">
+            <span class="jadwal-search-icon">🔍</span>
+            <input type="text" id="searchNamaJadwal" class="search-input" placeholder="Cari nama staff..." onkeyup="filterTabelJadwal()">
+        </div>
+        <div class="jadwal-month-control">
+            <span id="badgeStatusBulan" class="month-pill-badge month-pill-current">● Bulan Berjalan</span>
+            <div class="month-select-wrapper">
+                <span class="month-select-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </span>
+                <select id="selectBulanJadwal" class="month-select-elegant" onchange="gantiBulanJadwal(this.value)" title="Pilih Periode Jadwal (-1 Bulan s/d +3 Bulan)">
+                </select>
+            </div>
+            <button type="button" class="btn-refresh-jadwal" onclick="muatUlangJadwalAktif()" title="Segarkan data jadwal bulan terpilih">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+            </button>
+        </div>
     </div>
     <div class="rekap-wrapper">
         <div id="rekapContent" class="loading-rekap">🔒 Silakan login terlebih dahulu untuk melihat jadwal bulanan.</div>
@@ -739,7 +930,93 @@
     const currentDate = new Date();
     const bulanBerjalan = namaBulanArr[currentDate.getMonth()] + " " + currentDate.getFullYear();
 
-    document.getElementById("judulBulanHeader").innerText = "JADWAL " + bulanBerjalan.toUpperCase();
+    let bulanJadwalTerpilih = bulanBerjalan;
+    window.cacheJadwalBulanan = {};
+    window.daftarBulanServer = null;
+
+    function buatDaftarRentangBulanDefault() {
+        const list = [];
+        for (let offset = -1; offset <= 3; offset++) {
+            const d = new Date(currentDate.getFullYear(), currentDate.getMonth() + offset, 1);
+            const label = namaBulanArr[d.getMonth()] + " " + d.getFullYear();
+            list.push({
+                nama: label,
+                offset: offset,
+                isBerjalan: offset === 0
+            });
+        }
+        return list;
+    }
+
+    function renderDropdownBulanJadwal(daftarBulan, bulanAktif) {
+        const selectEl = document.getElementById("selectBulanJadwal");
+        if (!selectEl) return;
+
+        const sumberList = (Array.isArray(daftarBulan) && daftarBulan.length > 0)
+            ? daftarBulan
+            : buatDaftarRentangBulanDefault();
+
+        selectEl.innerHTML = "";
+        sumberList.forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item.nama;
+            let suffix = "";
+            if (item.offset === 0) suffix = " (Bulan Ini)";
+            else if (item.offset === -1) suffix = " (Bulan Lalu)";
+            opt.textContent = item.nama + suffix;
+            if (item.nama === bulanAktif) opt.selected = true;
+            selectEl.appendChild(opt);
+        });
+
+        updateHeaderDanBadgeBulan(bulanAktif, sumberList);
+    }
+
+    function updateHeaderDanBadgeBulan(namaBulan, sumberList) {
+        const headerEl = document.getElementById("judulBulanHeader");
+        if (headerEl) {
+            headerEl.innerText = "JADWAL " + String(namaBulan || bulanBerjalan).toUpperCase();
+        }
+
+        const badgeEl = document.getElementById("badgeStatusBulan");
+        if (!badgeEl) return;
+
+        const listRef = sumberList || window.daftarBulanServer || buatDaftarRentangBulanDefault();
+        const found = listRef.find(b => b.nama === namaBulan);
+        const offset = found ? found.offset : 0;
+
+        badgeEl.className = "month-pill-badge ";
+        if (offset === 0) {
+            badgeEl.className += "month-pill-current";
+            badgeEl.innerText = "● Bulan Berjalan";
+        } else if (offset < 0) {
+            badgeEl.className += "month-pill-past";
+            badgeEl.innerText = "◀ 1 Bulan Lalu";
+        } else {
+            badgeEl.className += "month-pill-future";
+            badgeEl.innerText = "▶ Jadwal Mendatang";
+        }
+    }
+
+    function gantiBulanJadwal(bulanBaru) {
+        if (!bulanBaru || bulanBaru === bulanJadwalTerpilih) return;
+        bulanJadwalTerpilih = bulanBaru;
+        updateHeaderDanBadgeBulan(bulanJadwalTerpilih);
+
+        if (window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
+            renderTabelJadwalDariData(window.cacheJadwalBulanan[bulanJadwalTerpilih]);
+            filterTabelJadwal();
+            return;
+        }
+
+        loadRekapBulanan(1, bulanJadwalTerpilih);
+    }
+
+    function muatUlangJadwalAktif() {
+        delete window.cacheJadwalBulanan[bulanJadwalTerpilih];
+        loadRekapBulanan(1, bulanJadwalTerpilih);
+    }
+
+    renderDropdownBulanJadwal(null, bulanJadwalTerpilih);
 
     // Hanya 4 user ini yang berhak sebagai Admin Khusus Staff (bisa lihat foto selfie & update IP Wi-Fi)
     const DAFTAR_ADMIN_KHUSUS_STAFF = [
@@ -882,8 +1159,8 @@
             document.getElementById('tab-rekap').classList.add('active');
             if (!isUserLoggedIn()) {
                 document.getElementById('rekapContent').innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
-            } else if (!window.loadedJadwal) {
-                loadRekapBulanan();
+            } else if (!window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
+                loadRekapBulanan(1, bulanJadwalTerpilih);
             }
         } else if(tabName === 'log') {
             document.getElementById('tab-log').classList.add('active');
@@ -1002,7 +1279,7 @@
         localStorage.removeItem("adminLoggedIn");
         localStorage.removeItem("adminNama");
         localStorage.removeItem("adminUsername");
-        window.loadedJadwal = false;
+        window.cacheJadwalBulanan = {};
         
         document.getElementById("authOverlay").style.display = "block";
         document.getElementById("adminContentBody").style.display = "none";
@@ -1088,18 +1365,131 @@
         });
     }
 
-    function loadRekapBulanan(retries = 1) {
+    function renderTabelJadwalDariData(rows) {
+        const container = document.getElementById('rekapContent');
+        if (!container) return;
+
+        if (!rows || rows.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:25px; color:#64748b;">Data jadwal kosong.</div>';
+            return;
+        }
+
+        let html = '<table class="rekap-table" id="tabelJadwal">';
+        let counterNo = 1;
+        
+        rows.forEach((row, rowIndex) => {
+            if(rowIndex === 0 && (!row[1] || row[1] === "")) return;
+
+            let textKolomB = row[1] !== null ? String(row[1]).trim() : '';
+            let isBarisKhusus = textKolomB.includes("Daftar absen harian") || textKolomB.includes("Total Staff yang Online");
+            let isBarisKosong = (rowIndex > 1 && textKolomB === '' && !isBarisKhusus);
+
+            if (isBarisKosong) {
+                html += '<tr style="height: 6px; line-height: 0; font-size: 0px;">';
+            } else {
+                html += '<tr>';
+            }
+
+            if (rowIndex === 0 || rowIndex === 1) {
+                let tag = 'th';
+                let noHeader = rowIndex === 0 ? 'No' : '';
+                html += `<${tag}>${noHeader}</${tag}>`;
+            } else {
+                let tag = 'td';
+                let namaStaffCell = textKolomB;
+                let nomorUrut = '';
+                
+                if (namaStaffCell !== '' && counterNo <= 45 && !isBarisKhusus) {
+                    nomorUrut = counterNo;
+                    counterNo++;
+                }
+                let noUrutFinal = isBarisKhusus ? '' : nomorUrut;
+                let extraStyleNo = isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px;"' : '';
+                html += `<${tag} ${extraStyleNo}><b>${noUrutFinal}</b></${tag}>`;
+            }
+
+            row.forEach((cell, colIndex) => {
+                if (colIndex === 0) return;
+                if (colIndex === row.length - 1) return;
+                let tag = rowIndex === 0 || rowIndex === 1 ? 'th' : 'td';
+                let cellText = cell !== null ? String(cell).trim() : '';
+                
+                if (rowIndex === 0 && colIndex === 1) {
+                    cellText = '<div style="display: flex; align-items: center; justify-content: center; height: 100%;">Nama</div>';
+                }
+                if (rowIndex === 1 && colIndex === 1) {
+                    cellText = "";
+                }
+                    
+                if (tag === 'td' && colIndex === 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
+                    cellText = `<span class="badge-nama-kapsul">${cellText}</span>`;
+                }
+
+                if (rowIndex === 1 && colIndex > 1) {
+                    cellText = formatTanggalHeaderClean(cellText);
+                } else if (cellText.includes && cellText.includes('T') && cellText.includes('Z') && cellText.length > 15) {
+                    let d = new Date(cellText);
+                    if (!isNaN(d.getTime())) cellText = d.getDate();
+                }
+
+                if (tag === 'td' && colIndex > 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
+                    let upperVal = String(cellText).toUpperCase();
+                    let badgeClass = 'badge-shift ';
+                    
+                    const isJmlOn = colIndex === row.length - 2;
+                    const isUangMakan = colIndex === row.length - 1;
+
+                    if (isJmlOn) {
+                        badgeClass += 'badge-jmlon';
+                    } else if (isUangMakan) {
+                        badgeClass += 'badge-uangmakan';
+                        let num = Number(cellText.replace(/[^0-9]/g, ''));
+                        if (!isNaN(num) && num > 0) {
+                            cellText = "Rp " + num.toLocaleString('id-ID');
+                        }
+                    } else if (upperVal.includes('S1') || upperVal.includes('S2') || upperVal.includes('S3')) {
+                        badgeClass += 'shift-s1';
+                    } else if (upperVal === 'M') {
+                        badgeClass += 'shift-m';
+                    } else if (upperVal.includes('OFF') || upperVal.includes('LIBUR') || upperVal === 'L') {
+                        badgeClass += 'shift-off';
+                    } else if (upperVal.includes('CUTI') || upperVal.includes('TLT') || upperVal === 'T' || upperVal.includes('CN')) {
+                        badgeClass += 'shift-cuti';
+                    } else {
+                        badgeClass += 'shift-wfh';
+                    }
+                    cellText = `<span class="${badgeClass}">${cellText}</span>`;
+                }
+
+                let isTotalOnlineRow = textKolomB.includes("Total Staff yang Online");
+                let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
+                
+                if (isTotalOnlineRow && colIndex > 2 && cellText !== '') {
+                    cellText = `<span class="badge-shift shift-s1" style="font-weight: bold;">${cellText}</span>`;
+                }
+
+                html += `<${tag} ${styleBg}>${cellText}</${tag}>`;
+            });
+            html += '</tr>';
+        });            
+        html += '</table>';
+        container.innerHTML = html;
+    }
+
+    function loadRekapBulanan(retries = 1, targetBulan = null) {
         const container = document.getElementById('rekapContent');
         if (!container) return;
         if (!isUserLoggedIn()) {
             container.innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
             return;
         }
-        container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">⏳ Sedang Memuat jadwal bulanan...</div>';
+
+        const bulanDiminta = targetBulan || bulanJadwalTerpilih || bulanBerjalan;
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:#64748b;">⏳ Memuat jadwal <b>${bulanDiminta}</b>...</div>`;
 
         fetch(API, {
             method: "POST",
-            body: JSON.stringify({ action: "getRekapBulanan", bulan: bulanBerjalan })
+            body: JSON.stringify({ action: "getRekapBulanan", bulan: bulanDiminta })
         })
         .then(async r => {
             let text = await r.text();
@@ -1110,121 +1500,29 @@
             }
         })
         .then(res => {
-            if(!res || !res.sukses) {
-                throw new Error(res && res.pesan ? res.pesan : "Gagal memuat rekap.");
+            if (res && Array.isArray(res.daftarBulan) && res.daftarBulan.length > 0) {
+                window.daftarBulanServer = res.daftarBulan;
+                const aktifServer = res.bulanAktif || bulanDiminta;
+                bulanJadwalTerpilih = aktifServer;
+                renderDropdownBulanJadwal(res.daftarBulan, aktifServer);
             }
-            window.loadedJadwal = true;
-            let rows = res.data;
-            if (!rows || rows.length === 0) {
-                container.innerHTML = '<div style="text-align:center; padding:25px; color:#64748b;">Data jadwal kosong.</div>';
+
+            if(!res || !res.sukses) {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:#64748b;">📅 ${res && res.pesan ? res.pesan : "Jadwal untuk bulan ini belum tersedia."}</div>`;
                 return;
             }
 
-            let html = '<table class="rekap-table" id="tabelJadwal">';
-            let counterNo = 1;
-            
-            rows.forEach((row, rowIndex) => {
-                if(rowIndex === 0 && (!row[1] || row[1] === "")) return;
-
-                let textKolomB = row[1] !== null ? String(row[1]).trim() : '';
-                let isBarisKhusus = textKolomB.includes("Daftar absen harian") || textKolomB.includes("Total Staff yang Online");
-                let isBarisKosong = (rowIndex > 1 && textKolomB === '' && !isBarisKhusus);
-
-                if (isBarisKosong) {
-                    html += '<tr style="height: 6px; line-height: 0; font-size: 0px;">';
-                } else {
-                    html += '<tr>';
-                }
-
-                if (rowIndex === 0 || rowIndex === 1) {
-                    let tag = 'th';
-                    let noHeader = rowIndex === 0 ? 'No' : '';
-                    html += `<${tag}>${noHeader}</${tag}>`;
-                } else {
-                    let tag = 'td';
-                    let namaStaffCell = textKolomB;
-                    let nomorUrut = '';
-                    
-                    if (namaStaffCell !== '' && counterNo <= 35 && !isBarisKhusus) {
-                        nomorUrut = counterNo;
-                        counterNo++;
-                    }
-                    let noUrutFinal = isBarisKhusus ? '' : nomorUrut;
-                    let extraStyleNo = isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px;"' : '';
-                    html += `<${tag} ${extraStyleNo}><b>${noUrutFinal}</b></${tag}>`;
-                }
-
-                row.forEach((cell, colIndex) => {
-                    if (colIndex === 0) return;
-                    if (colIndex === row.length - 1) return;
-                    let tag = rowIndex === 0 || rowIndex === 1 ? 'th' : 'td';
-                    let cellText = cell !== null ? String(cell).trim() : '';
-                    
-                    if (rowIndex === 0 && colIndex === 1) {
-                        cellText = '<div style="display: flex; align-items: center; justify-content: center; height: 100%;">Nama</div>';
-                    }
-                    if (rowIndex === 1 && colIndex === 1) {
-                        cellText = "";
-                    }
-                        
-                    if (tag === 'td' && colIndex === 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
-                        cellText = `<span class="badge-nama-kapsul">${cellText}</span>`;
-                    }
-
-                    if (rowIndex === 1 && colIndex > 1) {
-                        cellText = formatTanggalHeaderClean(cellText);
-                    } else if (cellText.includes && cellText.includes('T') && cellText.includes('Z') && cellText.length > 15) {
-                        let d = new Date(cellText);
-                        if (!isNaN(d.getTime())) cellText = d.getDate();
-                    }
-
-                    if (tag === 'td' && colIndex > 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
-                        let upperVal = String(cellText).toUpperCase();
-                        let badgeClass = 'badge-shift ';
-                        
-                        const isJmlOn = colIndex === row.length - 2;
-                        const isUangMakan = colIndex === row.length - 1;
-
-                        if (isJmlOn) {
-                            badgeClass += 'badge-jmlon';
-                        } else if (isUangMakan) {
-                            badgeClass += 'badge-uangmakan';
-                            let num = Number(cellText.replace(/[^0-9]/g, ''));
-                            if (!isNaN(num) && num > 0) {
-                                cellText = "Rp " + num.toLocaleString('id-ID');
-                            }
-                        } else if (upperVal.includes('S1') || upperVal.includes('S2') || upperVal.includes('S3')) {
-                            badgeClass += 'shift-s1';
-                        } else if (upperVal.includes('OFF') || upperVal.includes('LIBUR') || upperVal === 'L') {
-                            badgeClass += 'shift-off';
-                        } else if (upperVal.includes('CUTI') || upperVal.includes('TLT') || upperVal === 'T' || upperVal.includes('CN')) {
-                            badgeClass += 'shift-cuti';
-                        } else {
-                            badgeClass += 'shift-wfh';
-                        }
-                        cellText = `<span class="${badgeClass}">${cellText}</span>`;
-                    }
-
-                    let isTotalOnlineRow = textKolomB.includes("Total Staff yang Online");
-                    let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
-                    
-                    if (isTotalOnlineRow && colIndex > 2 && cellText !== '') {
-                        cellText = `<span class="badge-shift shift-s1" style="font-weight: bold;">${cellText}</span>`;
-                    }
-
-                    html += `<${tag} ${styleBg}>${cellText}</${tag}>`;
-                });
-                html += '</tr>';
-            });            
-            html += '</table>';
-            container.innerHTML = html;
+            const bulanFinal = res.bulanAktif || bulanDiminta;
+            window.cacheJadwalBulanan[bulanFinal] = res.data;
+            renderTabelJadwalDariData(res.data);
+            filterTabelJadwal();
         })
         .catch(err => { 
             if (retries > 0) {
                 container.innerHTML = `<div style="text-align:center; padding:25px; color:#475569;">⚠️ Koneksi lambat, mencoba memuat ulang otomatis...</div>`;
-                setTimeout(() => loadRekapBulanan(retries - 1), 2000);
+                setTimeout(() => loadRekapBulanan(retries - 1, bulanDiminta), 2000);
             } else {
-                container.innerHTML = `<div style="text-align:center; padding:25px; color:#dc2626;">❌ Terjadi kesalahan koneksi ke server.<br><br><button onclick="loadRekapBulanan(1)" style="background:#2563eb; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:bold;">🔄 Coba Muat Ulang Jadwal</button></div>`; 
+                container.innerHTML = `<div style="text-align:center; padding:25px; color:#dc2626;">❌ Terjadi kesalahan koneksi ke server.<br><br><button onclick="loadRekapBulanan(1, '${bulanDiminta}')" style="background:#2563eb; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:bold;">🔄 Coba Muat Ulang Jadwal</button></div>`; 
             }
         });
     }
@@ -1951,7 +2249,12 @@
             loadLogHariIni();
         } else if (menu === 'rekap') {
             document.getElementById('tab-rekap').classList.add('active');
-            if(!window.loadedJadwal) { loadRekapBulanan(); }
+            if (!window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
+                loadRekapBulanan(1, bulanJadwalTerpilih);
+            } else {
+                renderTabelJadwalDariData(window.cacheJadwalBulanan[bulanJadwalTerpilih]);
+                filterTabelJadwal();
+            }
         }
         
         window.scrollTo({ top: 0, behavior: 'smooth' });
