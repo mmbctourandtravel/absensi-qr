@@ -206,8 +206,9 @@
         .container.active { display: block; overflow: hidden; }
 
         @media screen and (min-width: 900px) {
-            #tab-rekap.container.active, #tab-log.container.active, #tab-admin.container.active, #tab-peraturan.container.active { max-width: 1200px !important; }
-            .nav-tabs { max-width: 1200px !important; }
+            #tab-log.container.active, #tab-admin.container.active, #tab-peraturan.container.active { max-width: 1200px !important; }
+            #tab-rekap.container.active { max-width: 1380px !important; }
+            .nav-tabs { max-width: 1380px !important; }
         }
         .header-brand { background: #f8fafc; padding: 14px 15px; text-align: center; border-bottom: 1px solid #e2e8f0; }
         .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; }
@@ -617,13 +618,31 @@
         
         table.rekap-table th { background: #1e293b !important; color: #ffffff !important; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; border-right: 1px solid #334155 !important; border-bottom: 1px solid #334155 !important; }
 
-        #tabelJadwal tr:nth-child(1) th { position: sticky; top: 0; z-index: 10; background: #1e293b !important; color: #ffffff !important; }
-        #tabelJadwal tr:nth-child(2) th { position: sticky; top: 35px; z-index: 10; background: #1e293b !important; color: #ffffff !important; }
+        /* --- KOMPAKSI KHUSUS TABEL JADWAL BULANAN (#tabelJadwal) --- */
+        #tabelJadwal { font-size: 11px; }
+        #tabelJadwal th, #tabelJadwal td { padding: 4px 5px; line-height: 1.2; }
+        #tabelJadwal th { font-size: 11px; padding: 5px 5px; }
+
+        #tabelJadwal tr:nth-child(1) th { position: sticky; top: 0; z-index: 10; background: #1e293b !important; color: #ffffff !important; height: 26px; }
+        #tabelJadwal tr:nth-child(2) th { position: sticky; top: 26px; z-index: 10; background: #1e293b !important; color: #ffffff !important; height: 25px; }
         #tabelLog tr:nth-child(1) th { position: sticky; top: 0; z-index: 10; background: #1e293b !important; color: #ffffff !important; }
 
         table.rekap-table tr:nth-child(even) td { background-color: #f8fafc; }
 
-        #tabelJadwal th:nth-child(1), #tabelJadwal td:nth-child(1),
+        #tabelJadwal th:nth-child(1), #tabelJadwal td:nth-child(1) { 
+            position: sticky; 
+            left: 0; 
+            z-index: 8; 
+            background: #ffffff; 
+            text-align: center; 
+            min-width: 34px; 
+            max-width: 34px; 
+            width: 34px;
+            font-weight: bold; 
+            border-right: 1px solid #cbd5e1; 
+            box-sizing: border-box;
+        }
+
         #tabelLog th:nth-child(1), #tabelLog td:nth-child(1) { 
             position: sticky; 
             left: 0; 
@@ -637,6 +656,7 @@
             border-right: 1px solid #cbd5e1; 
             box-sizing: border-box;
         }
+
         #tabelJadwal tr:nth-child(even) td:nth-child(1),
         #tabelLog tr:nth-child(even) td:nth-child(1) { background: #f8fafc; }
 
@@ -645,13 +665,13 @@
 
         #tabelJadwal th:nth-child(2), #tabelJadwal td:nth-child(2) { 
             position: sticky; 
-            left: 45px; 
+            left: 34px; 
             z-index: 8; 
             background: #ffffff; 
             text-align: center; 
-            min-width: 145px; 
-            max-width: 145px; 
-            width: 145px;
+            min-width: 124px; 
+            max-width: 124px; 
+            width: 124px;
             border-right: 2px solid #cbd5e1 !important; 
             font-weight: 600; 
             text-overflow: ellipsis; 
@@ -660,6 +680,25 @@
         }
         #tabelJadwal tr:nth-child(even) td:nth-child(2) { background: #f8fafc; }
         #tabelJadwal tr:nth-child(1) th:nth-child(2), #tabelJadwal tr:nth-child(2) th:nth-child(2) { z-index: 12; background: #1e293b !important; border-right: 2px solid #334155 !important; }
+
+        #tabelJadwal .badge-shift {
+            padding: 2px 5px;
+            font-size: 10px;
+            border-radius: 5px;
+            min-width: 24px;
+            line-height: 1.25;
+            box-shadow: none;
+        }
+        #tabelJadwal .badge-nama-kapsul {
+            padding: 2px 7px;
+            font-size: 10.5px;
+            border-radius: 6px;
+            line-height: 1.25;
+            box-shadow: none;
+        }
+        #tabelJadwal .badge-uangmakan {
+            font-size: 10.5px;
+        }
 
         #tabelLog th:nth-child(2), #tabelLog td:nth-child(2) {  
             position: sticky; 
@@ -1442,7 +1481,7 @@
             let isBarisKosong = (rowIndex > 1 && textKolomB === '' && !isBarisKhusus);
 
             if (isBarisKosong) {
-                html += '<tr style="height: 6px; line-height: 0; font-size: 0px;">';
+                html += '<tr style="height: 4px; line-height: 0; font-size: 0px;">';
             } else {
                 html += '<tr>';
             }
@@ -1461,7 +1500,7 @@
                     counterNo++;
                 }
                 let noUrutFinal = isBarisKhusus ? '' : nomorUrut;
-                let extraStyleNo = isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px;"' : '';
+                let extraStyleNo = isBarisKosong ? 'style="padding: 0; height: 4px; font-size: 0px;"' : '';
                 html += `<${tag} ${extraStyleNo}><b>${noUrutFinal}</b></${tag}>`;
             }
 
@@ -1519,7 +1558,7 @@
                 }
 
                 let isTotalOnlineRow = textKolomB.includes("Total Staff yang Online");
-                let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 6px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
+                let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 4px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
                 
                 if (isTotalOnlineRow && colIndex > 2 && cellText !== '') {
                     cellText = `<span class="badge-shift shift-s1" style="font-weight: bold;">${cellText}</span>`;
