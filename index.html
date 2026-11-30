@@ -391,59 +391,6 @@
             background: #eff6ff;
         }
 
-        /* --- BAR TOMBOL PIL/CHIP BULAN HORIZONTAL --- */
-        .jadwal-chip-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-        }
-
-        .month-chip-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #475569;
-            flex-shrink: 0;
-        }
-
-        .month-chip-btn.chip-past {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #475569;
-        }
-        .month-chip-btn.chip-current {
-            background: #eff6ff;
-            border-color: #93c5fd;
-            color: #1d4ed8;
-        }
-        .month-chip-btn.chip-future {
-            background: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #047857;
-        }
-
-        .month-chip-btn.active {
-            background: #2563eb;
-            border-color: #1d4ed8;
-            color: #ffffff;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
-        }
-
         @media screen and (max-width: 640px) {
             .jadwal-toolbar {
                 flex-direction: column;
@@ -845,7 +792,7 @@
     
     <div class="marquee-box">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 SELFI WAJAH ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.
+            📢 SELFI WAJAH 👩‍🏫🧑‍🏫 ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.
         </marquee>
     </div>
 
@@ -888,7 +835,6 @@
             </button>
         </div>
     </div>
-    <div id="jadwalChipBar" class="jadwal-chip-bar" role="tablist" aria-label="Pilihan Bulan Jadwal"></div>
     <div class="rekap-wrapper">
         <div id="rekapContent" class="loading-rekap">🔒 Silakan login terlebih dahulu untuk melihat jadwal bulanan.</div>
     </div>
@@ -1033,36 +979,6 @@
         return list;
     }
 
-    function renderChipBulanJadwal(sumberList, bulanAktif) {
-        const chipBar = document.getElementById("jadwalChipBar");
-        if (!chipBar) return;
-
-        const listRef = (Array.isArray(sumberList) && sumberList.length > 0)
-            ? sumberList
-            : (window.daftarBulanServer || buatDaftarRentangBulanDefault());
-
-        chipBar.innerHTML = "";
-        listRef.forEach(item => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "month-chip-btn ";
-
-            if (item.offset === 0) btn.className += "chip-current";
-            else if (item.offset < 0) btn.className += "chip-past";
-            else btn.className += "chip-future";
-
-            if (item.nama === bulanAktif) btn.className += " active";
-
-            let labelChip = item.nama;
-            if (item.offset === 0) labelChip += " • Ini";
-            else if (item.offset === -1) labelChip += " • Lalu";
-
-            btn.textContent = labelChip;
-            btn.onclick = () => gantiBulanJadwal(item.nama);
-            chipBar.appendChild(btn);
-        });
-    }
-
     function renderDropdownBulanJadwal(daftarBulan, bulanAktif) {
         const selectEl = document.getElementById("selectBulanJadwal");
         const sumberList = (Array.isArray(daftarBulan) && daftarBulan.length > 0)
@@ -1092,7 +1008,6 @@
         }
 
         updateHeaderDanBadgeBulan(bulanAktif, sumberList);
-        renderChipBulanJadwal(sumberList, bulanAktif);
     }
 
     function updateHeaderDanBadgeBulan(namaBulan, sumberList) {
@@ -1137,8 +1052,6 @@
             if (selectEl) selectEl.classList.add("select-future");
             if (iconEl) iconEl.style.color = "#047857";
         }
-
-        renderChipBulanJadwal(listRef, namaBulan);
     }
 
     function gantiBulanJadwal(bulanBaru) {
