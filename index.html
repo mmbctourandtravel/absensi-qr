@@ -9,1274 +9,220 @@
     <meta name="theme-color" content="#0f172a">
     <script src="https://unpkg.com/html5-qrcode"></script>
     <style>
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
-        }
-
-        body, button, input, select, textarea {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-        }
-
-        /* --- BACKGROUND UTAMA ELEGAN & BERSIH (TANPA GAMBAR KANTOR/SCANNER) --- */
-        body { 
-            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%);
-            background-attachment: fixed;
-            color: #1e293b; 
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            padding: 16px; 
-        }
-
-        body.scanner-active {
-            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%) !important;
-        }
-
-        .wifi-info-box { 
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
-            color: #065f46; 
-            padding: 10px 16px; 
-            font-size: 13px; 
-            font-weight: 600; 
-            text-align: center; 
-            border-bottom: 1px solid #bbf7d0;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .wifi-info-box * {
-            pointer-events: none; 
-        }
-
-        .login-wrapper {
-            max-width: 420px;
-            margin: 24px auto;
-            padding: 16px;
-            text-align: left;
-        }
-
-        .login-notice-box {
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid #2563eb;
-            border-radius: 10px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
-        }
-
-        .login-notice-box .notice-icon {
-            width: 38px;
-            height: 38px;
-            background: #dbeafe;
-            color: #2563eb;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            flex-shrink: 0;
-        }
-
-        .login-notice-box .notice-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .login-notice-box .notice-title {
-            font-weight: 700;
-            font-size: 13px;
-            color: #0f172a;
-            margin-bottom: 2px;
-        }
-
-        .login-notice-box .notice-desc {
-            font-size: 12px;
-            color: #475569;
-            line-height: 1.4;
-        }
-
-        .form-group-container {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .input-group-custom {
-            position: relative;
-            width: 100%;
-        }
-
-        .form-control-custom {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            outline: none;
-            transition: all 0.2s ease;
-            background: #ffffff;
-            color: #0f172a;
-            box-sizing: border-box;
-        }
-
-        .form-control-custom:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-        }
-
-        .password-toggle-icon {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            cursor: pointer;
-            opacity: 0.6;
-            transition: opacity 0.2s ease;
-        }
-
-        .password-toggle-icon:hover {
-            opacity: 1; 
-        }
-
-        .btn-login-custom {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-        }
-
-        .btn-login-custom:hover {
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        }
-
-        .locked-data-box {
-            background: #ffffff;
-            padding: 36px 20px;
-            text-align: center;
-            color: #334155;
-        }
-
-        /* --- NAVIGASI TAB ATAS (.nav-tabs) SERAGAM ELEGAN --- */
-        .nav-tabs { 
-            display: flex; 
-            width: 100%; 
-            max-width: 600px; 
-            background: rgba(15, 23, 42, 0.85); 
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 16px; 
-            padding: 6px; 
-            margin-bottom: 18px; 
-            gap: 6px; 
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-            transition: max-width 0.3s;
-            overflow-x: auto;
-        }
-        .tab-btn { 
-            flex: 1; 
-            padding: 10px 12px; 
-            text-align: center; 
-            background: transparent; 
-            border: 1px solid transparent; 
-            color: #94a3b8; 
-            font-weight: 600; 
-            border-radius: 11px; 
-            cursor: pointer; 
-            transition: all 0.25s ease; 
-            font-size: 13px; 
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-        }
-        .tab-btn:hover:not(.active) {
-            color: #f8fafc;
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .tab-btn.active { 
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
-            color: #ffffff; 
-            font-weight: 700;
-            border-color: rgba(147, 197, 253, 0.35);
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45); 
-        }
-        .tab-btn svg {
-            flex-shrink: 0;
-        }
-
-        /* --- CONTAINER & HEADER SEMUA TAB DISAMAKAN DENGAN TEMA DASHBOARD --- */
-        .container { 
-            width: 100%; 
-            max-width: 600px; 
-            background: #ffffff; 
-            border-radius: 20px; 
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 20px 45px -10px rgba(2, 6, 23, 0.55); 
-            overflow: hidden; 
-            display: none; 
-            transition: max-width 0.3s; 
-            position: relative; 
-        }
-        .container.active { display: block; overflow: hidden; }
-
-        @media screen and (min-width: 900px) {
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%) fixed; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+        
+        /* Navigasi & Container */
+        .nav-tabs { display: flex; width: 100%; max-width: 600px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 16px; padding: 6px; margin-bottom: 18px; gap: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); overflow-x: auto; }
+        .tab-btn { flex: 1; padding: 10px 12px; background: transparent; border: 1px solid transparent; color: #94a3b8; font-weight: 600; border-radius: 11px; cursor: pointer; transition: 0.25s; font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+        .tab-btn:hover:not(.active) { color: #f8fafc; background: rgba(255,255,255,0.06); }
+        .tab-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; border-color: rgba(147,197,253,0.35); box-shadow: 0 4px 14px rgba(37,99,235,0.45); }
+        .container { width: 100%; max-width: 600px; background: #fff; border-radius: 20px; border: 1px solid rgba(226,232,240,0.9); box-shadow: 0 20px 45px -10px rgba(2,6,23,0.55); overflow: hidden; display: none; position: relative; }
+        .container.active { display: block; }
+        @media (min-width: 900px) {
             #tab-log.container.active, #tab-peraturan.container.active { max-width: 1200px !important; }
-            #tab-admin.container.active { max-width: 880px !important; }
+            #tab-admin.container.active, .nav-tabs { max-width: 880px !important; }
             #tab-rekap.container.active { max-width: 1380px !important; }
-            .nav-tabs { max-width: 880px !important; }
         }
 
-        .header-brand { 
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
-            padding: 16px 18px; 
-            text-align: center; 
-            border-bottom: 1px solid rgba(148, 163, 184, 0.2); 
-        }
-        .logo-img { 
-            width: 46px; 
-            height: 46px; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            margin-bottom: 5px; 
-            border: 2px solid rgba(147, 197, 253, 0.45);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-        .logo-text { 
-            font-size: 11px; 
-            font-weight: 700; 
-            color: #93c5fd; 
-            letter-spacing: 1.2px; 
-            text-transform: uppercase; 
-            margin-bottom: 2px;
-        }
-        h1 { 
-            font-size: 17px; 
-            color: #f8fafc; 
-            font-weight: 800; 
-            text-transform: uppercase; 
-            letter-spacing: 0.4px;
+        /* Header */
+        .header-brand { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%); padding: 16px 18px; text-align: center; border-bottom: 1px solid rgba(148,163,184,0.2); }
+        .logo-img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; margin-bottom: 5px; border: 2px solid rgba(147,197,253,0.45); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+        .logo-text { font-size: 11px; font-weight: 700; color: #93c5fd; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 2px; }
+        h1 { font-size: 17px; color: #f8fafc; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+
+        /* Scanner & Info Bar */
+        .clock-box { background: linear-gradient(135deg, #eff6ff, #eef2ff); padding: 10px 14px; text-align: center; font-size: 13.5px; font-weight: 700; color: #1d4ed8; border-bottom: 1px solid #dbeafe; }
+        .wifi-info-box { background: linear-gradient(135deg, #f0fdf4, #ecfeff); color: #065f46; padding: 10px 16px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #bbf7d0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .wifi-info-box * { pointer-events: none; }
+        .refresh-text-action { color: #065f46; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+        .marquee-box { background: #fffbeb; color: #b45309; padding: 8px 12px; font-size: 12px; font-weight: 700; border-bottom: 1px solid #fde68a; }
+        .instruction-sub { font-size: 13px; color: #475569; font-weight: 600; background: #f8fafc; padding: 9px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .scanner-wrapper { padding: 16px; text-align: center; background: linear-gradient(180deg, #f8fafc, #f1f5f9); }
+        #reader { width: 100% !important; border: 1px solid #cbd5e1 !important; border-radius: 14px; overflow: hidden; background: #0f172a; box-shadow: 0 8px 20px -4px rgba(15,23,42,0.15); }
+
+        /* Login & Locked */
+        .login-wrapper { max-width: 420px; margin: 24px auto; padding: 16px; text-align: left; }
+        .login-notice-box { background: linear-gradient(135deg, #f8fafc, #f1f5f9); border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 14px; }
+        .notice-icon { width: 38px; height: 38px; background: #dbeafe; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .notice-title { font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 2px; display: block; }
+        .notice-desc { font-size: 12px; color: #475569; line-height: 1.4; }
+        .form-group-container { display: flex; flex-direction: column; gap: 14px; }
+        .input-group-custom { position: relative; width: 100%; }
+        .form-control-custom, .search-input { width: 100%; padding: 12px 16px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; transition: 0.2s; background: #fff; color: #0f172a; }
+        .search-input { padding: 10px 14px; font-size: 13px; }
+        .form-control-custom:focus, .search-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+        .password-toggle-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; cursor: pointer; opacity: 0.6; }
+        .password-toggle-icon:hover { opacity: 1; }
+        .btn-login-custom { width: 100%; padding: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(37,99,235,0.28); }
+        .btn-login-custom:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+        .locked-data-box { background: #fff; padding: 36px 20px; text-align: center; color: #334155; }
+
+        /* Peraturan */
+        .peraturan-body { padding: 20px; background: linear-gradient(180deg, #f8fafc, #f1f5f9); max-height: 75vh; overflow-y: auto; }
+        .peraturan-card-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 18px -4px rgba(15,23,42,0.06); }
+        .peraturan-title-bar { display: flex; align-items: center; gap: 10px; color: #0f172a; margin-bottom: 14px; font-size: 14.5px; font-weight: 800; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        .peraturan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #334155; line-height: 1.6; }
+        .peraturan-list li { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; }
+        .peraturan-list li:hover { border-color: #bfdbfe; background: #eff6ff; }
+        .poin-huruf { color: #1d4ed8; margin-right: 4px; }
+
+        /* Dashboard Admin & Avatar Foto Profil */
+        .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%); color: #fff; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); }
+        .admin-profile-group { display: flex; align-items: center; gap: 13px; text-align: left; }
+        .admin-avatar-circle { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #0ea5e9); color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(14,165,233,0.4); border: 2px solid rgba(255,255,255,0.45); flex-shrink: 0; overflow: hidden; }
+        .admin-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .admin-welcome-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.9px; color: #93c5fd; font-weight: 700; margin-bottom: 2px; }
+        .admin-welcome-name { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 0; line-height: 1.25; }
+        .btn-logout-subtle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; background: rgba(239,68,68,0.16); color: #fecaca; border: 1px solid rgba(248,113,113,0.38); border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-logout-subtle:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .admin-body-grid { padding: 18px; background: linear-gradient(180deg, #f1f5f9, #e2e8f0); display: flex; flex-direction: column; gap: 18px; }
+        .admin-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #475569; margin-bottom: 10px; text-align: left; display: flex; align-items: center; gap: 6px; }
+        .admin-menu-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .admin-action-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 16px; border-radius: 16px; text-align: left; cursor: pointer; transition: 0.22s; }
+        .card-theme-blue { background: linear-gradient(135deg, #fff 0%, #eff6ff 60%, #dbeafe 100%); border: 1px solid #bfdbfe; box-shadow: 0 6px 16px -4px rgba(37,99,235,0.14); }
+        .card-theme-blue:hover { border-color: #3b82f6; transform: translateY(-2px); }
+        .card-theme-indigo { background: linear-gradient(135deg, #fff 0%, #eef2ff 60%, #e0e7ff 100%); border: 1px solid #c7d2fe; box-shadow: 0 6px 16px -4px rgba(79,70,229,0.14); }
+        .card-theme-indigo:hover { border-color: #6366f1; transform: translateY(-2px); }
+        .card-left-group { display: flex; align-items: center; gap: 13px; flex: 1; min-width: 0; }
+        .card-icon-box { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+        .card-icon-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .card-icon-indigo { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+        .card-text-title { font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+        .card-text-desc { font-size: 11.5px; color: #475569; line-height: 1.38; }
+        .card-chevron { color: #64748b; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.75); border: 1px solid rgba(148,163,184,0.25); }
+
+        /* Wi-Fi Admin Panel */
+        .admin-wifi-panel { background: linear-gradient(135deg, #fff 0%, #f0fdf4 55%, #ecfeff 100%); border: 1px solid #bbf7d0; border-radius: 16px; padding: 16px 18px; text-align: left; }
+        .wifi-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 13px; margin-bottom: 13px; border-bottom: 1px solid rgba(16,185,129,0.18); flex-wrap: wrap; }
+        .wifi-title-row { display: flex; align-items: center; gap: 10px; }
+        .wifi-badge-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #059669, #0d9488); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .wifi-ip-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #86efac; color: #065f46; padding: 6px 12px; border-radius: 999px; font-family: Consolas, monospace; font-size: 12px; font-weight: 700; }
+        .wifi-form-row { display: flex; gap: 10px; align-items: center; }
+        .wifi-form-row select { flex: 1; min-width: 0; height: 44px; border-radius: 11px; border: 1px solid #94a3b8; padding: 0 36px 0 14px; font-size: 13.5px; font-weight: 700; color: #0f172a; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center / 16px; appearance: none; outline: none; }
+        .btn-update-wifi-modern { height: 44px; padding: 0 18px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+
+        /* Toolbar Jadwal */
+        .jadwal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: linear-gradient(180deg, #fff, #f8fafc); border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .jadwal-search-group { flex: 1 1 260px; position: relative; }
+        .jadwal-search-group .search-input { padding-left: 36px; height: 40px; }
+        .jadwal-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 14px; pointer-events: none; }
+        .jadwal-month-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .month-pill-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .month-pill-current { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .month-pill-past { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .month-pill-future { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+        .month-select-wrapper { position: relative; display: inline-flex; align-items: center; min-width: 205px; }
+        .month-select-icon { position: absolute; left: 12px; color: #2563eb; display: flex; pointer-events: none; z-index: 2; }
+        .month-select-elegant { width: 100%; height: 40px; padding: 0 36px; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center / 15px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 700; color: #0f172a; cursor: pointer; outline: none; }
+        .month-select-elegant.select-current { background-color: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+        .month-select-elegant.select-past { background-color: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+        .month-select-elegant.select-future { background-color: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+        .btn-refresh-jadwal { height: 40px; width: 40px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; color: #334155; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .btn-refresh-jadwal:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+
+        @media (max-width: 640px) {
+            .admin-topbar { padding: 16px; }
+            .admin-body-grid { padding: 14px; gap: 14px; }
+            .admin-menu-cards { grid-template-columns: 1fr; gap: 10px; }
+            .wifi-form-row, .jadwal-toolbar { flex-direction: column; align-items: stretch; }
+            .wifi-form-row select, .btn-update-wifi-modern, .jadwal-search-group { width: 100%; }
+            .jadwal-month-control { width: 100%; justify-content: space-between; }
+            .month-select-wrapper { flex: 1; min-width: 0; }
         }
 
-        /* --- STYLING KONTEN TAB PERATURAN AGAR SENADA DENGAN DASHBOARD --- */
-        .peraturan-body {
-            padding: 20px;
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-            max-height: 75vh;
-            overflow-y: auto;
-        }
-        .peraturan-card-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 18px 20px;
-            box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.06);
-        }
-        .peraturan-title-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #0f172a;
-            margin-bottom: 14px;
-            font-size: 14.5px;
-            font-weight: 800;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 10px;
-        }
-        .peraturan-list {
-            list-style-type: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            font-size: 13px;
-            color: #334155;
-            line-height: 1.6;
-        }
-        .peraturan-list li {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 10px 14px;
-            transition: border-color 0.2s ease;
-        }
-        .peraturan-list li:hover {
-            border-color: #bfdbfe;
-            background: #eff6ff;
-        }
-        .peraturan-list li b.poin-huruf {
-            color: #1d4ed8;
-            margin-right: 4px;
-        }
-
-        /* --- REDESAIN ELEGAN & PROFESIONAL TAB DASHBOARD (#tab-admin) --- */
-        #tab-admin {
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 20px 45px -10px rgba(2, 6, 23, 0.55);
-        }
-
-        .admin-topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 18px 20px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
-            color: #ffffff;
-            flex-wrap: wrap;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .admin-profile-group {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            text-align: left;
-        }
-
-        .admin-avatar-circle {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            flex-shrink: 0;
-        }
-
-        .admin-welcome-label {
-            font-size: 10.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: #93c5fd;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-
-        .admin-welcome-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #f8fafc;
-            margin: 0;
-            line-height: 1.25;
-        }
-
-        .btn-logout-subtle {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 13px;
-            background: rgba(239, 68, 68, 0.16);
-            color: #fecaca;
-            border: 1px solid rgba(248, 113, 113, 0.38);
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-logout-subtle:hover {
-            background: #dc2626;
-            color: #ffffff;
-            border-color: #dc2626;
-        }
-
-        .admin-body-grid {
-            padding: 18px;
-            background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .admin-section-label {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #475569;
-            margin-bottom: 10px;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .admin-menu-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .admin-action-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 15px 16px;
-            border-radius: 16px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .admin-action-card.card-theme-blue {
-            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #dbeafe 100%);
-            border: 1px solid #bfdbfe;
-            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.14);
-        }
-        .admin-action-card.card-theme-blue:hover {
-            border-color: #3b82f6;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 22px -6px rgba(37, 99, 235, 0.24);
-        }
-
-        .admin-action-card.card-theme-indigo {
-            background: linear-gradient(135deg, #ffffff 0%, #eef2ff 60%, #e0e7ff 100%);
-            border: 1px solid #c7d2fe;
-            box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.14);
-        }
-        .admin-action-card.card-theme-indigo:hover {
-            border-color: #6366f1;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 22px -6px rgba(79, 70, 229, 0.24);
-        }
-
-        .card-left-group {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .card-icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: #ffffff;
-        }
-
-        .card-icon-blue {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.32);
-        }
-
-        .card-icon-indigo {
-            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.32);
-        }
-
-        .card-text-title {
-            font-size: 14.5px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 3px;
-        }
-
-        .card-text-desc {
-            font-size: 11.5px;
-            color: #475569;
-            line-height: 1.38;
-        }
-
-        .card-chevron {
-            color: #64748b;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-        }
-
-        /* Panel Pengaturan IP Wi-Fi Elegan */
-        .admin-wifi-panel {
-            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 55%, #ecfeff 100%);
-            border: 1px solid #bbf7d0;
-            border-radius: 16px;
-            padding: 16px 18px;
-            text-align: left;
-            box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.12);
-        }
-
-        .wifi-panel-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 13px;
-            margin-bottom: 13px;
-            border-bottom: 1px solid rgba(16, 185, 129, 0.18);
-            flex-wrap: wrap;
-        }
-
-        .wifi-title-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .wifi-badge-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 3px 8px rgba(5, 150, 105, 0.28);
-        }
-
-        .wifi-ip-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: #ffffff;
-            border: 1px solid #86efac;
-            color: #065f46;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            box-shadow: 0 2px 5px rgba(16, 185, 129, 0.08);
-        }
-
-        .wifi-form-row {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .wifi-form-row select {
-            flex: 1;
-            min-width: 0;
-            height: 44px;
-            border-radius: 11px;
-            border: 1px solid #94a3b8;
-            padding: 0 36px 0 14px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #0f172a;
-            background-color: #ffffff;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            background-size: 16px;
-            outline: none;
-            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
-            transition: all 0.2s ease;
-        }
-
-        .wifi-form-row select:focus {
-            border-color: #059669;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
-        }
-
-        .btn-update-wifi-modern {
-            flex: 0 0 auto;
-            height: 44px;
-            padding: 0 18px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 11px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-            white-space: nowrap;
-        }
-
-        .btn-update-wifi-modern:hover {
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        }
-
-        @media screen and (max-width: 640px) {
-            .admin-topbar {
-                padding: 16px;
-            }
-            .admin-body-grid {
-                padding: 14px;
-                gap: 14px;
-            }
-            .admin-menu-cards {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-            .wifi-form-row {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .wifi-form-row select {
-                flex: none;
-                width: 100%;
-                height: 44px;
-            }
-            .btn-update-wifi-modern {
-                flex: none;
-                width: 100%;
-                height: 44px;
-            }
-        }
-
-        /* --- STYLING TOOLBAR JADWAL BULANAN --- */
-        .jadwal-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 16px;
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border-bottom: 1px solid #e2e8f0;
-            flex-wrap: wrap;
-        }
-
-        .jadwal-search-group {
-            flex: 1 1 260px;
-            position: relative;
-        }
-
-        .jadwal-search-group .search-input {
-            padding-left: 36px;
-            height: 40px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            font-size: 13px;
-            color: #1e293b;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }
-
-        .jadwal-search-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #64748b;
-            font-size: 14px;
-            pointer-events: none;
-        }
-
-        .jadwal-month-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 0 1 auto;
-            flex-wrap: wrap;
-        }
-
-        .month-pill-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 10px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.2px;
-            white-space: nowrap;
-        }
-        .month-pill-current {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-        }
-        .month-pill-past {
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-        }
-        .month-pill-future {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-        }
-
-        .month-select-wrapper {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            min-width: 205px;
-        }
-
-        .month-select-icon {
-            position: absolute;
-            left: 12px;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .month-select-elegant {
-            width: 100%;
-            height: 40px;
-            padding: 0 36px 0 36px;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            background-color: #ffffff;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            background-size: 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #0f172a;
-            cursor: pointer;
-            outline: none;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-            transition: all 0.2s ease;
-        }
-
-        .month-select-elegant:hover {
-            border-color: #93c5fd;
-            background-color: #f8fafc;
-        }
-
-        .month-select-elegant:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-            background-color: #ffffff;
-        }
-
-        .month-select-elegant.select-current {
-            background-color: #eff6ff;
-            border-color: #93c5fd;
-            color: #1d4ed8;
-        }
-        .month-select-elegant.select-past {
-            background-color: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #475569;
-        }
-        .month-select-elegant.select-future {
-            background-color: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #047857;
-        }
-
-        .month-select-elegant option.opt-current {
-            background-color: #dbeafe;
-            color: #1e40af;
-            font-weight: 700;
-        }
-        .month-select-elegant option.opt-past {
-            background-color: #f1f5f9;
-            color: #475569;
-        }
-        .month-select-elegant option.opt-future {
-            background-color: #d1fae5;
-            color: #065f46;
-            font-weight: 600;
-        }
-
-        .btn-refresh-jadwal {
-            height: 40px;
-            width: 40px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #334155;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            flex-shrink: 0;
-        }
-
-        .btn-refresh-jadwal:hover {
-            border-color: #2563eb;
-            color: #2563eb;
-            background: #eff6ff;
-        }
-
-        @media screen and (max-width: 640px) {
-            .jadwal-toolbar {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .jadwal-search-group {
-                flex: 1 1 auto;
-                width: 100%;
-            }
-            .jadwal-month-control {
-                width: 100%;
-                justify-content: space-between;
-            }
-            .month-select-wrapper {
-                flex: 1;
-                min-width: 0;
-            }
-        }
-
-        .clock-box { 
-            background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%); 
-            padding: 10px 14px; 
-            text-align: center; 
-            font-size: 13.5px; 
-            font-weight: 700; 
-            color: #1d4ed8; 
-            border-bottom: 1px solid #dbeafe; 
-        }
-        .refresh-text-action {
-            color: #065f46 !important;
-            font-weight: 700 !important;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .refresh-icon-custom {
-            width: 13px;
-            height: 13px;
-            stroke: #065f46;
-            stroke-width: 2.5;
-            vertical-align: middle;
-        }
-        .instruction-sub { 
-            font-size: 13px; 
-            color: #475569; 
-            font-weight: 600; 
-            background: #f8fafc; 
-            padding: 9px 12px; 
-            text-align: center; 
-            border-bottom: 1px solid #e2e8f0; 
-        }
-
-        .marquee-box { 
-            background: #fffbeb; 
-            color: #b45309; 
-            padding: 8px 12px; 
-            font-size: 12px; 
-            font-weight: 700; 
-            border-bottom: 1px solid #fde68a; 
-        }
-
-        .scanner-wrapper { 
-            padding: 16px; 
-            text-align: center; 
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-        }
-        #reader { 
-            width: 100% !important; 
-            border: 1px solid #cbd5e1 !important; 
-            border-radius: 14px; 
-            overflow: hidden; 
-            background: #0f172a; 
-            box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.15);
-        }
-
-        /* --- FULL SCREEN OVERLAY TANPA FOTO KANTOR --- */
-        #fullScreenOverlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(15, 23, 42, 0.88) !important;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: none; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 99999; padding: 25px; text-align: center; transition: background 0.4s ease;
-        }
-        #fullScreenOverlay.theme-masuk, 
-        #fullScreenOverlay.theme-pulang, 
-        #fullScreenOverlay.theme-loading, 
-        #fullScreenOverlay.error-bg { 
-            background: rgba(15, 23, 42, 0.88) !important;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        .overlay-card {
-            background: #ffffff; width: 100%; max-width: 400px; padding: 30px 20px; border-radius: 24px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center;
-            animation: scaleUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .overlay-icon { font-size: 56px; margin-bottom: 10px; animation: bounceIcon 0.6s infinite alternate; }
+        /* Overlays & Modals */
+        #fullScreenOverlay, #imageModal, #privasiModal { position: fixed; inset: 0; background: rgba(15,23,42,0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 20px; text-align: center; }
+        #imageModal, #privasiModal { z-index: 999999; }
+        .overlay-card, .privasi-card { background: #fff; width: 100%; max-width: 390px; padding: 28px 20px; border-radius: 22px; border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; position: relative; animation: scaleUp 0.3s ease; }
+        .overlay-icon { font-size: 54px; margin-bottom: 10px; animation: bounceIcon 0.6s infinite alternate; }
         .overlay-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; text-transform: uppercase; }
-        .overlay-name { font-size: 20px; font-weight: 700; color: #2563eb; margin: 6px 0; background: #eff6ff; padding: 6px 16px; border-radius: 30px; border: 1px solid #bfdbfe; width: 100%; }
+        .overlay-name { font-size: 19px; font-weight: 700; color: #2563eb; margin: 6px 0; background: #eff6ff; padding: 6px 16px; border-radius: 30px; border: 1px solid #bfdbfe; width: 100%; }
         .overlay-time { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 4px; }
-        .overlay-wifi { font-size: 12px; color: #64748b; margin-bottom: 15px; font-weight: 500; }
-        .overlay-msg-box { background: #f8fafc; padding: 10px 14px; border-radius: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
+        .overlay-wifi { font-size: 12px; color: #64748b; margin-bottom: 15px; }
+        .overlay-msg-box { background: #f8fafc; padding: 10px 14px; border-radius: 12px; width: 100%; font-size: 13px; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
         .waving-hand { display: inline-block; animation: wave 1.2s infinite; transform-origin: 70% 70%; font-size: 18px; }
+        #modalImg { max-width: 100%; max-height: 80vh; border-radius: 14px; border: 3px solid #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
 
-        #imageModal {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.88);
-            display: none; align-items: center; justify-content: center; z-index: 999999; padding: 20px; backdrop-filter: blur(8px);
-        }
-        #modalImg { max-width: 90%; max-height: 85vh; border-radius: 16px; border: 3px solid #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        /* Kamera Selfie */
+        #selfieModal { position: fixed; inset: 0; background: #0f172a; display: none; flex-direction: column; align-items: center; justify-content: space-between; z-index: 9999; padding: 20px; color: #fff; text-align: center; }
+        #selfieVideo { position: absolute; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
+        .selfie-guide-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); width: 240px; height: 320px; border: 3px dashed rgba(56,189,248,0.75); border-radius: 50% / 40%; z-index: 2; pointer-events: none; box-shadow: 0 0 0 9999px rgba(15,23,42,0.55); }
+        .selfie-header, .selfie-footer { position: relative; z-index: 3; width: 100%; max-width: 400px; background: rgba(15,23,42,0.82); backdrop-filter: blur(12px); border: 1px solid rgba(148,163,184,0.22); border-radius: 18px; padding: 14px; }
+        .btn-capture { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 14px 24px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
-        .btn-privasi-selfie {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 5px 11px;
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-privasi-selfie:hover {
-            background: #e2e8f0;
-            color: #0f172a;
-        }
-
-        #privasiModal {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999999;
-            padding: 16px;
-        }
-        .privasi-card {
-            background: #ffffff;
-            border-radius: 20px;
-            max-width: 380px;
-            width: 100%;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-            position: relative;
-        }
-
-        /* --- MODAL SELFIE TANPA FOTO KANTOR --- */
-        #selfieModal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #0f172a;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 9999;
-            padding: 20px;
-            color: white;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        #selfieVideo {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
-            z-index: 1;
-            background: #0f172a;
-        }
-
-        .selfie-guide-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -55%);
-            width: 240px;
-            height: 320px;
-            border: 3px dashed rgba(56, 189, 248, 0.75);
-            border-radius: 50% / 40%;
-            z-index: 2;
-            pointer-events: none;
-            box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.55);
-        }
-
-        .selfie-header, .selfie-footer {
-            position: relative;
-            z-index: 3;
-            width: 100%;
-            max-width: 400px;
-            background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-        }
-
-        .selfie-header {
-            padding: 12px 18px;
-            border-radius: 16px;
-            margin-top: 10px;
-        }
-
-        .selfie-footer {
-            padding: 15px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-        }
-
-        .btn-capture {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-            transition: all 0.2s ease;
-        }
-
-        .btn-capture:hover {
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-            transform: translateY(-2px);
-        }
-
-        @keyframes bounceIcon { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-        @keyframes wave { 0% { transform: rotate(0deg); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-8deg); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(0deg); } }
-        @keyframes scaleUp { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-        .search-box-wrapper { padding: 12px 15px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-        .search-input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; transition: 0.2s; background: #ffffff; }
-        .search-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-
-        .rekap-wrapper { padding: 0 !important; margin: 0 !important; overflow: auto; max-height: 75vh; position: relative; width: 100%; border: none !important; background: #f8fafc !important; }
-
-        table.rekap-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; white-space: nowrap; margin: 0 !important; border: none !important; }
-        table.rekap-table th, table.rekap-table td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 8px 12px; text-align: center; background: #ffffff; vertical-align: middle; }
-
-        table.rekap-table th { background: #1e293b !important; color: #ffffff !important; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; border-right: 1px solid #334155 !important; border-bottom: 1px solid #334155 !important; }
-
-        /* --- KOMPAKSI KHUSUS TABEL JADWAL BULANAN (#tabelJadwal) --- */
-        #tabelJadwal { font-size: 11px; }
-        #tabelJadwal th, #tabelJadwal td { padding: 4px 5px; line-height: 1.2; }
-        #tabelJadwal th { font-size: 11px; padding: 5px 5px; }
-
-        #tabelJadwal tr:nth-child(1) th { position: sticky; top: 0; z-index: 10; background: #1e293b !important; color: #ffffff !important; height: 26px; }
-        #tabelJadwal tr:nth-child(2) th { position: sticky; top: 26px; z-index: 10; background: #1e293b !important; color: #ffffff !important; height: 25px; }
-        #tabelLog tr:nth-child(1) th { position: sticky; top: 0; z-index: 10; background: #1e293b !important; color: #ffffff !important; }
-
+        /* Tabel Rekap & Log */
+        .search-box-wrapper { padding: 12px 15px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+        .rekap-wrapper { overflow: auto; max-height: 75vh; position: relative; width: 100%; background: #f8fafc; border-radius: 0 0 20px 20px; }
+        table.rekap-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; white-space: nowrap; }
+        table.rekap-table th, table.rekap-table td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 8px 12px; text-align: center; background: #fff; vertical-align: middle; }
+        table.rekap-table th { background: #1e293b !important; color: #fff !important; font-weight: 700; border-right: 1px solid #334155 !important; border-bottom: 1px solid #334155 !important; position: sticky; top: 0; z-index: 10; }
         table.rekap-table tr:nth-child(even) td { background-color: #f8fafc; }
 
-        #tabelJadwal th:nth-child(1), #tabelJadwal td:nth-child(1) { 
-            position: sticky; 
-            left: 0; 
-            z-index: 8; 
-            background: #ffffff; 
-            text-align: center; 
-            min-width: 34px; 
-            max-width: 34px; 
-            width: 34px;
-            font-weight: bold; 
-            border-right: 1px solid #cbd5e1; 
-            box-sizing: border-box;
-        }
+        #tabelJadwal { font-size: 11px; }
+        #tabelJadwal th, #tabelJadwal td { padding: 4px 5px; line-height: 1.2; }
+        #tabelJadwal tr:nth-child(1) th { top: 0; height: 26px; }
+        #tabelJadwal tr:nth-child(2) th { top: 26px; height: 25px; }
+        #tabelJadwal th:nth-child(1), #tabelJadwal td:nth-child(1) { position: sticky; left: 0; z-index: 8; min-width: 34px; max-width: 34px; font-weight: bold; border-right: 1px solid #cbd5e1; }
+        #tabelJadwal th:nth-child(2), #tabelJadwal td:nth-child(2) { position: sticky; left: 34px; z-index: 8; min-width: 124px; max-width: 124px; border-right: 2px solid #cbd5e1 !important; font-weight: 600; text-overflow: ellipsis; overflow: hidden; }
+        #tabelLog th:nth-child(1), #tabelLog td:nth-child(1) { position: sticky; left: 0; z-index: 8; min-width: 45px; max-width: 45px; font-weight: bold; border-right: 1px solid #cbd5e1; }
+        #tabelLog th:nth-child(2), #tabelLog td:nth-child(2) { position: sticky; left: 45px; z-index: 8; min-width: 155px; max-width: 155px; border-right: 2px solid #cbd5e1 !important; font-weight: 600; }
+        #tabelJadwal tr:nth-child(1) th:nth-child(1), #tabelJadwal tr:nth-child(2) th:nth-child(1), #tabelJadwal tr:nth-child(1) th:nth-child(2), #tabelJadwal tr:nth-child(2) th:nth-child(2), #tabelLog tr:nth-child(1) th:nth-child(1), #tabelLog tr:nth-child(1) th:nth-child(2) { z-index: 12; }
 
-        #tabelLog th:nth-child(1), #tabelLog td:nth-child(1) { 
-            position: sticky; 
-            left: 0; 
-            z-index: 8; 
-            background: #ffffff; 
-            text-align: center; 
-            min-width: 45px; 
-            max-width: 45px; 
-            width: 45px;
-            font-weight: bold; 
-            border-right: 1px solid #cbd5e1; 
-            box-sizing: border-box;
-        }
-
-        #tabelJadwal tr:nth-child(even) td:nth-child(1),
-        #tabelLog tr:nth-child(even) td:nth-child(1) { background: #f8fafc; }
-
-        #tabelJadwal tr:nth-child(1) th:nth-child(1), #tabelJadwal tr:nth-child(2) th:nth-child(1),
-        #tabelLog tr:nth-child(1) th:nth-child(1) { z-index: 12; background: #1e293b !important; border-right: 1px solid #334155 !important; }
-
-        #tabelJadwal th:nth-child(2), #tabelJadwal td:nth-child(2) { 
-            position: sticky; 
-            left: 34px; 
-            z-index: 8; 
-            background: #ffffff; 
-            text-align: center; 
-            min-width: 124px; 
-            max-width: 124px; 
-            width: 124px;
-            border-right: 2px solid #cbd5e1 !important; 
-            font-weight: 600; 
-            text-overflow: ellipsis; 
-            overflow: hidden; 
-            box-sizing: border-box;
-        }
-        #tabelJadwal tr:nth-child(even) td:nth-child(2) { background: #f8fafc; }
-        #tabelJadwal tr:nth-child(1) th:nth-child(2), #tabelJadwal tr:nth-child(2) th:nth-child(2) { z-index: 12; background: #1e293b !important; border-right: 2px solid #334155 !important; }
-
-        #tabelJadwal .badge-shift {
-            padding: 2px 5px;
-            font-size: 10px;
-            border-radius: 5px;
-            min-width: 24px;
-            line-height: 1.25;
-            box-shadow: none;
-        }
-        #tabelJadwal .badge-nama-kapsul {
-            padding: 2px 7px;
-            font-size: 10.5px;
-            border-radius: 6px;
-            line-height: 1.25;
-            box-shadow: none;
-        }
-        #tabelJadwal .badge-uangmakan {
-            font-size: 10.5px;
-        }
-
-        #tabelLog th:nth-child(2), #tabelLog td:nth-child(2) {  
-            position: sticky; 
-            left: 45px; 
-            z-index: 8; 
-            background: #ffffff; 
-            text-align: center; 
-            min-width: 155px; 
-            max-width: 155px; 
-            width: 155px;
-            border-right: 2px solid #cbd5e1 !important; 
-            font-weight: 600; 
-            box-sizing: border-box;
-        }
-        #tabelLog tr:nth-child(even) td:nth-child(2) { background: #f8fafc; }
-        #tabelLog tr:nth-child(1) th:nth-child(2) { z-index: 12; background: #1e293b !important; border-right: 2px solid #334155 !important; text-align: center; }
-
-        .badge-shift { display: inline-block; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 8px; text-align: center; min-width: 32px; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-        .shift-s1, .shift-s2, .shift-s3 { background-color: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-        .shift-m { background-color: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
-        .shift-off { background-color: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-        .shift-cuti, .shift-tlt { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
-        .shift-wfh { background-color: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
-        .badge-jmlon { background-color: #f0f9ff; color: #0369a1; border-color: #bae6fd; font-weight: 800; }
-        .badge-uangmakan { background-color: #dcfce7; color: #166534; border-color: #86efac; font-weight: 800; font-size: 12px; }
-        .badge-wifi { background-color: #f8fafc; color: #475569; border-color: #cbd5e1; font-weight: 600; font-size: 11px; }
-        .badge-hadir { background-color: #dcfce7; color: #15803d; border-color: #bbf7d0; font-weight: 700; }
-        .time-text { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; color: #334155; letter-spacing: 0.5px; }
-
+        /* Badges */
+        .badge-shift { display: inline-block; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 8px; min-width: 32px; border: 1px solid transparent; }
+        #tabelJadwal .badge-shift { padding: 2px 5px; font-size: 10px; border-radius: 5px; min-width: 24px; }
+        .shift-s1, .shift-s2, .shift-s3 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .shift-m { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+        .shift-off { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+        .shift-cuti, .shift-tlt { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .shift-wfh { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+        .badge-jmlon { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; font-weight: 800; }
+        .badge-uangmakan { background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 800; }
+        .badge-wifi { background: #f8fafc; color: #475569; border-color: #cbd5e1; font-weight: 600; }
+        .badge-hadir { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+        .badge-kapsul, .badge-nama-kapsul { display: inline-block; padding: 4px 11px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; }
+        #tabelJadwal .badge-nama-kapsul { padding: 2px 7px; font-size: 10.5px; border-radius: 6px; }
+        .time-text { font-family: Consolas, monospace; font-weight: 700; color: #334155; }
+        .btn-privasi-selfie { padding: 5px 11px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
         .loading-rekap { text-align: center; padding: 30px; font-weight: 600; color: #64748b; }
-        footer { color: #94a3b8; font-size: 12px; margin-top: 15px; text-align: center; }
 
-        #tab-rekap, #tab-log { padding: 0 !important; }
-        #tab-rekap .rekap-wrapper, #tab-log .rekap-wrapper { border-radius: 0 0 20px 20px; }
-
-        .badge-kapsul {
-            display: inline-block;
-            padding: 4px 10px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-            font-weight: 600;
-        }
-        .badge-nama-kapsul {
-            display: inline-block;
-            padding: 4px 12px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-            font-weight: 600;
-            text-align: center !important;
-        }
+        @keyframes bounceIcon { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+        @keyframes wave { 0%,100% { transform: rotate(0); } 20%,60% { transform: rotate(14deg); } 40% { transform: rotate(-8deg); } 80% { transform: rotate(-4deg); } }
+        @keyframes scaleUp { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
 </head>
 <body>
 
-<div id="imageModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.88); align-items: center; justify-content: center;" onclick="closeImageModal()">
-    <div style="position: relative; max-width: 90%; max-height: 90%; text-align: center;" onclick="event.stopPropagation()">
-        <span onclick="closeImageModal()" style="position: absolute; top: -40px; right: 0; color: #fff; font-size: 35px; font-weight: bold; cursor: pointer; background: rgba(15, 23, 42, 0.75); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</span>
-        <div id="modalCaption" style="color: #f8fafc; font-size: 13px; font-weight: 700; margin-bottom: 10px; background: rgba(15, 23, 42, 0.85); padding: 6px 14px; border-radius: 999px; display: inline-block; border: 1px solid #334155;"></div>
-        <br>
-        <img id="modalImg" src="" style="max-width: 100%; max-height: 80vh; border-radius: 12px; border: 3px solid #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.5);" alt="Foto Selfie Full">
+<div id="imageModal" onclick="closeImageModal()">
+    <div style="position:relative; max-width:90%; max-height:90%;" onclick="event.stopPropagation()">
+        <span onclick="closeImageModal()" style="position:absolute; top:-40px; right:0; color:#fff; font-size:32px; font-weight:bold; cursor:pointer; background:rgba(15,23,42,0.75); width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;">&times;</span>
+        <div id="modalCaption" style="color:#f8fafc; font-size:13px; font-weight:700; margin-bottom:10px; background:rgba(15,23,42,0.85); padding:6px 14px; border-radius:999px; display:inline-block; border:1px solid #334155;"></div><br>
+        <img id="modalImg" src="" alt="Foto Selfie Full">
     </div>
 </div>
 
 <div id="privasiModal" onclick="tutupModalPrivasi()">
     <div class="privasi-card" onclick="event.stopPropagation()">
-        <button type="button" onclick="tutupModalPrivasi()" style="position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-weight: bold; cursor: pointer;">✕</button>
-        <div style="font-size: 34px; margin-bottom: 8px;">🔒</div>
-        <h3 style="font-size: 16px; color: #0f172a; margin-bottom: 8px;">Foto Selfie Khusus Admin Staff</h3>
-        <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 16px;">
-            Foto selfie <b id="privasiNamaStaff">Staff</b> hanya dapat dilihat oleh <b>Admin Khusus Staff</b> (Rifai, Andri, Fadil, Yasin).
-        </p>
+        <button type="button" onclick="tutupModalPrivasi()" style="position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; border:none; background:#f1f5f9; color:#334155; font-weight:bold; cursor:pointer;">✕</button>
+        <div style="font-size:34px; margin-bottom:8px;">🔒</div>
+        <h3 style="font-size:16px; color:#0f172a; margin-bottom:8px;">Foto Selfie Khusus Admin Staff</h3>
+        <p style="font-size:13px; color:#475569; line-height:1.5; margin-bottom:16px;">Foto selfie <b id="privasiNamaStaff">Staff</b> hanya dapat dilihat oleh <b>Admin Khusus Staff</b> (Rifai, Andri, Fadil, Yasin).</p>
         <button type="button" onclick="arahKeLoginDashboard()" class="btn-login-custom">🔐 Login Admin Khusus Staff</button>
     </div>
 </div>
 
 <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('scanner', this)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="3" height="3"></rect><rect x="14" y="7" width="3" height="3"></rect><rect x="7" y="14" width="3" height="3"></rect><path d="M14 14h3v3h-3z"></path></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="3" height="3"/><rect x="14" y="7" width="3" height="3"/><rect x="7" y="14" width="3" height="3"/><path d="M14 14h3v3h-3z"/></svg>
         Scanner
     </button>
     <button class="tab-btn" onclick="switchTab('peraturan', this)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Peraturan
     </button>
     <button id="btnTabDashboard" class="tab-btn" onclick="switchTab('admin', this)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
         Dashboard
     </button>
 </div>
@@ -1285,13 +231,11 @@
     <video id="selfieVideo" autoplay playsinline></video>
     <div class="selfie-guide-overlay"></div>
     <div class="selfie-header">
-        <h3 style="font-size: 15px; color: #38bdf8; font-weight: 700; margin: 0;">📸 Ambil Foto Selfie</h3>
-        <p id="selfieStaffName" style="font-size: 13px; color: #e2e8f0; margin-top: 3px; font-weight: 500;"></p>
+        <h3 style="font-size:15px; color:#38bdf8; font-weight:700;">📸 Ambil Foto Selfie</h3>
+        <p id="selfieStaffName" style="font-size:13px; color:#e2e8f0; margin-top:3px;"></p>
     </div>
     <div class="selfie-footer">
-        <button class="btn-capture" onclick="ambilFotoDanKirim()">
-            <span style="font-size: 18px;">📸</span> Ambil & Kirim Absen Masuk
-        </button>
+        <button class="btn-capture" onclick="ambilFotoDanKirim()"><span>📸</span> Ambil & Kirim Absen Masuk</button>
     </div>
 </div>
 
@@ -1300,44 +244,35 @@
         <div class="overlay-icon" id="overlayIcon">✅</div>
         <div class="overlay-title" id="overlayTitle">Absen Berhasil</div>
         <div class="overlay-name" id="overlayName">Nama Staff</div>
-        <div class="overlay-time" id="overlayTime">📅 11 Agustus 2026</div>
-        <div class="overlay-wifi" id="overlayWifi">📡 Jaringan Wi-Fi: -</div>
-        <div class="overlay-msg-box">
-            <span id="overlayMsg">Pesan mutiara...</span>
-        </div>
+        <div class="overlay-time" id="overlayTime"></div>
+        <div class="overlay-wifi" id="overlayWifi"></div>
+        <div class="overlay-msg-box"><span id="overlayMsg">Pesan mutiara...</span></div>
     </div>
 </div>
 
+<!-- TAB SCANNER -->
 <div id="tab-scanner" class="container active">
     <div class="header-brand">
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1>ABSENSI QR</h1>
     </div>
-    <div class="clock-box" id="clock"><span id="tanggal">Memuat...</span> | <span id="jam">00:00:00</span></div>
+    <div class="clock-box"><span id="tanggal">Memuat...</span> | <span id="jam">00:00:00</span></div>
     <div class="wifi-info-box" onclick="deteksiIPDanWifi(true)" title="Ketuk untuk refresh jaringan">
         <span>📡 Jaringan: <b id="namaWifiText">Mendeteksi wifi kantor...</b></span>
         <span class="refresh-text-action">
-            <svg class="refresh-icon-custom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-            </svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             (Ketuk untuk refresh)
         </span>
     </div>
-
     <div class="marquee-box">
-        <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 SELFI WAJAH ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.
-        </marquee>
+        <marquee scrollamount="5">📢 SELFI WAJAH ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.</marquee>
     </div>
-
     <div class="instruction-sub">💡 Silakan scan QR Code untuk absensi</div>
-    <div class="scanner-wrapper">
-        <div id="reader"></div>
-    </div>
+    <div class="scanner-wrapper"><div id="reader"></div></div>
 </div>
 
+<!-- TAB JADWAL BULANAN -->
 <div id="tab-rekap" class="container">
     <div class="header-brand">
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
@@ -1353,21 +288,12 @@
             <span id="badgeStatusBulan" class="month-pill-badge month-pill-current">● Bulan Berjalan</span>
             <div class="month-select-wrapper">
                 <span class="month-select-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </span>
-                <select id="selectBulanJadwal" class="month-select-elegant" onchange="gantiBulanJadwal(this.value)" title="Pilih Periode Jadwal (-1 Bulan s/d +3 Bulan)">
-                </select>
+                <select id="selectBulanJadwal" class="month-select-elegant" onchange="gantiBulanJadwal(this.value)"></select>
             </div>
-            <button type="button" class="btn-refresh-jadwal" onclick="muatUlangJadwalAktif()" title="Segarkan data jadwal bulan terpilih">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="23 4 23 10 17 10"></polyline>
-                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-                </svg>
+            <button type="button" class="btn-refresh-jadwal" onclick="muatUlangJadwalAktif()" title="Segarkan jadwal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             </button>
         </div>
     </div>
@@ -1376,13 +302,14 @@
     </div>
 </div>
 
+<!-- TAB LOG HARI INI -->
 <div id="tab-log" class="container">
     <div class="header-brand">
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1>LOG ABSEN HARI INI</h1>
-        <div id="liveClockLog" style="font-size: 12px; color: #cbd5e1; font-weight: 600; margin-top: 4px;">Memuat waktu...</div>
-        <div id="statusPrivasiLogBadge" style="margin-top: 6px;"></div>
+        <div id="liveClockLog" style="font-size:12px; color:#cbd5e1; font-weight:600; margin-top:4px;">Memuat waktu...</div>
+        <div id="statusPrivasiLogBadge" style="margin-top:6px;"></div>
     </div>
     <div class="search-box-wrapper">
         <input type="text" id="searchLog" class="search-input" placeholder="🔍 Cari nama staff ..." onkeyup="filterTabelLog()">
@@ -1392,6 +319,7 @@
     </div>
 </div>
 
+<!-- TAB PERATURAN -->
 <div id="tab-peraturan" class="container">
     <div class="header-brand">
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
@@ -1400,10 +328,7 @@
     </div>
     <div class="peraturan-body">
         <div class="peraturan-card-box">
-            <div class="peraturan-title-bar">
-                <span>📋 Peraturan Cuti MMBC Tour and Travel</span>
-            </div>
-
+            <div class="peraturan-title-bar"><span>📋 Peraturan Cuti MMBC Tour and Travel</span></div>
             <ul class="peraturan-list">
                 <li><b class="poin-huruf">a.</b> Konfirmasi Cuti <b>H-1</b> sebelum hari pelaksanaan.</li>
                 <li><b class="poin-huruf">b.</b> Cuti <b>urgent/mendesak</b> dapat dikondisikan dengan manajemen.</li>
@@ -1422,6 +347,7 @@
     </div>
 </div>
 
+<!-- TAB DASHBOARD ADMIN -->
 <div id="tab-admin" class="container">
     <div class="header-brand">
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
@@ -1432,1536 +358,711 @@
     <div id="authOverlay" class="login-wrapper">
         <div class="login-notice-box">
             <div class="notice-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <div class="notice-text">
+            <div>
                 <span class="notice-title">Akses Terbatas</span>
                 <span class="notice-desc">Silakan login untuk melihat jadwal bulanan & log absensi. Foto selfie khusus Admin Staff.</span>
             </div>
         </div>
-
         <div class="form-group-container">
+            <input type="text" id="adminUsernameInput" class="form-control-custom" placeholder="Username...">
             <div class="input-group-custom">
-                <input type="text" id="adminUsernameInput" class="form-control-custom" placeholder="Username...">
+                <input type="password" id="adminPassInput" class="form-control-custom" placeholder="Password..." style="padding-right:45px;">
+                <span onclick="togglePasswordVisibilitas(this)" class="password-toggle-icon" title="Tampilkan/Sembunyikan Password">👁️</span>
             </div>
-
-            <div class="input-group-custom">
-                <input type="password" id="adminPassInput" class="form-control-custom" placeholder="Password..." style="padding-right: 45px;">
-                <span onclick="togglePasswordVisibilitas()" class="password-toggle-icon" title="Tampilkan/Sembunyikan Password">
-                    👁️
-                </span>
-            </div>
-
             <button id="btnLoginAdmin" onclick="cekPasswordAdmin()" class="btn-login-custom">Masuk ke Dashboard</button>
-
-            <div id="authError" style="color: #dc2626; font-size: 12px; margin-top: 8px; display: none; text-align: center;">
-                ❌ Password salah!
-            </div>
+            <div id="authError" style="color:#dc2626; font-size:12px; display:none; text-align:center;">❌ Password salah!</div>
         </div>
     </div>
 
-    <div id="adminContentBody" style="display: none;">
+    <div id="adminContentBody" style="display:none;">
         <div class="admin-topbar">
             <div class="admin-profile-group">
                 <div class="admin-avatar-circle" id="adminAvatarInitial">A</div>
                 <div>
                     <div class="admin-welcome-label">Selamat Datang</div>
                     <h3 class="admin-welcome-name" id="salamNamaAdmin">Admin</h3>
-                    <div id="badgeRoleAdmin" style="margin-top: 6px;"></div>
+                    <div id="badgeRoleAdmin" style="margin-top:6px;"></div>
                 </div>
             </div>
             <button type="button" onclick="logoutAdmin()" class="btn-logout-subtle">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                 Keluar
             </button>
         </div>
 
         <div class="admin-body-grid">
             <div>
-                <div class="admin-section-label">
-                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #2563eb; display: inline-block;"></span>
-                    Menu Manajemen
-                </div>
+                <div class="admin-section-label"><span style="width:6px; height:6px; border-radius:50%; background:#2563eb;"></span> Menu Manajemen</div>
                 <div class="admin-menu-cards">
                     <button type="button" class="admin-action-card card-theme-blue" onclick="bukaMenuAdminTab('log')">
                         <div class="card-left-group">
                             <div class="card-icon-box card-icon-blue">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             </div>
                             <div>
                                 <div class="card-text-title">Log Absensi Hari Ini</div>
                                 <div class="card-text-desc">Pantau jam masuk, pulang, status keterlambatan & foto selfie.</div>
                             </div>
                         </div>
-                        <span class="card-chevron">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </span>
+                        <span class="card-chevron">›</span>
                     </button>
-
                     <button type="button" class="admin-action-card card-theme-indigo" onclick="bukaMenuAdminTab('rekap')">
                         <div class="card-left-group">
                             <div class="card-icon-box card-icon-indigo">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </div>
                             <div>
                                 <div class="card-text-title">Jadwal Bulanan</div>
                                 <div class="card-text-desc">Cek pembagian shift, jumlah hari kerja & rincian uang makan.</div>
                             </div>
                         </div>
-                        <span class="card-chevron">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </span>
+                        <span class="card-chevron">›</span>
                     </button>
                 </div>
             </div>
 
-            <div id="kotakUpdateIpWifi" class="admin-wifi-panel" style="display: none;">
+            <div id="kotakUpdateIpWifi" class="admin-wifi-panel" style="display:none;">
                 <div class="wifi-panel-header">
                     <div class="wifi-title-row">
                         <div class="wifi-badge-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                         </div>
                         <div>
-                            <div style="font-size: 14px; font-weight: 800; color: #0f172a;">Pengaturan IP Wi-Fi Kantor</div>
-                            <div style="font-size: 11.5px; color: #475569;">Sinkronkan IP publik jaringan aktif untuk validasi absensi.</div>
+                            <div style="font-size:14px; font-weight:800; color:#0f172a;">Pengaturan IP Wi-Fi Kantor</div>
+                            <div style="font-size:11.5px; color:#475569;">Sinkronkan IP publik jaringan aktif untuk validasi absensi.</div>
                         </div>
                     </div>
                     <div class="wifi-ip-pill">
-                        <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);"></span>
+                        <span style="width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
                         <span id="adminCurrentIp">Mendeteksi IP...</span>
                     </div>
                 </div>
-
-                <label for="targetWifi" style="display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px;">Pilih Wi-Fi yang akan diperbarui:</label>
+                <label for="targetWifi" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Pilih Wi-Fi yang akan diperbarui:</label>
                 <div class="wifi-form-row">
                     <select id="targetWifi">
                         <option value="basecamp">Basecamp MMBC</option>
                         <option value="megavision">Megavision</option>
                         <option value="mmbc digital">MMBC DIGITAL</option>
                     </select>
-                    <button type="button" onclick="updateIpKantorDariTab()" class="btn-update-wifi-modern">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                        Perbarui IP Wi-Fi
-                    </button>
+                    <button type="button" onclick="updateIpKantorDariTab(this)" class="btn-update-wifi-modern">🔄 Perbarui IP Wi-Fi</button>
                 </div>
-                <div id="statusMsgAdmin" style="margin-top: 10px; font-size: 12px; font-weight: 600;"></div>
+                <div id="statusMsgAdmin" style="margin-top:10px; font-size:12px; font-weight:600;"></div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    const API = "https://script.google.com/macros/s/AKfycbzKcfMXWKhdLhRZKNNhxjFxPZu8Pcs4OTqYxchHS4Ua4geP1lkqjv91giu7kftktbmH/exec";
+const API = "https://script.google.com/macros/s/AKfycbzKcfMXWKhdLhRZKNNhxjFxPZu8Pcs4OTqYxchHS4Ua4geP1lkqjv91giu7kftktbmH/exec";
+const BULAN_ARR = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const HARI_ARR = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const ADMIN_KHUSUS = ["rifai","ahmad rifai alhapid","andri","andri irawan","fadil","m fadil","yasin","m yasin akbar"];
 
-    const namaBulanArr = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-    const currentDate = new Date();
-    const bulanBerjalan = namaBulanArr[currentDate.getMonth()] + " " + currentDate.getFullYear();
+const nowInit = new Date();
+const bulanBerjalan = `${BULAN_ARR[nowInit.getMonth()]} ${nowInit.getFullYear()}`;
+let bulanJadwalTerpilih = bulanBerjalan;
+window.cacheJadwalBulanan = {};
+window.daftarBulanServer = null;
 
-    let bulanJadwalTerpilih = bulanBerjalan;
-    window.cacheJadwalBulanan = {};
-    window.daftarBulanServer = null;
+let qr = null, sedangProses = false, lastScanTime = 0, streamSelfie = null, activeStaffId = "", userIP = "", isCheckingWifi = false, pendingTargetTab = null, searchTimeout = null;
 
-    function buatDaftarRentangBulanDefault() {
-        const list = [];
-        for (let offset = -1; offset <= 3; offset++) {
-            const d = new Date(currentDate.getFullYear(), currentDate.getMonth() + offset, 1);
-            const label = namaBulanArr[d.getMonth()] + " " + d.getFullYear();
-            list.push({
-                nama: label,
-                offset: offset,
-                isBerjalan: offset === 0
-            });
-        }
-        return list;
+// --- HELPER AUTH & PROFIL ---
+const isUserLoggedIn = () => localStorage.getItem("adminLoggedIn") === "true" && Boolean(localStorage.getItem("adminUsername"));
+const isAdminKhususStaffAktif = () => {
+    if (!isUserLoggedIn()) return false;
+    const u = (localStorage.getItem("adminUsername") || "").toLowerCase();
+    const n = (localStorage.getItem("adminNama") || "").toLowerCase();
+    return ADMIN_KHUSUS.some(k => u.includes(k) || n.includes(k));
+};
+
+function ekstrakDriveFileId(val) {
+    const str = String(val || "").trim();
+    if (!str) return "";
+    if (str.includes("id=")) {
+        try { return new URLSearchParams(str.split("?")[1]).get("id") || ""; } catch(e) {}
+    }
+    if (str.includes("/d/")) return (str.split("/d/")[1] || "").split("/")[0];
+    return str;
+}
+
+function terapkanTampilanAdmin(namaLengkap, username, fotoProfilUrl = "") {
+    window.adminLoginNama = username;
+    document.getElementById("salamNamaAdmin").innerText = namaLengkap;
+
+    const avatarEl = document.getElementById("adminAvatarInitial");
+    const inisial = (namaLengkap || "A").trim().charAt(0).toUpperCase();
+    const fileId = ekstrakDriveFileId(fotoProfilUrl);
+
+    if (fileId && fileId.length >= 10) {
+        const imgUrl = `https://lh3.googleusercontent.com/d/${fileId}=s250`;
+        avatarEl.innerHTML = `<img src="${imgUrl}" alt="${namaLengkap}" onerror="this.parentElement.textContent='${inisial}'">`;
+    } else if (fotoProfilUrl && fotoProfilUrl.startsWith("http")) {
+        avatarEl.innerHTML = `<img src="${fotoProfilUrl}" alt="${namaLengkap}" onerror="this.parentElement.textContent='${inisial}'">`;
+    } else {
+        avatarEl.textContent = inisial;
     }
 
-    function renderDropdownBulanJadwal(daftarBulan, bulanAktif) {
-        const selectEl = document.getElementById("selectBulanJadwal");
-        const sumberList = (Array.isArray(daftarBulan) && daftarBulan.length > 0)
-            ? daftarBulan
-            : buatDaftarRentangBulanDefault();
+    const isKhusus = isAdminKhususStaffAktif();
+    document.getElementById("badgeRoleAdmin").innerHTML = isKhusus
+        ? `<span style="display:inline-block; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;">⭐ Admin (Akses Foto Selfie & Update Wi-Fi)</span>`
+        : `<span style="display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;">👤 Staff (No Akses Foto Selfie)</span>`;
 
-        if (selectEl) {
-            selectEl.innerHTML = "";
-            sumberList.forEach(item => {
-                const opt = document.createElement("option");
-                opt.value = item.nama;
-                let suffix = "";
-                if (item.offset === 0) {
-                    suffix = " (Bulan Ini)";
-                    opt.className = "opt-current";
-                } else if (item.offset < 0) {
-                    suffix = " (Bulan Lalu)";
-                    opt.className = "opt-past";
-                } else {
-                    suffix = " (Mendatang)";
-                    opt.className = "opt-future";
-                }
-                opt.textContent = item.nama + suffix;
-                if (item.nama === bulanAktif) opt.selected = true;
-                selectEl.appendChild(opt);
-            });
-        }
+    document.getElementById("authOverlay").style.display = "none";
+    document.getElementById("adminContentBody").style.display = "block";
 
-        updateHeaderDanBadgeBulan(bulanAktif, sumberList);
+    const kotakIp = document.getElementById("kotakUpdateIpWifi");
+    kotakIp.style.display = isKhusus ? "block" : "none";
+    if (isKhusus) {
+        fetch("https://api.ipify.org?format=json").then(r => r.json()).then(d => {
+            window.adminMyIp = d.ip;
+            document.getElementById("adminCurrentIp").innerText = "IP Publik: " + d.ip;
+        }).catch(() => document.getElementById("adminCurrentIp").innerText = "Gagal mendeteksi IP");
     }
+}
 
-    function updateHeaderDanBadgeBulan(namaBulan, sumberList) {
-        const headerEl = document.getElementById("judulBulanHeader");
-        if (headerEl) {
-            headerEl.innerText = "JADWAL " + String(namaBulan || bulanBerjalan).toUpperCase();
-        }
+async function cekPasswordAdmin(retries = 1) {
+    const inputUser = document.getElementById("adminUsernameInput").value.trim();
+    const inputVal = document.getElementById("adminPassInput").value.trim();
+    const errorEl = document.getElementById("authError");
+    const btnLogin = document.getElementById("btnLoginAdmin");
 
-        const badgeEl = document.getElementById("badgeStatusBulan");
-        const selectEl = document.getElementById("selectBulanJadwal");
-        const iconEl = document.querySelector(".month-select-icon");
-
-        const listRef = sumberList || window.daftarBulanServer || buatDaftarRentangBulanDefault();
-        const found = listRef.find(b => b.nama === namaBulan);
-        const offset = found ? found.offset : 0;
-
-        if (badgeEl) badgeEl.className = "month-pill-badge ";
-        if (selectEl) {
-            selectEl.value = namaBulan;
-            selectEl.classList.remove("select-current", "select-past", "select-future");
-        }
-
-        if (offset === 0) {
-            if (badgeEl) {
-                badgeEl.className += "month-pill-current";
-                badgeEl.innerText = "● Bulan Berjalan";
-            }
-            if (selectEl) selectEl.classList.add("select-current");
-            if (iconEl) iconEl.style.color = "#1d4ed8";
-        } else if (offset < 0) {
-            if (badgeEl) {
-                badgeEl.className += "month-pill-past";
-                badgeEl.innerText = "◀ 1 Bulan Lalu";
-            }
-            if (selectEl) selectEl.classList.add("select-past");
-            if (iconEl) iconEl.style.color = "#475569";
-        } else {
-            if (badgeEl) {
-                badgeEl.className += "month-pill-future";
-                badgeEl.innerText = "▶ Jadwal Mendatang";
-            }
-            if (selectEl) selectEl.classList.add("select-future");
-            if (iconEl) iconEl.style.color = "#047857";
-        }
+    if (!inputUser || !inputVal) {
+        errorEl.style.display = "block";
+        errorEl.innerText = "Username dan Password tidak boleh kosong!";
+        return;
     }
+    errorEl.style.display = "none";
+    btnLogin.innerText = retries === 1 ? "Memeriksa..." : "Menghubungkan ulang...";
+    btnLogin.disabled = true;
 
-    function gantiBulanJadwal(bulanBaru) {
-        if (!bulanBaru || bulanBaru === bulanJadwalTerpilih) return;
-        bulanJadwalTerpilih = bulanBaru;
-        updateHeaderDanBadgeBulan(bulanJadwalTerpilih);
+    try {
+        const res = await (await fetch(API, { method: "POST", body: JSON.stringify({ action: "login", username: inputUser, password: inputVal }) })).json();
+        if (res && res.sukses) {
+            const namaFinal = res.nama || inputUser;
+            const fotoFinal = res.foto || "";
+            localStorage.setItem("adminLoggedIn", "true");
+            localStorage.setItem("adminNama", namaFinal);
+            localStorage.setItem("adminUsername", inputUser);
+            localStorage.setItem("adminFoto", fotoFinal);
 
-        if (window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
-            renderTabelJadwalDariData(window.cacheJadwalBulanan[bulanJadwalTerpilih]);
-            filterTabelJadwal();
-            return;
-        }
-
-        loadRekapBulanan(1, bulanJadwalTerpilih);
-    }
-
-    function muatUlangJadwalAktif() {
-        delete window.cacheJadwalBulanan[bulanJadwalTerpilih];
-        loadRekapBulanan(1, bulanJadwalTerpilih);
-    }
-
-    renderDropdownBulanJadwal(null, bulanJadwalTerpilih);
-
-    const DAFTAR_ADMIN_KHUSUS_STAFF = [
-        "rifai", "ahmad rifai alhapid",
-        "andri", "andri irawan",
-        "fadil", "m fadil",
-        "yasin", "m yasin akbar"
-    ];
-
-    let qr = null;
-    let sedangProses = false;
-    let lastScanTime = 0;
-    let streamSelfie = null;
-    let activeStaffId = "";
-    let userIP = "";
-    let isCheckingWifi = false;
-    let pendingTargetTab = null;
-
-    function isUserLoggedIn() {
-        return localStorage.getItem("adminLoggedIn") === "true" && Boolean(localStorage.getItem("adminUsername"));
-    }
-
-    function isAdminKhususStaffAktif() {
-        if (!isUserLoggedIn()) return false;
-        const uname = String(localStorage.getItem("adminUsername") || "").trim().toLowerCase();
-        const nama = String(localStorage.getItem("adminNama") || "").trim().toLowerCase();
-        return DAFTAR_ADMIN_KHUSUS_STAFF.some(k => uname.includes(k) || nama.includes(k));
-    }
-
-    function renderHtmlWajibLogin(jenisHalaman) {
-        return `
-            <div class="locked-data-box">
-                <div style="font-size: 38px; margin-bottom: 10px;">🔐</div>
-                <h3 style="font-size: 16px; color: #0f172a; margin-bottom: 6px;">Login Diperlukan</h3>
-                <p style="font-size: 13px; color: #64748b; max-width: 380px; margin: 0 auto 18px auto; line-height: 1.5;">
-                    Silakan login terlebih dahulu untuk mengakses <b>${jenisHalaman}</b>.
-                </p>
-                <div style="max-width: 240px; margin: 0 auto;">
-                    <button type="button" onclick="bukaFormLoginUntukTab('${jenisHalaman.toLowerCase().includes('jadwal') ? 'rekap' : 'log'}')" class="btn-login-custom">
-                        🔑 Login Sekarang
-                    </button>
-                </div>
-            </div>
-        `;
-    }
-
-    function bukaFormLoginUntukTab(targetTab) {
-        pendingTargetTab = targetTab;
-        const btnDash = document.getElementById("btnTabDashboard");
-        switchTab("admin", btnDash);
-        const inp = document.getElementById("adminUsernameInput");
-        if (inp) setTimeout(() => inp.focus(), 100);
-    }
-
-    function updateStatusPrivasiLogBadge() {
-        const el = document.getElementById("statusPrivasiLogBadge");
-        if (!el) return;
-        if (!isUserLoggedIn()) {
-            el.innerHTML = `<span style="display:inline-block; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;">🔒 Wajib Login untuk Melihat Log</span>`;
-            return;
-        }
-        const namaAdmin = localStorage.getItem("adminNama") || localStorage.getItem("adminUsername") || "Admin";
-        if (isAdminKhususStaffAktif()) {
-            el.innerHTML = `<span style="display:inline-block; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;">⭐ Admin Khusus Staff (${namaAdmin}) • Foto Selfie Terbuka</span>`;
-        } else {
-            el.innerHTML = `<span style="display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;">👤 Staff (${namaAdmin}) • Foto Selfie Privat</span>`;
-        }
-    }
-
-    function renderSelFotoSelfie(cellText, namaStaff, jamMasuk) {
-        const namaSafe = String(namaStaff || "Staff").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-        const jamSafe = String(jamMasuk || "-").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-
-        if (!isAdminKhususStaffAktif()) {
-            return `<button type="button" class="btn-privasi-selfie" onclick="bukaModalPrivasi('${namaSafe}')" title="Foto hanya dapat dilihat oleh Admin Khusus Staff">🔒 Privat</button>`;
-        }
-
-        if (cellText && cellText.trim() !== "" && cellText !== "Tanpa Foto") {
-            let rawVal = cellText.trim();
-            let fileId = "";
-            if (rawVal.includes("id=")) {
-                try {
-                    const urlParams = new URLSearchParams(rawVal.split('?')[1]);
-                    fileId = urlParams.get('id');
-                } catch(e) {}
-            } else if (rawVal.includes("/d/")) {
-                const parts = rawVal.split('/d/');
-                if (parts[1]) fileId = parts[1].split('/')[0];
-            } else {
-                fileId = rawVal;
-            }
-
-            if (fileId && fileId.length >= 10) {
-                let thumbUrl = `https://lh3.googleusercontent.com/d/${fileId}=s220`;
-                return `
-                    <div style="position: relative; display: inline-block; cursor: pointer;" onclick="openImageModal('${fileId}', '${namaSafe}', '${jamSafe}')" title="Klik untuk memperbesar foto di aplikasi">
-                        <img src="${thumbUrl}" alt="Selfie" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #38bdf8; box-shadow: 0 2px 5px rgba(0,0,0,0.15);" onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=${fileId}';">
-                        <span style="position: absolute; bottom: 0; right: 0; background: #2563eb; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid white;">📷</span>
-                    </div>`;
-            }
-            return `<span class="badge-shift" style="background-color: #f1f5f9; color: #475569;">📷 Ada</span>`;
-        }
-        return `<span class="badge-shift" style="background-color: #f8fafc; color: #94a3b8;">Tanpa Foto</span>`;
-    }
-
-    function bukaModalPrivasi(namaStaff) {
-        const elNama = document.getElementById("privasiNamaStaff");
-        if (elNama) elNama.innerText = namaStaff || "Staff";
-        document.getElementById("privasiModal").style.display = "flex";
-    }
-
-    function tutupModalPrivasi() {
-        document.getElementById("privasiModal").style.display = "none";
-    }
-
-    function arahKeLoginDashboard() {
-        tutupModalPrivasi();
-        if (isUserLoggedIn()) {
-            logoutAdmin(true);
-        }
-        const btnDash = document.getElementById("btnTabDashboard");
-        switchTab("admin", btnDash);
-    }
-
-    function updateBodyScannerClass() {
-        if (document.getElementById('tab-scanner').classList.contains('active')) {
-            document.body.classList.add('scanner-active');
-        } else {
-            document.body.classList.remove('scanner-active');
-        }
-    }
-
-    function switchTab(tabName, btn) {
-        document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-
-        if(tabName === 'scanner') {
-            document.getElementById('tab-scanner').classList.add('active');
-        } else if(tabName === 'rekap') {
-            document.getElementById('tab-rekap').classList.add('active');
-            if (!isUserLoggedIn()) {
-                document.getElementById('rekapContent').innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
-            } else if (!window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
-                loadRekapBulanan(1, bulanJadwalTerpilih);
-            }
-        } else if(tabName === 'log') {
-            document.getElementById('tab-log').classList.add('active');
+            terapkanTampilanAdmin(namaFinal, inputUser, fotoFinal);
             updateStatusPrivasiLogBadge();
-            if (!isUserLoggedIn()) {
-                document.getElementById('logContent').innerHTML = renderHtmlWajibLogin("Log Absensi");
-            } else {
-                loadLogHariIni();
-            }
-        } else if(tabName === 'peraturan') {
-            document.getElementById('tab-peraturan').classList.add('active');
-        } else if(tabName === 'admin') {
-            document.getElementById('tab-admin').classList.add('active');
-        }
-        if (btn) btn.classList.add('active');
-        updateBodyScannerClass();
-    }
-
-    async function cekPasswordAdmin(retries = 1) {
-        let inputUser = document.getElementById("adminUsernameInput").value.trim();
-        let inputVal = document.getElementById("adminPassInput").value.trim();
-        let errorEl = document.getElementById("authError");
-        let btnLogin = document.getElementById("btnLoginAdmin");
-
-        if (!inputUser || !inputVal) {
-            errorEl.style.display = "block";
-            errorEl.innerText = "Username dan Password tidak boleh kosong!";
-            return;
-        }
-
-        errorEl.style.display = "none";
-        btnLogin.innerText = retries === 1 ? "Memeriksa..." : "Menghubungkan ulang...";
-        btnLogin.disabled = true;
-
-        try {
-            let response = await fetch(API, {
-                method: "POST",
-                body: JSON.stringify({ action: "login", username: inputUser, password: inputVal })
-            });
-
-            let textData = await response.text();
-            let res;
-            try {
-                res = JSON.parse(textData);
-            } catch(e) {
-                throw new Error("Respons server tidak valid.");
-            }
-
-            if (res && res.sukses) {
-                localStorage.setItem("adminLoggedIn", "true");
-                localStorage.setItem("adminNama", res.nama || inputUser);
-                localStorage.setItem("adminUsername", inputUser);
-
-                terapkanTampilanAdmin(res.nama || inputUser, inputUser);
-                updateStatusPrivasiLogBadge();
-
-                if (pendingTargetTab) {
-                    const nextTab = pendingTargetTab;
-                    pendingTargetTab = null;
-                    bukaMenuAdminTab(nextTab);
-                }
-            } else {
-                errorEl.style.display = "block";
-                errorEl.innerText = "❌ " + (res && res.pesan ? res.pesan : "Username atau Password Salah!");
-            }
-        } catch (err) {
-            if (retries > 0) {
-                errorEl.style.display = "block";
-                errorEl.innerText = "⏳ Server sedang merespons (cold start), mencoba ulang otomatis...";
-                setTimeout(() => cekPasswordAdmin(retries - 1), 2000);
-                return;
-            } else {
-                errorEl.style.display = "block";
-                errorEl.innerText = "❌ Gagal terhubung ke server. Periksa koneksi internet Anda.";
-            }
-        } finally {
-            if (retries <= 0) {
-                btnLogin.innerText = "Masuk ke Dashboard";
-                btnLogin.disabled = false;
-            }
-        }
-    }
-
-    function terapkanTampilanAdmin(namaLengkap, username) {
-        window.adminLoginNama = username;
-
-        let elSalam = document.getElementById("salamNamaAdmin");
-        if (elSalam) {
-            elSalam.innerText = namaLengkap;
-        }
-
-        const avatarEl = document.getElementById("adminAvatarInitial");
-        if (avatarEl && namaLengkap) {
-            avatarEl.innerText = namaLengkap.trim().charAt(0).toUpperCase();
-        }
-
-        const isKhusus = isAdminKhususStaffAktif();
-        const badgeRole = document.getElementById("badgeRoleAdmin");
-        if (badgeRole) {
-            badgeRole.innerHTML = isKhusus
-                ? `<span style="display:inline-block; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;">⭐ Admin (Akses Foto Selfie & Update Wi-Fi)</span>`
-                : `<span style="display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;">👤 Staff (No Akses Foto Selfie)</span>`;
-        }
-
-        document.getElementById("authOverlay").style.display = "none";
-        document.getElementById("adminContentBody").style.display = "block";
-
-        const kotakUpdateIp = document.getElementById("kotakUpdateIpWifi");
-        if (isKhusus) {
-            if (kotakUpdateIp) kotakUpdateIp.style.display = "block";
-            muatIpAdmin();
+            if (pendingTargetTab) { const t = pendingTargetTab; pendingTargetTab = null; bukaMenuAdminTab(t); }
         } else {
-            if (kotakUpdateIp) kotakUpdateIp.style.display = "none";
+            errorEl.style.display = "block";
+            errorEl.innerText = "❌ " + (res?.pesan || "Username atau Password Salah!");
         }
-    }
-
-    function logoutAdmin(silent = false) {
-        if (!silent && !confirm("Apakah Anda yakin ingin keluar dari akun admin?")) {
+    } catch (err) {
+        if (retries > 0) {
+            errorEl.style.display = "block";
+            errorEl.innerText = "⏳ Server sedang merespons, mencoba ulang otomatis...";
+            setTimeout(() => cekPasswordAdmin(retries - 1), 2000);
             return;
         }
-        localStorage.removeItem("adminLoggedIn");
-        localStorage.removeItem("adminNama");
-        localStorage.removeItem("adminUsername");
-        window.cacheJadwalBulanan = {};
+        errorEl.style.display = "block";
+        errorEl.innerText = "❌ Gagal terhubung ke server.";
+    } finally {
+        if (retries <= 0) { btnLogin.innerText = "Masuk ke Dashboard"; btnLogin.disabled = false; }
+    }
+}
 
-        document.getElementById("authOverlay").style.display = "block";
-        document.getElementById("adminContentBody").style.display = "none";
-        document.getElementById("adminPassInput").value = "";
-        document.getElementById("adminUsernameInput").value = "";
+function logoutAdmin(silent = false) {
+    if (!silent && !confirm("Apakah Anda yakin ingin keluar dari akun admin?")) return;
+    ["adminLoggedIn","adminNama","adminUsername","adminFoto"].forEach(k => localStorage.removeItem(k));
+    window.cacheJadwalBulanan = {};
+    document.getElementById("authOverlay").style.display = "block";
+    document.getElementById("adminContentBody").style.display = "none";
+    document.getElementById("adminPassInput").value = "";
+    document.getElementById("adminUsernameInput").value = "";
+    document.getElementById("rekapContent").innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
+    document.getElementById("logContent").innerHTML = renderHtmlWajibLogin("Log Absensi");
+    updateStatusPrivasiLogBadge();
+}
+
+function togglePasswordVisibilitas(iconEl) {
+    const inp = document.getElementById("adminPassInput");
+    inp.type = inp.type === "password" ? "text" : "password";
+    iconEl.innerText = inp.type === "password" ? "👁️" : "🙈";
+}
+
+function updateIpKantorDariTab(btnUpdate) {
+    if (!isAdminKhususStaffAktif()) return alert("Akses ditolak! Khusus Admin Staff.");
+    if (!window.adminMyIp) return alert("IP belum terdeteksi, mohon tunggu sebentar...");
+    const msg = document.getElementById("statusMsgAdmin");
+    btnUpdate.disabled = true; btnUpdate.style.opacity = "0.6";
+    msg.style.color = "#1e293b"; msg.innerText = "Sedang memperbarui IP Wi-Fi kantor...";
+
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "updateWifi", ip: window.adminMyIp, target: document.getElementById("targetWifi").value, namaStaff: window.adminLoginNama || "Manual Staff" }) })
+    .then(r => r.json()).then(res => {
+        msg.style.color = res.sukses ? "#059669" : "#dc2626";
+        msg.innerText = (res.sukses ? "✅ " : "❌ ") + res.pesan;
+    }).catch(() => { msg.style.color = "#dc2626"; msg.innerText = "❌ Terjadi kesalahan koneksi."; })
+    .finally(() => { btnUpdate.disabled = false; btnUpdate.style.opacity = "1"; });
+}
+
+// --- NAVIGASI TAB ---
+function renderHtmlWajibLogin(judul) {
+    const target = judul.toLowerCase().includes("jadwal") ? "rekap" : "log";
+    return `<div class="locked-data-box"><div style="font-size:38px;margin-bottom:10px;">🔐</div><h3 style="font-size:16px;color:#0f172a;margin-bottom:6px;">Login Diperlukan</h3><p style="font-size:13px;color:#64748b;max-width:380px;margin:0 auto 18px;">Silakan login terlebih dahulu untuk mengakses <b>${judul}</b>.</p><div style="max-width:240px;margin:0 auto;"><button type="button" onclick="bukaFormLoginUntukTab('${target}')" class="btn-login-custom">🔑 Login Sekarang</button></div></div>`;
+}
+
+function bukaFormLoginUntukTab(targetTab) {
+    pendingTargetTab = targetTab;
+    switchTab("admin", document.getElementById("btnTabDashboard"));
+    setTimeout(() => document.getElementById("adminUsernameInput")?.focus(), 100);
+}
+
+function switchTab(tabName, btn) {
+    document.querySelectorAll(".container, .tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tabName)?.classList.add("active");
+    if (btn) btn.classList.add("active");
+
+    if (tabName === "rekap") {
+        if (!isUserLoggedIn()) document.getElementById("rekapContent").innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
+        else if (!window.cacheJadwalBulanan[bulanJadwalTerpilih]) loadRekapBulanan(1, bulanJadwalTerpilih);
+    } else if (tabName === "log") {
+        updateStatusPrivasiLogBadge();
+        if (!isUserLoggedIn()) document.getElementById("logContent").innerHTML = renderHtmlWajibLogin("Log Absensi");
+        else loadLogHariIni();
+    }
+}
+
+function bukaMenuAdminTab(menu) {
+    if (!isUserLoggedIn()) return bukaFormLoginUntukTab(menu);
+    switchTab(menu, null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// --- JADWAL BULANAN (-1 s/d +3 BULAN) ---
+function buatDaftarRentangBulanDefault() {
+    return [-1, 0, 1, 2, 3].map(offset => {
+        const d = new Date(nowInit.getFullYear(), nowInit.getMonth() + offset, 1);
+        return { nama: `${BULAN_ARR[d.getMonth()]} ${d.getFullYear()}`, offset, isBerjalan: offset === 0 };
+    });
+}
+
+function renderDropdownBulanJadwal(daftarBulan, bulanAktif) {
+    const selectEl = document.getElementById("selectBulanJadwal");
+    const list = (Array.isArray(daftarBulan) && daftarBulan.length) ? daftarBulan : buatDaftarRentangBulanDefault();
+    if (selectEl) {
+        selectEl.innerHTML = list.map(item => {
+            const suf = item.offset === 0 ? " (Bulan Ini)" : item.offset < 0 ? " (Bulan Lalu)" : " (Mendatang)";
+            return `<option value="${item.nama}" ${item.nama === bulanAktif ? "selected" : ""}>${item.nama}${suf}</option>`;
+        }).join("");
+    }
+    updateHeaderDanBadgeBulan(bulanAktif, list);
+}
+
+function updateHeaderDanBadgeBulan(namaBulan, sumberList) {
+    document.getElementById("judulBulanHeader").innerText = "JADWAL " + String(namaBulan || bulanBerjalan).toUpperCase();
+    const badgeEl = document.getElementById("badgeStatusBulan");
+    const selectEl = document.getElementById("selectBulanJadwal");
+    const iconEl = document.querySelector(".month-select-icon");
+    const listRef = sumberList || window.daftarBulanServer || buatDaftarRentangBulanDefault();
+    const offset = (listRef.find(b => b.nama === namaBulan) || { offset: 0 }).offset;
+
+    selectEl.value = namaBulan;
+    selectEl.classList.remove("select-current", "select-past", "select-future");
+    if (offset === 0) {
+        badgeEl.className = "month-pill-badge month-pill-current"; badgeEl.innerText = "● Bulan Berjalan";
+        selectEl.classList.add("select-current"); iconEl.style.color = "#1d4ed8";
+    } else if (offset < 0) {
+        badgeEl.className = "month-pill-badge month-pill-past"; badgeEl.innerText = "◀ 1 Bulan Lalu";
+        selectEl.classList.add("select-past"); iconEl.style.color = "#475569";
+    } else {
+        badgeEl.className = "month-pill-badge month-pill-future"; badgeEl.innerText = "▶ Jadwal Mendatang";
+        selectEl.classList.add("select-future"); iconEl.style.color = "#047857";
+    }
+}
+
+function gantiBulanJadwal(bulanBaru) {
+    if (!bulanBaru || bulanBaru === bulanJadwalTerpilih) return;
+    bulanJadwalTerpilih = bulanBaru;
+    updateHeaderDanBadgeBulan(bulanJadwalTerpilih);
+    if (window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
+        renderTabelJadwalDariData(window.cacheJadwalBulanan[bulanJadwalTerpilih]);
+        filterTabelJadwal();
+    } else loadRekapBulanan(1, bulanJadwalTerpilih);
+}
+
+function muatUlangJadwalAktif() {
+    delete window.cacheJadwalBulanan[bulanJadwalTerpilih];
+    loadRekapBulanan(1, bulanJadwalTerpilih);
+}
+
+function renderTabelJadwalDariData(rows) {
+    const container = document.getElementById("rekapContent");
+    if (!rows || !rows.length) return container.innerHTML = '<div class="loading-rekap">Data jadwal kosong.</div>';
+
+    let html = '<table class="rekap-table" id="tabelJadwal">', counterNo = 1;
+    rows.forEach((row, rIdx) => {
+        if (rIdx === 0 && !row[1]) return;
+        const kolB = row[1] !== null ? String(row[1]).trim() : "";
+        const isKhusus = kolB.includes("Daftar absen harian") || kolB.includes("Total Staff yang Online");
+        const isKosong = rIdx > 1 && kolB === "" && !isKhusus;
+        html += isKosong ? '<tr style="height:4px;line-height:0;font-size:0;">' : "<tr>";
+
+        if (rIdx <= 1) {
+            html += `<th>${rIdx === 0 ? "No" : ""}</th>`;
+        } else {
+            const no = (!isKhusus && kolB && counterNo <= 45) ? counterNo++ : "";
+            html += `<td ${isKosong ? 'style="padding:0;height:4px;font-size:0;"' : ""}><b>${no}</b></td>`;
+        }
+
+        row.forEach((cell, cIdx) => {
+            if (cIdx === 0 || cIdx === row.length - 1) return;
+            const tag = rIdx <= 1 ? "th" : "td";
+            let txt = cell !== null ? String(cell).trim() : "";
+
+            if (rIdx === 0 && cIdx === 1) txt = "Nama";
+            else if (rIdx === 1 && cIdx === 1) txt = "";
+            else if (tag === "td" && cIdx === 1 && txt && !isKhusus && !isKosong) txt = `<span class="badge-nama-kapsul">${txt}</span>`;
+            else if (rIdx === 1 && cIdx > 1 && txt.includes("T") && txt.includes("Z")) {
+                const d = new Date(txt);
+                if (!isNaN(d)) txt = `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
+            } else if (txt.includes("T") && txt.includes("Z") && txt.length > 15) {
+                const d = new Date(txt);
+                if (!isNaN(d)) txt = d.getDate();
+            }
+
+            if (tag === "td" && cIdx > 1 && txt && !isKhusus && !isKosong) {
+                const u = txt.toUpperCase();
+                let cls = "badge-shift ";
+                if (cIdx === row.length - 2) cls += "badge-jmlon";
+                else if (cIdx === row.length - 1) {
+                    cls += "badge-uangmakan";
+                    const num = Number(txt.replace(/[^0-9]/g, ""));
+                    if (num > 0) txt = "Rp " + num.toLocaleString("id-ID");
+                } else if (/S1|S2|S3/.test(u)) cls += "shift-s1";
+                else if (u === "M") cls += "shift-m";
+                else if (/OFF|LIBUR|^L$/.test(u)) cls += "shift-off";
+                else if (/CUTI|TLT|^T$|CN/.test(u)) cls += "shift-cuti";
+                else cls += "shift-wfh";
+                txt = `<span class="${cls}">${txt}</span>`;
+            }
+
+            if (kolB.includes("Total Staff yang Online") && cIdx > 2 && txt) txt = `<span class="badge-shift shift-s1" style="font-weight:bold;">${txt}</span>`;
+            const st = isKhusus ? 'style="background:#f1f5f9!important;font-weight:bold;"' : (isKosong ? 'style="padding:0;height:4px;font-size:0;background:#e2e8f0!important;"' : "");
+            html += `<${tag} ${st}>${txt}</${tag}>`;
+        });
+        html += "</tr>";
+    });
+    container.innerHTML = html + "</table>";
+}
+
+function loadRekapBulanan(retries = 1, targetBulan = null) {
+    const container = document.getElementById("rekapContent");
+    if (!isUserLoggedIn()) return container.innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
+    const bulanDiminta = targetBulan || bulanJadwalTerpilih || bulanBerjalan;
+    container.innerHTML = `<div class="loading-rekap">⏳ Memuat jadwal <b>${bulanDiminta}</b>...</div>`;
+
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "getRekapBulanan", bulan: bulanDiminta }) })
+    .then(r => r.json()).then(res => {
+        if (res?.daftarBulan?.length) {
+            window.daftarBulanServer = res.daftarBulan;
+            bulanJadwalTerpilih = res.bulanAktif || bulanDiminta;
+            renderDropdownBulanJadwal(res.daftarBulan, bulanJadwalTerpilih);
+        }
+        if (!res?.sukses) return container.innerHTML = `<div class="loading-rekap">📅 ${res?.pesan || "Jadwal belum tersedia."}</div>`;
+        const bFinal = res.bulanAktif || bulanDiminta;
+        window.cacheJadwalBulanan[bFinal] = res.data;
+        renderTabelJadwalDariData(res.data);
+        filterTabelJadwal();
+    }).catch(() => {
+        if (retries > 0) setTimeout(() => loadRekapBulanan(retries - 1, bulanDiminta), 2000);
+        else container.innerHTML = `<div class="loading-rekap" style="color:#dc2626;">❌ Gagal memuat jadwal.<br><br><button onclick="loadRekapBulanan(1,'${bulanDiminta}')" class="btn-login-custom" style="max-width:200px;">🔄 Coba Lagi</button></div>`;
+    });
+}
+
+function filterTabelJadwal() {
+    if (!isUserLoggedIn()) return;
+    const q = document.getElementById("searchNamaJadwal").value.toLowerCase();
+    const trs = document.getElementById("tabelJadwal")?.getElementsByTagName("tr") || [];
+    for (let i = 2; i < trs.length; i++) {
+        const td = trs[i].getElementsByTagName("td")[1];
+        if (td) trs[i].style.display = td.textContent.toLowerCase().includes(q) ? "" : "none";
+    }
+}
+
+// --- LOG ABSENSI & PRIVASI SELFIE ---
+function updateStatusPrivasiLogBadge() {
+    const el = document.getElementById("statusPrivasiLogBadge");
+    if (!el) return;
+    if (!isUserLoggedIn()) return el.innerHTML = `<span style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">🔒 Wajib Login untuk Melihat Log</span>`;
+    const nama = localStorage.getItem("adminNama") || localStorage.getItem("adminUsername") || "Admin";
+    el.innerHTML = isAdminKhususStaffAktif()
+        ? `<span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">⭐ Admin Khusus Staff (${nama}) • Foto Selfie Terbuka</span>`
+        : `<span style="display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">👤 Staff (${nama}) • Foto Selfie Privat</span>`;
+}
+
+function renderSelFotoSelfie(cellText, namaStaff, jamMasuk) {
+    const namaSafe = String(namaStaff || "Staff").replace(/'/g, "\\'");
+    const jamSafe = String(jamMasuk || "-").replace(/'/g, "\\'");
+    if (!isAdminKhususStaffAktif()) return `<button type="button" class="btn-privasi-selfie" onclick="bukaModalPrivasi('${namaSafe}')">🔒 Privat</button>`;
+    if (!cellText || cellText.trim() === "" || cellText === "Tanpa Foto") return `<span class="badge-shift" style="background:#f8fafc;color:#94a3b8;">Tanpa Foto</span>`;
+
+    const fileId = ekstrakDriveFileId(cellText);
+    if (fileId.length >= 10) {
+        return `<div style="position:relative;display:inline-block;cursor:pointer;" onclick="openImageModal('${fileId}','${namaSafe}','${jamSafe}')">
+            <img src="https://lh3.googleusercontent.com/d/${fileId}=s220" style="width:40px;height:40px;object-fit:cover;border-radius:50%;border:2px solid #38bdf8;" onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=${fileId}';">
+            <span style="position:absolute;bottom:0;right:0;background:#2563eb;color:#fff;font-size:9px;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #fff;">📷</span>
+        </div>`;
+    }
+    return `<span class="badge-shift" style="background:#f1f5f9;color:#475569;">📷 Ada</span>`;
+}
+
+function renderTabelLogGabungan(rows, nomorMundur = true) {
+    const total = rows.length - 1;
+    let html = '<table class="rekap-table" id="tabelLog">';
+    rows.forEach((row, rIdx) => {
+        html += "<tr>" + (rIdx === 0 ? "<th>No</th>" : `<td><b>${nomorMundur ? total - (rIdx - 1) : rIdx}</b></td>`);
+        row.forEach((cell, cIdx) => {
+            if (cIdx === 0 || cIdx === 1) return;
+            let txt = cell !== null ? String(cell).trim() : "";
+            const tag = rIdx === 0 ? "th" : "td";
+
+            if (tag === "th") {
+                if (cIdx === 2) txt = "Nama Staff</th><th>Tanggal";
+                else if (cIdx === 7) txt = "Foto Selfie";
+            } else {
+                if (cIdx === 2 && txt) {
+                    const tgl = row[0] !== null ? String(row[0]).trim() : "";
+                    txt = `<span class="badge-nama-kapsul" style="display:block;">${txt}</span></td><td><span class="badge-shift" style="background:#f1f5f9;color:#334155;">${tgl}</span>`;
+                } else if ((cIdx === 3 || cIdx === 4) && txt) txt = `<span class="badge-kapsul time-text">${txt}</span>`;
+                else if (cIdx === 5) {
+                    const u = txt.toUpperCase();
+                    txt = `<span class="badge-shift ${u.includes("TERLAMBAT") ? "shift-off" : u.includes("MALAM") ? "shift-s3" : "badge-hadir"}">${txt}</span>`;
+                } else if (cIdx === 6 && txt) txt = `<span class="badge-shift badge-wifi">📶 ${txt}</span>`;
+                else if (cIdx === 7) txt = renderSelFotoSelfie(txt, row[2], row[3]);
+                else if (cIdx === 8) txt = `<span class="badge-shift ${txt.toUpperCase().includes("MALAM") ? "shift-s3" : "shift-s1"}">${txt}</span>`;
+                else if (cIdx === 9) {
+                    const num = Number(txt.replace(/[^0-9]/g, ""));
+                    txt = `<span class="badge-shift badge-uangmakan">Rp ${(num > 0 ? num : 0).toLocaleString("id-ID")}</span>`;
+                }
+            }
+            html += `<${tag}>${txt}</${tag}>`;
+        });
+        html += "</tr>";
+    });
+    return html + "</table>";
+}
+
+function loadLogHariIni(retries = 1) {
+    const container = document.getElementById("logContent");
+    updateStatusPrivasiLogBadge();
+    if (!isUserLoggedIn()) return container.innerHTML = renderHtmlWajibLogin("Log Absensi");
+    container.innerHTML = "<div class='loading-rekap'>Memuat log absensi hari ini...</div>";
+
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "getLogHariIni" }) })
+    .then(r => r.json()).then(res => {
+        if (!res.sukses) throw new Error(res.pesan);
+        if (!res.data || res.data.length <= 1) return container.innerHTML = "<div class='loading-rekap'>Belum ada staff yang melakukan scan absen hari ini.</div>";
+        container.innerHTML = renderTabelLogGabungan(res.data, true);
+    }).catch(() => {
+        if (retries > 0) setTimeout(() => loadLogHariIni(retries - 1), 2000);
+        else container.innerHTML = "<div class='loading-rekap' style='color:#dc2626;'>❌ Terjadi kesalahan koneksi ke server.</div>";
+    });
+}
+
+function filterTabelLog() {
+    if (!isUserLoggedIn()) return document.getElementById("logContent").innerHTML = renderHtmlWajibLogin("Log Absensi");
+    const q = document.getElementById("searchLog").value.trim();
+    clearTimeout(searchTimeout);
+    if (!q) return loadLogHariIni();
+    searchTimeout = setTimeout(() => {
+        const container = document.getElementById("logContent");
+        container.innerHTML = `<div class='loading-rekap'>🔍 Mencari riwayat untuk "${q}"...</div>`;
+        fetch(API, { method: "POST", body: JSON.stringify({ action: "cariRiwayatStaff", keyword: q }) })
+        .then(r => r.json()).then(res => {
+            if (!res.sukses) throw new Error(res.pesan);
+            if (!res.data || res.data.length <= 1) return container.innerHTML = `<div class='loading-rekap'>Tidak ditemukan riwayat untuk "${q}" bulan ini.</div>`;
+            container.innerHTML = renderTabelLogGabungan(res.data, false);
+        }).catch(err => container.innerHTML = `<div class='loading-rekap' style='color:#dc2626;'>❌ ${err.message}</div>`);
+    }, 400);
+}
+
+// --- MODAL GAMBAR & PRIVASI ---
+function openImageModal(fileIdOrUrl, namaStaff = "", jamMasuk = "") {
+    if (!isAdminKhususStaffAktif()) return bukaModalPrivasi(namaStaff);
+    const id = ekstrakDriveFileId(fileIdOrUrl);
+    const modalCap = document.getElementById("modalCaption");
+    modalCap.style.display = namaStaff ? "inline-block" : "none";
+    if (namaStaff) modalCap.innerText = `👤 ${namaStaff}${jamMasuk ? " • Jam Masuk: " + jamMasuk : ""}`;
+    document.getElementById("modalImg").src = id.length >= 10 && !id.startsWith("http") ? `https://lh3.googleusercontent.com/d/${id}=s1000` : id;
+    document.getElementById("imageModal").style.display = "flex";
+}
+const closeImageModal = () => document.getElementById("imageModal").style.display = "none";
+const bukaModalPrivasi = (nama) => { document.getElementById("privasiNamaStaff").innerText = nama || "Staff"; document.getElementById("privasiModal").style.display = "flex"; };
+const tutupModalPrivasi = () => document.getElementById("privasiModal").style.display = "none";
+const arahKeLoginDashboard = () => { tutupModalPrivasi(); if (isUserLoggedIn()) logoutAdmin(true); switchTab("admin", document.getElementById("btnTabDashboard")); };
+
+// --- JAM, WI-FI, QR SCANNER & SELFIE ---
+function formatWaktuWIB(d = new Date()) {
+    return `${HARI_ARR[d.getDay()]}, ${d.getDate()} ${BULAN_ARR[d.getMonth()]} ${d.getFullYear()} | ${d.toLocaleTimeString("id-ID")}`;
+}
+setInterval(() => {
+    const now = new Date();
+    document.getElementById("tanggal").innerText = `${HARI_ARR[now.getDay()]}, ${now.getDate()} ${BULAN_ARR[now.getMonth()]} ${now.getFullYear()}`;
+    document.getElementById("jam").innerText = now.toLocaleTimeString("id-ID");
+    const logClock = document.getElementById("liveClockLog");
+    if (logClock) logClock.innerText = formatWaktuWIB(now);
+}, 1000);
+
+async function deteksiIPDanWifi(manual = false) {
+    const el = document.getElementById("namaWifiText");
+    if (manual) { sessionStorage.removeItem("cached_user_ip"); sessionStorage.removeItem("cached_wifi_name"); }
+    const cIp = sessionStorage.getItem("cached_user_ip"), cWifi = sessionStorage.getItem("cached_wifi_name");
+    if (!manual && cIp && cWifi) { userIP = cIp; el.innerText = cWifi; return; }
+    if (isCheckingWifi) return;
+    isCheckingWifi = true; el.innerText = "Mendeteksi jaringan...";
+    try {
+        const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 1500);
+        const { ip } = await (await fetch("https://api.ipify.org?format=json", { signal: ctrl.signal })).json();
+        userIP = ip;
+        const { wifi } = await (await fetch(API, { method: "POST", body: JSON.stringify({ action: "getWifiInfo", ip }) })).json();
+        const finalWifi = wifi || ip;
+        el.innerText = finalWifi;
+        sessionStorage.setItem("cached_user_ip", ip); sessionStorage.setItem("cached_wifi_name", finalWifi);
+    } catch { el.innerText = "Jaringan Lokal / Tanpa Koneksi Luar"; userIP = "127.0.0.1"; }
+    finally { isCheckingWifi = false; }
+}
+
+function tampilkanOverlay(icon, title, name, msg, time = "", wifi = "") {
+    document.getElementById("overlayIcon").innerText = icon;
+    document.getElementById("overlayTitle").innerText = title;
+    document.getElementById("overlayName").innerText = name;
+    document.getElementById("overlayTime").innerText = time;
+    document.getElementById("overlayWifi").innerText = wifi;
+    document.getElementById("overlayMsg").innerHTML = msg;
+    document.getElementById("fullScreenOverlay").style.display = "flex";
+}
+
+function putarSuaraNotif(sukses, teksSuara) {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const freqs = sukses ? [[1046.5, 0, 0.3], [1318.5, 0.1, 0.4]] : [[300, 0, 0.2], [200, 0.2, 0.3]];
+        freqs.forEach(([f, st, dur]) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.connect(g); g.connect(ctx.destination);
+            osc.type = sukses ? "sine" : "sawtooth";
+            osc.frequency.setValueAtTime(f, ctx.currentTime + st);
+            g.gain.setValueAtTime(0.15, ctx.currentTime + st);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + st + dur);
+            osc.start(ctx.currentTime + st); osc.stop(ctx.currentTime + st + dur);
+        });
+        if ("speechSynthesis" in window) {
+            setTimeout(() => {
+                const u = new SpeechSynthesisUtterance(teksSuara);
+                u.lang = "id-ID"; u.pitch = sukses ? 1.1 : 0.9;
+                window.speechSynthesis.speak(u);
+            }, 300);
+        }
+    } catch {}
+}
+
+function jalankanProsesAbsen(decodedText) {
+    activeStaffId = decodedText;
+    tampilkanOverlay("⏳", "Mengecek Status...", "Mohon Tunggu Sebentar", "Memeriksa data absensi...");
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "cekStatus", id: decodedText, ip: userIP }) })
+    .then(r => r.json()).then(res => {
+        document.getElementById("fullScreenOverlay").style.display = "none";
+        if (!res.sukses && res.status === "sudah_absen") return tampilkanPesanError(res.pesan);
+        if (res.status === "masuk") {
+            window.activeStaffNama = res.nama;
+            bukaKameraSelfie(res.nama);
+        } else if (res.status === "pulang") {
+            tampilkanOverlay("⏳", "Menyimpan Absen Pulang", res.nama || "Staff", "Mohon tunggu sebentar...");
+            fetch(API, { method: "POST", body: JSON.stringify({ action: "absenPulang", id: activeStaffId, ip: userIP }) })
+            .then(r => r.json()).then(handleHasilAbsen).catch(() => tampilkanPesanError("Gangguan koneksi, sistem sedang memproses."));
+        } else tampilkanPesanError(res.pesan || "Terjadi kesalahan sistem.");
+    }).catch(() => tampilkanPesanError("Gangguan koneksi ke server."));
+}
+
+function bukaKameraSelfie(namaStaff) {
+    document.getElementById("selfieStaffName").innerText = "Halo, " + namaStaff;
+    const modal = document.getElementById("selfieModal");
+    modal.style.display = "flex";
+    navigator.mediaDevices?.getUserMedia({ video: { facingMode: "user" }, audio: false })
+    .then(stream => { streamSelfie = stream; const v = document.getElementById("selfieVideo"); v.srcObject = stream; v.play().catch(()=>{}); })
+    .catch(() => { alert("Gagal mengakses kamera depan! Pastikan izin kamera aktif & menggunakan HTTPS."); modal.style.display = "none"; resetScannerKamera(); });
+}
+
+function ambilFotoDanKirim() {
+    const video = document.getElementById("selfieVideo");
+    if (!video.videoWidth) return alert("Kamera sedang bersiap, ketuk sekali lagi.");
+    const canvas = document.createElement("canvas");
+    canvas.width = 400;
+    canvas.height = Math.floor(video.videoHeight * (400 / video.videoWidth));
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const hBox = Math.floor(canvas.height * 0.22);
+    ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(0, canvas.height - hBox, canvas.width, hBox);
+    ctx.font = "bold 13px sans-serif"; ctx.fillStyle = "#38bdf8"; ctx.fillText("👤 " + (window.activeStaffNama || "Staff MMBC"), 10, canvas.height - hBox * 0.65);
+    ctx.font = "10px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("📅 " + formatWaktuWIB(), 10, canvas.height - hBox * 0.38);
+    ctx.font = "9px sans-serif"; ctx.fillStyle = "#cbd5e1"; ctx.fillText("📍 MMBC Tour & Travel", 10, canvas.height - hBox * 0.15);
+
+    const foto = canvas.toDataURL("image/jpeg", 0.3);
+    streamSelfie?.getTracks().forEach(t => t.stop());
+    document.getElementById("selfieModal").style.display = "none";
+    tampilkanOverlay("⏳", "Mengirim Absen...", "Mohon tunggu sebentar", "Menyimpan data & foto selfie...");
+
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "uploadSelfieAndAbsen", id: activeStaffId, ip: userIP, foto }) })
+    .then(r => r.json()).then(handleHasilAbsen).catch(() => tampilkanPesanError("Gangguan koneksi ke server."));
+}
+
+function handleHasilAbsen(res) {
+    if (!res.sukses) return tampilkanPesanError(res.pesan);
+    const isPulang = res.tipe === "pulang";
+    tampilkanOverlay(
+        isPulang ? "🏡" : "🏢",
+        isPulang ? "Absensi Pulang Berhasil" : "Absensi Masuk Berhasil",
+        res.nama,
+        isPulang ? `Hati-hati di jalan, selamat beristirahat! <span class="waving-hand">👋</span>` : `Selamat bekerja, semoga harinya menyenangkan! <span class="waving-hand">👋</span>`,
+        "📅 " + formatWaktuWIB(),
+        "📡 Jaringan Wi-Fi: " + res.wifi
+    );
+    putarSuaraNotif(true, isPulang ? "Absensi Pulang Berhasil" : "Absensi Masuk Berhasil");
+    setTimeout(() => { document.getElementById("fullScreenOverlay").style.display = "none"; resetScannerKamera(); }, 8000);
+}
+
+function tampilkanPesanError(pesan) {
+    tampilkanOverlay("⚠️", "Perhatian", "Gagal Absen", pesan);
+    putarSuaraNotif(false, "Absensi Gagal. " + pesan);
+    setTimeout(() => { document.getElementById("fullScreenOverlay").style.display = "none"; resetScannerKamera(); }, 6000);
+}
+
+function mulaiScannerQR() {
+    try {
+        if (!qr) qr = new Html5Qrcode("reader");
+        qr.start({ facingMode: "environment" }, { fps: 10, qrbox: 230 }, decodedText => {
+            const now = Date.now();
+            if (sedangProses || now - lastScanTime < 20000) return;
+            sedangProses = true; lastScanTime = now;
+            qr.stop().finally(() => jalankanProsesAbsen(decodedText));
+        }, () => {}).catch(() => {});
+    } catch {}
+}
+
+function resetScannerKamera() {
+    setTimeout(() => { sedangProses = false; try { qr?.clear(); } catch {} mulaiScannerQR(); }, 1500);
+}
+
+// --- INIT ---
+window.addEventListener("DOMContentLoaded", () => {
+    renderDropdownBulanJadwal(null, bulanJadwalTerpilih);
+    if (isUserLoggedIn()) {
+        terapkanTampilanAdmin(localStorage.getItem("adminNama"), localStorage.getItem("adminUsername"), localStorage.getItem("adminFoto") || "");
+    } else {
         document.getElementById("rekapContent").innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
         document.getElementById("logContent").innerHTML = renderHtmlWajibLogin("Log Absensi");
-        updateStatusPrivasiLogBadge();
     }
-
-    function muatIpAdmin() {
-        fetch("https://api.ipify.org?format=json")
-            .then(r => r.json())
-            .then(data => {
-                window.adminMyIp = data.ip;
-                document.getElementById("adminCurrentIp").innerText = "IP Publik: " + window.adminMyIp;
-            })
-            .catch(err => {
-                document.getElementById("adminCurrentIp").innerText = "Gagal mendeteksi IP";
-            });
-    }
-
-    function togglePasswordVisibilitas() {
-        const passInput = document.getElementById("adminPassInput");
-        const iconMata = event.target;
-        if (passInput.type === "password") {
-            passInput.type = "text";
-            iconMata.innerText = "🙈";
-        } else {
-            passInput.type = "password";
-            iconMata.innerText = "👁️";
-        }
-    }
-
-    function updateIpKantorDariTab() {
-        if (!isAdminKhususStaffAktif()) {
-            alert("Akses ditolak! Fitur update IP Wi-Fi khusus Admin Staff.");
-            return;
-        }
-        if (!window.adminMyIp) {
-            alert("IP belum terdeteksi, mohon tunggu sebentar...");
-            return;
-        }
-
-        let msg = document.getElementById("statusMsgAdmin");
-        let btnUpdate = event.currentTarget || event.target;
-
-        btnUpdate.disabled = true;
-        btnUpdate.style.opacity = "0.6";
-
-        msg.style.color = "#1e293b";
-        msg.innerText = "Sedang memperbarui IP Wi-Fi kantor...";
-
-        let targetTerpilih = document.getElementById("targetWifi").value;
-        let namaStaffAktif = window.adminLoginNama || "Manual Staff";
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ 
-                action: "updateWifi", 
-                ip: window.adminMyIp, 
-                target: targetTerpilih,
-                namaStaff: namaStaffAktif 
-            })
-        })
-        .then(r => r.json())
-        .then(res => {
-            if(res.sukses) {
-                msg.style.color = "#059669";
-                msg.innerText = "✅ " + res.pesan;
-            } else {
-                msg.style.color = "#dc2626";
-                msg.innerText = "❌ " + res.pesan;
-            }
-        })
-        .catch(err => {
-            msg.style.color = "#dc2626";
-            msg.innerText = "❌ Terjadi kesalahan koneksi ke server.";
-        })
-        .finally(() => {
-            btnUpdate.disabled = false;
-            btnUpdate.style.opacity = "1";
-        });
-    }
-
-    function renderTabelJadwalDariData(rows) {
-        const container = document.getElementById('rekapContent');
-        if (!container) return;
-
-        if (!rows || rows.length === 0) {
-            container.innerHTML = '<div style="text-align:center; padding:25px; color:#64748b;">Data jadwal kosong.</div>';
-            return;
-        }
-
-        let html = '<table class="rekap-table" id="tabelJadwal">';
-        let counterNo = 1;
-
-        rows.forEach((row, rowIndex) => {
-            if(rowIndex === 0 && (!row[1] || row[1] === "")) return;
-
-            let textKolomB = row[1] !== null ? String(row[1]).trim() : '';
-            let isBarisKhusus = textKolomB.includes("Daftar absen harian") || textKolomB.includes("Total Staff yang Online");
-            let isBarisKosong = (rowIndex > 1 && textKolomB === '' && !isBarisKhusus);
-
-            if (isBarisKosong) {
-                html += '<tr style="height: 4px; line-height: 0; font-size: 0px;">';
-            } else {
-                html += '<tr>';
-            }
-
-            if (rowIndex === 0 || rowIndex === 1) {
-                let tag = 'th';
-                let noHeader = rowIndex === 0 ? 'No' : '';
-                html += `<${tag}>${noHeader}</${tag}>`;
-            } else {
-                let tag = 'td';
-                let namaStaffCell = textKolomB;
-                let nomorUrut = '';
-
-                if (namaStaffCell !== '' && counterNo <= 45 && !isBarisKhusus) {
-                    nomorUrut = counterNo;
-                    counterNo++;
-                }
-                let noUrutFinal = isBarisKhusus ? '' : nomorUrut;
-                let extraStyleNo = isBarisKosong ? 'style="padding: 0; height: 4px; font-size: 0px;"' : '';
-                html += `<${tag} ${extraStyleNo}><b>${noUrutFinal}</b></${tag}>`;
-            }
-
-            row.forEach((cell, colIndex) => {
-                if (colIndex === 0) return;
-                if (colIndex === row.length - 1) return;
-                let tag = rowIndex === 0 || rowIndex === 1 ? 'th' : 'td';
-                let cellText = cell !== null ? String(cell).trim() : '';
-
-                if (rowIndex === 0 && colIndex === 1) {
-                    cellText = '<div style="display: flex; align-items: center; justify-content: center; height: 100%;">Nama</div>';
-                }
-                if (rowIndex === 1 && colIndex === 1) {
-                    cellText = "";
-                }
-
-                if (tag === 'td' && colIndex === 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
-                    cellText = `<span class="badge-nama-kapsul">${cellText}</span>`;
-                }
-
-                if (rowIndex === 1 && colIndex > 1) {
-                    cellText = formatTanggalHeaderClean(cellText);
-                } else if (cellText.includes && cellText.includes('T') && cellText.includes('Z') && cellText.length > 15) {
-                    let d = new Date(cellText);
-                    if (!isNaN(d.getTime())) cellText = d.getDate();
-                }
-
-                if (tag === 'td' && colIndex > 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
-                    let upperVal = String(cellText).toUpperCase();
-                    let badgeClass = 'badge-shift ';
-
-                    const isJmlOn = colIndex === row.length - 2;
-                    const isUangMakan = colIndex === row.length - 1;
-
-                    if (isJmlOn) {
-                        badgeClass += 'badge-jmlon';
-                    } else if (isUangMakan) {
-                        badgeClass += 'badge-uangmakan';
-                        let num = Number(cellText.replace(/[^0-9]/g, ''));
-                        if (!isNaN(num) && num > 0) {
-                            cellText = "Rp " + num.toLocaleString('id-ID');
-                        }
-                    } else if (upperVal.includes('S1') || upperVal.includes('S2') || upperVal.includes('S3')) {
-                        badgeClass += 'shift-s1';
-                    } else if (upperVal === 'M') {
-                        badgeClass += 'shift-m';
-                    } else if (upperVal.includes('OFF') || upperVal.includes('LIBUR') || upperVal === 'L') {
-                        badgeClass += 'shift-off';
-                    } else if (upperVal.includes('CUTI') || upperVal.includes('TLT') || upperVal === 'T' || upperVal.includes('CN')) {
-                        badgeClass += 'shift-cuti';
-                    } else {
-                        badgeClass += 'shift-wfh';
-                    }
-                    cellText = `<span class="${badgeClass}">${cellText}</span>`;
-                }
-
-                let isTotalOnlineRow = textKolomB.includes("Total Staff yang Online");
-                let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 4px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
-
-                if (isTotalOnlineRow && colIndex > 2 && cellText !== '') {
-                    cellText = `<span class="badge-shift shift-s1" style="font-weight: bold;">${cellText}</span>`;
-                }
-
-                html += `<${tag} ${styleBg}>${cellText}</${tag}>`;
-            });
-            html += '</tr>';
-        });            
-        html += '</table>';
-        container.innerHTML = html;
-    }
-
-    function loadRekapBulanan(retries = 1, targetBulan = null) {
-        const container = document.getElementById('rekapContent');
-        if (!container) return;
-        if (!isUserLoggedIn()) {
-            container.innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
-            return;
-        }
-
-        const bulanDiminta = targetBulan || bulanJadwalTerpilih || bulanBerjalan;
-        container.innerHTML = `<div style="text-align:center; padding:30px; color:#64748b;">⏳ Memuat jadwal <b>${bulanDiminta}</b>...</div>`;
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "getRekapBulanan", bulan: bulanDiminta })
-        })
-        .then(async r => {
-            let text = await r.text();
-            try {
-                return JSON.parse(text);
-            } catch (e) {
-                throw new Error("Format respons server tidak valid.");
-            }
-        })
-        .then(res => {
-            if (res && Array.isArray(res.daftarBulan) && res.daftarBulan.length > 0) {
-                window.daftarBulanServer = res.daftarBulan;
-                const aktifServer = res.bulanAktif || bulanDiminta;
-                bulanJadwalTerpilih = aktifServer;
-                renderDropdownBulanJadwal(res.daftarBulan, aktifServer);
-            }
-
-            if(!res || !res.sukses) {
-                container.innerHTML = `<div style="text-align:center; padding:30px; color:#64748b;">📅 ${res && res.pesan ? res.pesan : "Jadwal untuk bulan ini belum tersedia."}</div>`;
-                return;
-            }
-
-            const bulanFinal = res.bulanAktif || bulanDiminta;
-            window.cacheJadwalBulanan[bulanFinal] = res.data;
-            renderTabelJadwalDariData(res.data);
-            filterTabelJadwal();
-        })
-        .catch(err => { 
-            if (retries > 0) {
-                container.innerHTML = `<div style="text-align:center; padding:25px; color:#475569;">⚠️ Koneksi lambat, mencoba memuat ulang otomatis...</div>`;
-                setTimeout(() => loadRekapBulanan(retries - 1, bulanDiminta), 2000);
-            } else {
-                container.innerHTML = `<div style="text-align:center; padding:25px; color:#dc2626;">❌ Terjadi kesalahan koneksi ke server.<br><br><button onclick="loadRekapBulanan(1, '${bulanDiminta}')" style="background:#2563eb; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:bold;">🔄 Coba Muat Ulang Jadwal</button></div>`; 
-            }
-        });
-    }
-
-    function loadLogHariIni(retries = 1) {
-        const container = document.getElementById('logContent');
-        updateStatusPrivasiLogBadge();
-        if (!isUserLoggedIn()) {
-            container.innerHTML = renderHtmlWajibLogin("Log Absensi");
-            return;
-        }
-        container.innerHTML = "<div style='text-align:center; padding:25px; color:#64748b;'>Memuat log absensi hari ini...</div>";
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "getLogHariIni" })
-        })
-        .then(r => r.json())
-        .then(res => {
-            if(!res.sukses) {
-                throw new Error(res.pesan || "Gagal memuat log.");
-            }
-            let rows = res.data;
-            if(!rows || rows.length <= 1) {
-                container.innerHTML = "<div style='text-align:center; padding:20px; color:#64748b;'>Belum ada staff yang melakukan scan absen hari ini.</div>";
-                return;
-            }
-
-            let totalData = rows.length - 1;
-            let html = '<table class="rekap-table" id="tabelLog">';
-
-            rows.forEach((row, rowIndex) => {
-                html += '<tr>';
-                if (rowIndex === 0) {
-                    html += `<th>No</th>`;
-                } else {
-                    let nomorUrut = totalData - (rowIndex - 1);
-                    html += `<td><b>${nomorUrut}</b></td>`;
-                }
-
-                row.forEach((cell, colIndex) => {
-                    if (colIndex === 1) return; 
-                    if (colIndex === 0 && rowIndex > 0) return; 
-                    if (colIndex === 0 && rowIndex === 0) {
-                        return; 
-                    }
-
-                    let cellText = cell !== null ? String(cell).trim() : '';
-                    let tag = rowIndex === 0 ? 'th' : 'td';
-
-                    if (tag === 'td') {
-                        if (colIndex === 2 && cellText !== "") {
-                            cellText = `<span class="badge-nama-kapsul" style="display:block; text-align:center;">${cellText}</span>`;
-
-                            let tanggalAsli = row[0] !== null ? String(row[0]).trim() : '';
-                            cellText += `</td><td><span class="badge-shift" style="background:#f1f5f9; color:#334155; font-weight:600;">${tanggalAsli}</span>`;
-                        }
-                        else if ((colIndex === 3 || colIndex === 4) && cellText !== "") {
-                            cellText = `<span class="badge-kapsul time-text">${cellText}</span>`;
-                        }
-                        else if (colIndex === 5) {
-                            let upperVal = cellText.toUpperCase();
-                            let badgeClass = "badge-shift ";
-                            if (upperVal.includes("TERLAMBAT")) {
-                                badgeClass += "shift-off";
-                            } else if (upperVal.includes("MALAM")) {
-                                badgeClass += "shift-s3";
-                            } else {
-                                badgeClass += "badge-hadir";
-                            }
-                            cellText = `<span class="${badgeClass}">${cellText}</span>`;
-                        }
-                        else if (colIndex === 6) {
-                            if (cellText !== "") {
-                                cellText = `<span class="badge-shift badge-wifi">📶 ${cellText}</span>`;
-                            }
-                        }
-                        else if (colIndex === 7) {
-                            const namaStaffPolos = row[2] !== null ? String(row[2]).trim() : "Staff";
-                            const jamMasukPolos = row[3] !== null ? String(row[3]).trim() : "-";
-                            cellText = renderSelFotoSelfie(cellText, namaStaffPolos, jamMasukPolos);
-                        }
-                        else if (colIndex === 8) {
-                            let upperVal = cellText.toUpperCase();
-                            let bClass = "shift-s1";
-                            if (upperVal.includes("MALAM")) bClass = "shift-s3";
-                            cellText = `<span class="badge-shift ${bClass}">${cellText}</span>`;
-                        }
-                        else if (colIndex === 9) {
-                            let num = Number(cellText.replace(/[^0-9]/g, ''));
-                            let rpText = (!isNaN(num) && num > 0) ? "Rp " + num.toLocaleString('id-ID') : "Rp 0";
-                            cellText = `<span class="badge-shift badge-uangmakan">${rpText}</span>`;
-                        }
-                    } else if (tag === 'th') {
-                        if (colIndex === 2) {
-                            cellText = "Nama Staff";
-                            cellText += `</th><th>Tanggal`;
-                        } else if (colIndex === 7) {
-                            cellText = "Foto Selfie";
-                        }
-                    }
-
-                    html += `<tag style="${colIndex === 2 ? 'text-align:center;' : ''}">${cellText}</tag>`.replace('<tag', `<${tag}`).replace('</tag>', `</${tag}>`);
-                });
-                html += '</tr>';
-            });
-            html += '</table>';
-            container.innerHTML = html;
-        })
-        .catch(err => { 
-            if (retries > 0) {
-                container.innerHTML = "<div style='text-align:center; padding:20px; color:#475569;'>⚠️ Mencoba memuat ulang log otomatis...</div>";
-                setTimeout(() => loadLogHariIni(retries - 1), 2000);
-            } else {
-                container.innerHTML = "<div style='text-align:center; padding:20px; color:#dc2626;'>❌ Terjadi kesalahan koneksi ke server.</div>"; 
-            }
-        });
-    }
-
-    function openImageModal(fileIdOrUrl, namaStaff = "", jamMasuk = "") {
-        if (!isAdminKhususStaffAktif()) {
-            bukaModalPrivasi(namaStaff);
-            return;
-        }
-        const modal = document.getElementById('imageModal');
-        const modalImg = document.getElementById('modalImg');
-        const modalCap = document.getElementById('modalCaption');
-
-        if (!fileIdOrUrl) return;
-
-        let fileId = String(fileIdOrUrl).trim();
-        if (fileId.includes("id=")) {
-            try {
-                const urlParams = new URLSearchParams(fileId.split('?')[1]);
-                fileId = urlParams.get('id');
-            } catch(e) {}
-        } else if (fileId.includes("/d/")) {
-            const parts = fileId.split('/d/');
-            if (parts[1]) fileId = parts[1].split('/')[0];
-        }
-
-        let finalUrl = fileId.length >= 10 && !fileId.startsWith("http")
-            ? `https://lh3.googleusercontent.com/d/${fileId}=s1000`
-            : fileId;
-
-        if (modalCap) {
-            if (namaStaff) {
-                modalCap.style.display = "inline-block";
-                modalCap.innerText = `👤 ${namaStaff}${jamMasuk ? " • Jam Masuk: " + jamMasuk : ""}`;
-            } else {
-                modalCap.style.display = "none";
-            }
-        }
-
-        modalImg.src = finalUrl;
-        modal.style.display = 'flex';
-    }
-
-    function closeImageModal() {
-        const modal = document.getElementById('imageModal');
-        if (modal) modal.style.display = 'none';
-    }
-
-    function filterTabelJadwal() {
-        if (!isUserLoggedIn()) return;
-        let input = document.getElementById('searchNamaJadwal').value.toLowerCase();
-        let table = document.getElementById('tabelJadwal');
-        if(!table) return;
-        let tr = table.getElementsByTagName('tr');
-        for (let i = 2; i < tr.length; i++) {
-            let tdNama = tr[i].getElementsByTagName('td')[1];
-            if (tdNama) {
-                let txt = tdNama.textContent || tdNama.innerText;
-                tr[i].style.display = txt.toLowerCase().indexOf(input) > -1 ? "" : "none";
-            }
-        }
-    }
-
-    let searchTimeout = null;
-
-    function filterTabelLog() {
-        if (!isUserLoggedIn()) {
-            document.getElementById('logContent').innerHTML = renderHtmlWajibLogin("Log Absensi");
-            return;
-        }
-        let input = document.getElementById('searchLog').value.trim();
-        clearTimeout(searchTimeout);
-
-        if (input === "") {
-            loadLogHariIni();
-            return;
-        }
-
-        searchTimeout = setTimeout(() => {
-            jalankanPencarianRiwayat(input);
-        }, 400);
-    }
-
-    function jalankanPencarianRiwayat(keyword) {
-        const container = document.getElementById('logContent');
-        if (!isUserLoggedIn()) {
-            container.innerHTML = renderHtmlWajibLogin("Log Absensi");
-            return;
-        }
-        container.innerHTML = `<div style='text-align:center; padding:20px; color:#64748b;'>🔍 Mencari riwayat untuk "${keyword}"...</div>`;
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "cariRiwayatStaff", keyword: keyword })
-        })
-        .then(r => r.json())
-        .then(res => {
-            if(!res.sukses) {
-                throw new Error(res.pesan || "Gagal mencari riwayat.");
-            }
-            let rows = res.data;
-            if(!rows || rows.length <= 1) {
-                container.innerHTML = `<div style='text-align:center; padding:20px; color:#64748b;'>Tidak ditemukan riwayat absensi untuk "${keyword}" di bulan ini.</div>`;
-                return;
-            }
-
-            let html = '<table class="rekap-table" id="tabelLog">';
-
-            rows.forEach((row, rowIndex) => {
-                html += '<tr>';
-                if (rowIndex === 0) {
-                    html += `<th>No</th>`;
-                } else {
-                    let nomorUrut = rowIndex;
-                    html += `<td><b>${nomorUrut}</b></td>`;
-                }
-
-                row.forEach((cell, colIndex) => {
-                    if (colIndex === 1) return; 
-                    if (colIndex === 0) return; 
-
-                    let cellText = cell !== null ? String(cell).trim() : '';
-                    let tag = rowIndex === 0 ? 'th' : 'td';
-
-                    if (tag === 'td') {
-                        if (colIndex === 2 && cellText !== "") {
-                            cellText = `<span class="badge-nama-kapsul" style="display:block; text-align:center;">${cellText}</span>`;
-
-                            let tanggalAsli = row[0] !== null ? String(row[0]).trim() : '';
-                            cellText += `</td><td><span class="badge-shift" style="background:#f1f5f9; color:#334155; font-weight:600;">${tanggalAsli}</span>`;
-                        }
-                        else if ((colIndex === 3 || colIndex === 4) && cellText !== "") {
-                            cellText = `<span class="badge-kapsul time-text">${cellText}</span>`;
-                        }
-                        else if (colIndex === 5) {
-                            let upperVal = cellText.toUpperCase();
-                            let badgeClass = "badge-shift ";
-                            if (upperVal.includes("TERLAMBAT")) {
-                                badgeClass += "shift-off";
-                            } else if (upperVal.includes("MALAM")) {
-                                badgeClass += "shift-s3";
-                            } else {
-                                badgeClass += "badge-hadir";
-                            }
-                            cellText = `<span class="${badgeClass}">${cellText}</span>`;
-                        }
-                        else if (colIndex === 6) {
-                            if (cellText !== "") {
-                                cellText = `<span class="badge-shift badge-wifi">📶 ${cellText}</span>`;
-                            }
-                        }
-                        else if (colIndex === 7) {
-                            const namaStaffPolos = row[2] !== null ? String(row[2]).trim() : "Staff";
-                            const jamMasukPolos = row[3] !== null ? String(row[3]).trim() : "-";
-                            cellText = renderSelFotoSelfie(cellText, namaStaffPolos, jamMasukPolos);
-                        }
-                        else if (colIndex === 8) {
-                            let upperVal = cellText.toUpperCase();
-                            let bClass = "shift-s1";
-                            if (upperVal.includes("MALAM")) bClass = "shift-s3";
-                            cellText = `<span class="badge-shift ${bClass}">${cellText}</span>`;
-                        }
-                        else if (colIndex === 9) {
-                            let num = Number(cellText.replace(/[^0-9]/g, ''));
-                            let rpText = (!isNaN(num) && num > 0) ? "Rp " + num.toLocaleString('id-ID') : "Rp 0";
-                            cellText = `<span class="badge-shift badge-uangmakan">${rpText}</span>`;
-                        }
-                    } else if (tag === 'th') {
-                        if (colIndex === 2) {
-                            cellText = "Nama Staff";
-                            cellText += `</th><th>Tanggal`;
-                        }
-                        else if (colIndex === 7) cellText = "Foto Selfie";
-                    }
-
-                    html += `<tag style="${colIndex === 2 ? 'text-align:center;' : ''}">${cellText}</tag>`.replace('<tag', `<${tag}`).replace('</tag>', `</${tag}>`);
-                });
-                html += '</tr>';
-            });
-            html += '</table>';
-            container.innerHTML = html;
-        })
-        .catch(err => {
-            container.innerHTML = `<div style='text-align:center; padding:20px; color:#dc2626;'>❌ Gagal memuat riwayat: ${err.message}</div>`;
-        });
-    }
-
-    function updateClock(){
-        const now = new Date();
-        const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-        const tglString = hari[now.getDay()] + ", " + now.getDate() + " " + namaBulanArr[now.getMonth()] + " " + now.getFullYear();
-        const jamString = now.toLocaleTimeString("id-ID");
-
-        const elTgl = document.getElementById("tanggal");
-        const elJam = document.getElementById("jam");
-        if(elTgl) elTgl.innerHTML = tglString;
-        if(elJam) elJam.innerHTML = jamString;
-
-        const elLiveClockLog = document.getElementById("liveClockLog");
-        if(elLiveClockLog) {
-            elLiveClockLog.innerHTML = tglString + " | " + jamString;
-        }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    async function deteksiIPDanWifi(isManualRefresh = false) {
-        const wifiTextEl = document.getElementById("namaWifiText");
-        if (!wifiTextEl) return;
-
-        if (isManualRefresh) {
-            sessionStorage.removeItem("cached_user_ip");
-            sessionStorage.removeItem("cached_wifi_name");
-            wifiTextEl.innerText = "Memperbarui jaringan...";
-        }
-
-        let cachedIp = sessionStorage.getItem("cached_user_ip");
-        let cachedWifi = sessionStorage.getItem("cached_wifi_name");
-
-        if (!isManualRefresh && cachedIp && cachedWifi) {
-            userIP = cachedIp;
-            wifiTextEl.innerText = cachedWifi;
-            return;
-        }
-
-        if (isCheckingWifi) return;
-        isCheckingWifi = true;
-        wifiTextEl.innerText = "Mendeteksi jaringan...";
-
-        try {
-            let controller = new AbortController();
-            let timeoutId = setTimeout(() => controller.abort(), 1000); 
-
-            let res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
-            clearTimeout(timeoutId);
-
-            let data = await res.json();
-            userIP = data.ip;
-
-            if (!userIP) throw new Error("IP tidak ditemukan");
-
-            let wifiRes = await fetch(API, { 
-                method: "POST", 
-                body: JSON.stringify({ action: "getWifiInfo", ip: userIP }) 
-            });
-            let wifiJson = await wifiRes.json();
-
-            let namaJaringanFinal = (wifiJson && wifiJson.wifi) ? wifiJson.wifi : userIP;
-            wifiTextEl.innerText = namaJaringanFinal;
-
-            sessionStorage.setItem("cached_user_ip", userIP);
-            sessionStorage.setItem("cached_wifi_name", namaJaringanFinal);
-
-        } catch (e) {
-            wifiTextEl.innerText = "Jaringan Lokal / Tanpa Koneksi Luar";
-            userIP = "127.0.0.1";
-        } finally {
-            isCheckingWifi = false;
-        }
-    }
-
-    function jalankanProsesAbsen(decodedText) {
-        activeStaffId = decodedText;
-
-        const overlay = document.getElementById("fullScreenOverlay");
-        const icon = document.getElementById("overlayIcon");
-        const title = document.getElementById("overlayTitle");
-        const nameEl = document.getElementById("overlayName");
-        const timeEl = document.getElementById("overlayTime");
-        const wifiEl = document.getElementById("overlayWifi");
-        const msgEl = document.getElementById("overlayMsg");
-
-        overlay.className = "theme-loading";
-        icon.innerText = "⏳";
-        title.innerText = "Mengecek Status...";
-        nameEl.innerText = "Mohon Tunggu Sebentar";
-        timeEl.innerText = "";
-        wifiEl.innerText = "";
-        msgEl.innerHTML = "Memeriksa data absensi...";
-        overlay.style.display = "flex";
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "cekStatus", id: decodedText, ip: userIP })
-        })
-        .then(r => r.json())
-        .then(res => {
-            overlay.style.display = "none";
-
-            if (!res.sukses && res.status === "sudah_absen") {
-                tampilkanPesanError(res.pesan);
-                return;
-            }
-
-            if (res.status === "masuk") {
-                window.activeStaffNama = res.nama;
-                bukaKameraSelfie(res.nama); 
-            } else if (res.status === "pulang") {
-                const overlayPulang = document.getElementById("fullScreenOverlay");
-                document.getElementById("overlayIcon").innerText = "⏳";
-                document.getElementById("overlayTitle").innerText = "Menyimpan Absen Pulang";
-                document.getElementById("overlayName").innerText = res.nama || "Staff";
-                document.getElementById("overlayTime").innerText = "";
-                document.getElementById("overlayWifi").innerText = "";
-                document.getElementById("overlayMsg").innerText = "Mohon tunggu sebentar...";
-                overlayPulang.className = "theme-loading";
-                overlayPulang.style.display = "flex";
-
-                eksekusiAbsenFinal("");
-            } else {
-                tampilkanPesanError(res.pesan || "Terjadi kesalahan sistem.");
-            }
-        })
-        .catch(err => {
-            tampilkanPesanError("Gangguan koneksi ke server.");
-        });
-    }
-
-    function bukaKameraSelfie(namaStaff) {
-        document.getElementById("selfieStaffName").innerText = "Halo, " + namaStaff;
-        const modal = document.getElementById("selfieModal");
-        modal.style.display = "flex";
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            alert("Browser Anda tidak mendukung akses kamera secara langsung. Pastikan menggunakan HTTPS.");
-            modal.style.display = "none";
-            resetScannerKamera();
-            return;
-        }
-
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
-            .then(stream => {
-                streamSelfie = stream;
-                const videoElement = document.getElementById("selfieVideo");
-                videoElement.srcObject = stream;
-                videoElement.play().catch(e => console.log("Play error:", e));
-            })
-            .catch(err => {
-                alert("Gagal mengakses kamera depan!\n\nPastikan:\n1. Anda memberikan izin kamera pada browser.\n2. Menggunakan link HTTPS.");
-                modal.style.display = "none";
-                resetScannerKamera();
-            });
-    }
-
-    function ambilFotoDanKirim() {
-        const video = document.getElementById("selfieVideo");
-        const canvas = document.createElement("canvas");
-
-        if (video.videoWidth === 0 || video.videoHeight === 0) {
-            alert("Kamera sedang bersiap, silakan coba ketuk tombol ambil foto sekali lagi.");
-            return;
-        }
-
-        const targetWidth = 400;
-        canvas.width = targetWidth;
-        canvas.height = Math.floor(video.videoHeight * (targetWidth / video.videoWidth));
-        const ctx = canvas.getContext("2d");
-
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-        const nowWib = new Date();
-        const hariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-        const tglStr = hariArr[nowWib.getDay()] + ", " + nowWib.getDate() + " " + namaBulanArr[nowWib.getMonth()] + " " + nowWib.getFullYear() + " | " + nowWib.toLocaleTimeString("id-ID");
-
-        const hBox = Math.floor(canvas.height * 0.22);
-        ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
-        ctx.fillRect(0, canvas.height - hBox, canvas.width, hBox);
-
-        ctx.font = "bold 13px 'Segoe UI', Arial, sans-serif";
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillText("👤 " + (window.activeStaffNama || "Staff MMBC"), 10, canvas.height - (hBox * 0.65));
-
-        ctx.font = "10px 'Segoe UI', Arial, sans-serif";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("📅 " + tglStr, 10, canvas.height - (hBox * 0.38));
-
-        ctx.font = "9px 'Segoe UI', Arial, sans-serif";
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText("📍 MMBC Tour & Travel", 10, canvas.height - (hBox * 0.15));
-
-        const base64Image = canvas.toDataURL("image/jpeg", 0.3);
-
-        if (streamSelfie) {
-            streamSelfie.getTracks().forEach(track => track.stop());
-        }
-        document.getElementById("selfieModal").style.display = "none";
-
-        const overlay = document.getElementById("fullScreenOverlay");
-        document.getElementById("overlayIcon").innerText = "⏳";
-        document.getElementById("overlayTitle").innerText = "Mengirim Absen...";
-        document.getElementById("overlayName").innerText = "Mohon tunggu sebentar";
-        document.getElementById("overlayTime").innerText = "";
-        document.getElementById("overlayWifi").innerText = "";
-        document.getElementById("overlayMsg").innerText = "Menyimpan data & foto selfie...";
-        overlay.className = "theme-loading";
-        overlay.style.display = "flex";
-
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "uploadSelfieAndAbsen", id: activeStaffId, ip: userIP, foto: base64Image })
-        })
-        .then(r => r.json())
-        .then(res => {
-            handleHasilAbsen(res);
-        })
-        .catch(err => {
-            tampilkanPesanError("Gangguan koneksi ke server, silakan coba lagi.");
-        });
-    }
-
-    function eksekusiAbsenFinal(fotoUrl) {
-        fetch(API, {
-            method: "POST",
-            body: JSON.stringify({ action: "absenPulang", id: activeStaffId, ip: userIP })
-        })
-        .then(r => r.json())
-        .then(res => {
-            handleHasilAbsen(res);
-        })
-        .catch(err => {
-            tampilkanPesanError("Gangguan koneksi, namun sistem sedang memproses.");
-        });
-    }
-
-    function handleHasilAbsen(res) {
-        const overlay = document.getElementById("fullScreenOverlay");
-        const icon = document.getElementById("overlayIcon");
-        const title = document.getElementById("overlayTitle");
-        const nameEl = document.getElementById("overlayName");
-        const timeEl = document.getElementById("overlayTime");
-        const wifiEl = document.getElementById("overlayWifi");
-        const msgEl = document.getElementById("overlayMsg");
-
-        if (res.sukses) {
-            let isPulang = res.tipe === "pulang";
-            const nowWib = new Date();
-            const hariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-            const tglFormat = hariArr[nowWib.getDay()] + ", " + nowWib.getDate() + " " + namaBulanArr[nowWib.getMonth()] + " " + nowWib.getFullYear() + " | " + nowWib.toLocaleTimeString("id-ID");
-
-            if (isPulang) {
-                overlay.className = "theme-pulang";
-                icon.innerText = "🏡";
-                title.innerText = "Absensi Pulang Berhasil";
-                msgEl.innerHTML = `Hati-hati di jalan, selamat beristirahat! <span class="waving-hand">👋</span>`;
-            } else {
-                overlay.className = "theme-masuk";
-                icon.innerText = "🏢";
-                title.innerText = "Absensi Masuk Berhasil";
-                msgEl.innerHTML = `Selamat bekerja, semoga harinya menyenangkan! <span class="waving-hand">👋</span>`;
-            }
-
-            nameEl.innerText = res.nama;
-            timeEl.innerText = "📅 " + tglFormat;
-            wifiEl.innerText = "📡 Jaringan Wi-Fi: " + res.wifi;
-            overlay.style.display = "flex";
-
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-                function playTone(freq, startTime, duration) {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
-
-                    gain.gain.setValueAtTime(0.15, ctx.currentTime + startTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
-
-                    osc.start(ctx.currentTime + startTime);
-                    osc.stop(ctx.currentTime + startTime + duration);
-                }
-
-                playTone(1046.50, 0.0, 0.3);
-                playTone(1318.51, 0.1, 0.4);
-
-                if ('speechSynthesis' in window) {
-                    setTimeout(() => {
-                        let teksUcap = isPulang ? "Absensi Pulang Berhasil" : "Absensi Masuk Berhasil";
-                        const utterance = new SpeechSynthesisUtterance(teksUcap);
-                        utterance.lang = 'id-ID';
-                        utterance.rate = 1.0;
-                        utterance.pitch = 1.1;
-                        window.speechSynthesis.speak(utterance);
-                    }, 300);
-                }
-            } catch(e) {}
-
-        } else {
-            tampilkanPesanError(res.pesan);
-            return;
-        }
-
-        setTimeout(() => {
-            overlay.style.display = "none";
-            resetScannerKamera();
-        }, 8000);
-    }
-
-    function tampilkanPesanError(pesan) {
-        const overlay = document.getElementById("fullScreenOverlay");
-        overlay.className = "error-bg";
-        document.getElementById("overlayIcon").innerText = "⚠️";
-        document.getElementById("overlayTitle").innerText = "Perhatian";
-        document.getElementById("overlayName").innerText = "Gagal Absen";
-        document.getElementById("overlayTime").innerText = "";
-        document.getElementById("overlayWifi").innerText = "";
-        document.getElementById("overlayMsg").innerText = pesan;
-        overlay.style.display = "flex";
-
-        try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-            function playErrorTone(freq, startTime, duration) {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
-
-                gain.gain.setValueAtTime(0.15, ctx.currentTime + startTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
-
-                osc.start(ctx.currentTime + startTime);
-                osc.stop(ctx.currentTime + startTime + duration);
-            }
-
-            playErrorTone(300, 0.0, 0.2);
-            playErrorTone(200, 0.2, 0.3);
-
-            if ('speechSynthesis' in window) {
-                setTimeout(() => {
-                    const utterance = new SpeechSynthesisUtterance("Absensi Gagal. " + pesan);
-                    utterance.lang = 'id-ID';
-                    utterance.rate = 1.0;
-                    utterance.pitch = 0.9;
-                    window.speechSynthesis.speak(utterance);
-                }, 300);
-            }
-        } catch(e) {}
-
-        setTimeout(() => {
-            overlay.style.display = "none";
-            resetScannerKamera();
-        }, 6000);
-    }
-
-    function resetScannerKamera() {
-        setTimeout(() => {
-            sedangProses = false;
-            try {
-                if (qr) {
-                    qr.clear();
-                }
-            } catch(e) {}
-
-            if (!qr) {
-                qr = new Html5Qrcode("reader");
-            }
-
-            qr.start(
-                { facingMode: "environment" },
-                { fps: 10, qrbox: 230 },
-                (decodedText) => {
-                    let currentTime = new Date().getTime();
-                    if (sedangProses || (currentTime - lastScanTime < 20000)) return; 
-
-                    sedangProses = true;
-                    lastScanTime = currentTime;
-
-                    qr.stop().then(() => {
-                        jalankanProsesAbsen(decodedText);
-                    }).catch(err => {
-                        jalankanProsesAbsen(decodedText);
-                    });
-                },
-                (err) => {}
-            ).catch(err => console.log("Restart scanner error:", err));
-        }, 1500);
-    }
-
-    function formatTanggalHeaderClean(val) {
-        if (!val) return '';
-        let strVal = String(val);
-        if (strVal.includes("T") && strVal.includes("Z")) {
-            let d = new Date(strVal);
-            if (!isNaN(d.getTime())) {
-                let day = String(d.getDate()).padStart(2, '0');
-                let month = String(d.getMonth() + 1).padStart(2, '0');
-                return `${day}/${month}`;
-            }
-        }
-        return strVal;
-    }
-
-    function bukaMenuAdminTab(menu) {
-        if (!isUserLoggedIn()) {
-            bukaFormLoginUntukTab(menu);
-            return;
-        }
-        document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-
-        if (menu === 'log') {
-            document.getElementById('tab-log').classList.add('active');
-            updateStatusPrivasiLogBadge();
-            loadLogHariIni();
-        } else if (menu === 'rekap') {
-            document.getElementById('tab-rekap').classList.add('active');
-            if (!window.cacheJadwalBulanan[bulanJadwalTerpilih]) {
-                loadRekapBulanan(1, bulanJadwalTerpilih);
-            } else {
-                renderTabelJadwalDariData(window.cacheJadwalBulanan[bulanJadwalTerpilih]);
-                filterTabelJadwal();
-            }
-        }
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        updateBodyScannerClass();
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-        let isLogged = localStorage.getItem("adminLoggedIn");
-        let savedNama = localStorage.getItem("adminNama");
-        let savedUser = localStorage.getItem("adminUsername");
-
-        if (isLogged === "true" && savedUser) {
-            terapkanTampilanAdmin(savedNama, savedUser);
-        } else {
-            document.getElementById('rekapContent').innerHTML = renderHtmlWajibLogin("Jadwal Bulanan");
-            document.getElementById('logContent').innerHTML = renderHtmlWajibLogin("Log Absensi");
-        }
-
-        updateStatusPrivasiLogBadge();
-        deteksiIPDanWifi();
-        updateBodyScannerClass();
-
-        setTimeout(() => {
-            try {
-                qr = new Html5Qrcode("reader");
-                qr.start(
-                    { facingMode: "environment" },
-                    { fps: 10, qrbox: 230 },
-                    (decodedText) => {
-                        let currentTime = new Date().getTime();
-                        if (sedangProses || (currentTime - lastScanTime < 20000)) return; 
-
-                        sedangProses = true;
-                        lastScanTime = currentTime;
-
-                        qr.stop().then(() => {
-                            jalankanProsesAbsen(decodedText);
-                        }).catch(err => {
-                            jalankanProsesAbsen(decodedText);
-                        });
-                    },
-                    (err) => {}
-                ).catch(err => {
-                    console.log("Inisialisasi kamera gagal:", err);
-                });
-            } catch(e) {
-                console.log("Error setup QR Scanner:", e);
-            }
-        }, 500);
-    });
+    updateStatusPrivasiLogBadge();
+    deteksiIPDanWifi();
+    setTimeout(mulaiScannerQR, 500);
+});
 </script>
 </body>
 </html>
