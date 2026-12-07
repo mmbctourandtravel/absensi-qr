@@ -9,16 +9,41 @@
     <meta name="theme-color" content="#0f172a">
     <script src="https://unpkg.com/html5-qrcode"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+        }
+
+        body, button, input, select, textarea {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* --- BACKGROUND UTAMA ELEGAN & BERSIH (TANPA GAMBAR KANTOR/SCANNER) --- */
+        body { 
+            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%);
+            background-attachment: fixed;
+            color: #1e293b; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 16px; 
+        }
+
+        body.scanner-active {
+            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%) !important;
+        }
 
         .wifi-info-box { 
-            background: #f0fdf4; 
-            color: #15803d; 
-            padding: 10px 15px; 
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+            color: #065f46; 
+            padding: 10px 16px; 
             font-size: 13px; 
             font-weight: 600; 
             text-align: center; 
-            border-bottom: 1px solid #dcfce7;
+            border-bottom: 1px solid #bbf7d0;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -70,15 +95,15 @@
         }
 
         .login-notice-box .notice-title {
-            font-weight: 600;
+            font-weight: 700;
             font-size: 13px;
-            color: #1e293b;
+            color: #0f172a;
             margin-bottom: 2px;
         }
 
         .login-notice-box .notice-desc {
             font-size: 12px;
-            color: #64748b;
+            color: #475569;
             line-height: 1.4;
         }
 
@@ -98,17 +123,17 @@
             padding: 12px 16px;
             font-size: 14px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             outline: none;
             transition: all 0.2s ease;
             background: #ffffff;
-            color: #334155;
+            color: #0f172a;
             box-sizing: border-box;
         }
 
         .form-control-custom:focus {
             border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
 
         .password-toggle-icon {
@@ -118,7 +143,7 @@
             transform: translateY(-50%);
             color: #94a3b8;
             cursor: pointer;
-            opacity: 0.5;
+            opacity: 0.6;
             transition: opacity 0.2s ease;
         }
 
@@ -129,19 +154,19 @@
         .btn-login-custom {
             width: 100%;
             padding: 12px;
-            background: #2563eb;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
             border: none;
-            border-radius: 8px;
-            font-weight: 600;
+            border-radius: 10px;
+            font-weight: 700;
             font-size: 14px;
             cursor: pointer;
-            transition: background 0.2s ease;
-            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
         }
 
         .btn-login-custom:hover {
-            background: #1d4ed8;
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
         }
 
         .locked-data-box {
@@ -150,37 +175,21 @@
             text-align: center;
             color: #334155;
         }
-        
-        body { 
-            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('kantor.jpg') no-repeat center center fixed; 
-            background-size: cover;
-            color: #333; 
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            padding: 15px; 
-        }
 
-        body.scanner-active {
-            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('scanner-bg.jpg') no-repeat center center fixed !important;
-            background-size: cover !important;
-        }
-        
-        /* --- NAVIGASI TAB ATAS (.nav-tabs) YANG LEBIH RAPI & ELEGAN --- */
+        /* --- NAVIGASI TAB ATAS (.nav-tabs) SERAGAM ELEGAN --- */
         .nav-tabs { 
             display: flex; 
             width: 100%; 
             max-width: 600px; 
-            background: rgba(15, 23, 42, 0.88); 
+            background: rgba(15, 23, 42, 0.85); 
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.18);
             border-radius: 16px; 
             padding: 6px; 
             margin-bottom: 18px; 
             gap: 6px; 
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
             transition: max-width 0.3s;
             overflow-x: auto;
         }
@@ -203,7 +212,7 @@
             gap: 7px;
         }
         .tab-btn:hover:not(.active) {
-            color: #f1f5f9;
+            color: #f8fafc;
             background: rgba(255, 255, 255, 0.06);
         }
         .tab-btn.active { 
@@ -217,7 +226,19 @@
             flex-shrink: 0;
         }
 
-        .container { width: 100%; max-width: 600px; background: #ffffff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); overflow: hidden; display: none; transition: max-width 0.3s; position: relative; }
+        /* --- CONTAINER & HEADER SEMUA TAB DISAMAKAN DENGAN TEMA DASHBOARD --- */
+        .container { 
+            width: 100%; 
+            max-width: 600px; 
+            background: #ffffff; 
+            border-radius: 20px; 
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 20px 45px -10px rgba(2, 6, 23, 0.55); 
+            overflow: hidden; 
+            display: none; 
+            transition: max-width 0.3s; 
+            position: relative; 
+        }
         .container.active { display: block; overflow: hidden; }
 
         @media screen and (min-width: 900px) {
@@ -226,16 +247,92 @@
             #tab-rekap.container.active { max-width: 1380px !important; }
             .nav-tabs { max-width: 880px !important; }
         }
-        .header-brand { background: #f8fafc; padding: 14px 15px; text-align: center; border-bottom: 1px solid #e2e8f0; }
-        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; }
-        .logo-text { font-size: 12px; font-weight: 700; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; }
-        h1 { font-size: 17px; color: #1e293b; font-weight: 800; text-transform: uppercase; }
 
-        /* --- REDESAIN ELEGAN & PROFESIONAL KHUSUS TAB DASHBOARD (#tab-admin) --- */
+        .header-brand { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+            padding: 16px 18px; 
+            text-align: center; 
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2); 
+        }
+        .logo-img { 
+            width: 46px; 
+            height: 46px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 5px; 
+            border: 2px solid rgba(147, 197, 253, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .logo-text { 
+            font-size: 11px; 
+            font-weight: 700; 
+            color: #93c5fd; 
+            letter-spacing: 1.2px; 
+            text-transform: uppercase; 
+            margin-bottom: 2px;
+        }
+        h1 { 
+            font-size: 17px; 
+            color: #f8fafc; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 0.4px;
+        }
+
+        /* --- STYLING KONTEN TAB PERATURAN AGAR SENADA DENGAN DASHBOARD --- */
+        .peraturan-body {
+            padding: 20px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+        .peraturan-card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.06);
+        }
+        .peraturan-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+            margin-bottom: 14px;
+            font-size: 14.5px;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .peraturan-list {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .peraturan-list li {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            transition: border-color 0.2s ease;
+        }
+        .peraturan-list li:hover {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+        }
+        .peraturan-list li b.poin-huruf {
+            color: #1d4ed8;
+            margin-right: 4px;
+        }
+
+        /* --- REDESAIN ELEGAN & PROFESIONAL TAB DASHBOARD (#tab-admin) --- */
         #tab-admin {
-            margin-top: 6px !important;
             border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.35);
+            box-shadow: 0 20px 45px -10px rgba(2, 6, 23, 0.55);
         }
 
         .admin-topbar {
@@ -247,6 +344,7 @@
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
             color: #ffffff;
             flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .admin-profile-group {
@@ -351,7 +449,6 @@
             overflow: hidden;
         }
 
-        /* Kartu 1: Gradasi Biru Elegan */
         .admin-action-card.card-theme-blue {
             background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #dbeafe 100%);
             border: 1px solid #bfdbfe;
@@ -363,7 +460,6 @@
             box-shadow: 0 12px 22px -6px rgba(37, 99, 235, 0.24);
         }
 
-        /* Kartu 2: Gradasi Indigo / Ungu Lembut Elegan */
         .admin-action-card.card-theme-indigo {
             background: linear-gradient(135deg, #ffffff 0%, #eef2ff 60%, #e0e7ff 100%);
             border: 1px solid #c7d2fe;
@@ -572,7 +668,7 @@
             }
         }
 
-        /* --- STYLING TOOLBAR JADWAL BULANAN (ELEGAN & PROFESIONAL) --- */
+        /* --- STYLING TOOLBAR JADWAL BULANAN --- */
         .jadwal-toolbar {
             display: flex;
             align-items: center;
@@ -769,10 +865,17 @@
             }
         }
 
-        .clock-box { background: #eff6ff; padding: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #1d4ed8; border-bottom: 1px solid #dbeafe; }
-        .wifi-info-box { background: #f0fdf4; color: #15803d; padding: 8px; font-size: 13px; font-weight: 600; text-align: center; border-bottom: 1px solid #dcfce7; }
+        .clock-box { 
+            background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%); 
+            padding: 10px 14px; 
+            text-align: center; 
+            font-size: 13.5px; 
+            font-weight: 700; 
+            color: #1d4ed8; 
+            border-bottom: 1px solid #dbeafe; 
+        }
         .refresh-text-action {
-            color: #0b5329 !important;
+            color: #065f46 !important;
             font-weight: 700 !important;
             display: inline-flex;
             align-items: center;
@@ -781,22 +884,49 @@
         .refresh-icon-custom {
             width: 13px;
             height: 13px;
-            stroke: #0b5329;
+            stroke: #065f46;
             stroke-width: 2.5;
             vertical-align: middle;
         }
-        .instruction-sub { font-size: 13px; color: #475569; font-weight: 600; background: #f1f5f9; padding: 8px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .instruction-sub { 
+            font-size: 13px; 
+            color: #475569; 
+            font-weight: 600; 
+            background: #f8fafc; 
+            padding: 9px 12px; 
+            text-align: center; 
+            border-bottom: 1px solid #e2e8f0; 
+        }
 
-        .marquee-box { background: #fffbeb; color: #b45309; padding: 8px 12px; font-size: 12px; font-weight: 700; border-top: 1px solid #fde68a; border-bottom: 1px solid #fde68a; }
+        .marquee-box { 
+            background: #fffbeb; 
+            color: #b45309; 
+            padding: 8px 12px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            border-bottom: 1px solid #fde68a; 
+        }
 
-        .scanner-wrapper { padding: 15px; text-align: center; }
-        #reader { width: 100% !important; border: none !important; border-radius: 12px; overflow: hidden; background: #000; }
-        
+        .scanner-wrapper { 
+            padding: 16px; 
+            text-align: center; 
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        #reader { 
+            width: 100% !important; 
+            border: 1px solid #cbd5e1 !important; 
+            border-radius: 14px; 
+            overflow: hidden; 
+            background: #0f172a; 
+            box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.15);
+        }
+
+        /* --- FULL SCREEN OVERLAY TANPA FOTO KANTOR --- */
         #fullScreenOverlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('kantor.jpg') no-repeat center center fixed !important;
-            background-size: cover !important;
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.88) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             display: none; flex-direction: column; align-items: center; justify-content: center;
             z-index: 99999; padding: 25px; text-align: center; transition: background 0.4s ease;
         }
@@ -804,27 +934,28 @@
         #fullScreenOverlay.theme-pulang, 
         #fullScreenOverlay.theme-loading, 
         #fullScreenOverlay.error-bg { 
-            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('kantor.jpg') no-repeat center center fixed !important;
-            background-size: cover !important;
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.88) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .overlay-card {
             background: #ffffff; width: 100%; max-width: 400px; padding: 30px 20px; border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center;
             animation: scaleUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .overlay-icon { font-size: 56px; margin-bottom: 10px; animation: bounceIcon 0.6s infinite alternate; }
         .overlay-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; text-transform: uppercase; }
-        .overlay-name { font-size: 20px; font-weight: 700; color: #2563eb; margin: 6px 0; background: #f8fafc; padding: 6px 16px; border-radius: 30px; border: 1px solid #e2e8f0; width: 100%; }
+        .overlay-name { font-size: 20px; font-weight: 700; color: #2563eb; margin: 6px 0; background: #eff6ff; padding: 6px 16px; border-radius: 30px; border: 1px solid #bfdbfe; width: 100%; }
         .overlay-time { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 4px; }
         .overlay-wifi { font-size: 12px; color: #64748b; margin-bottom: 15px; font-weight: 500; }
-        .overlay-msg-box { background: #f1f5f9; padding: 10px 14px; border-radius: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
+        .overlay-msg-box { background: #f8fafc; padding: 10px 14px; border-radius: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
         .waving-hand { display: inline-block; animation: wave 1.2s infinite; transform-origin: 70% 70%; font-size: 18px; }
 
         #imageModal {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85);
-            display: none; align-items: center; justify-content: center; z-index: 999999; padding: 20px; backdrop-filter: blur(5px);
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.88);
+            display: none; align-items: center; justify-content: center; z-index: 999999; padding: 20px; backdrop-filter: blur(8px);
         }
         #modalImg { max-width: 90%; max-height: 85vh; border-radius: 16px; border: 3px solid #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
@@ -850,8 +981,8 @@
         #privasiModal {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -869,14 +1000,14 @@
             position: relative;
         }
 
+        /* --- MODAL SELFIE TANPA FOTO KANTOR --- */
         #selfieModal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('kantor.jpg') no-repeat center center fixed;
-            background-size: cover;
+            background: #0f172a;
             display: none;
             flex-direction: column;
             align-items: center;
@@ -896,7 +1027,7 @@
             height: 100vh;
             object-fit: cover;
             z-index: 1;
-            background: #000;
+            background: #0f172a;
         }
 
         .selfie-guide-overlay {
@@ -906,11 +1037,11 @@
             transform: translate(-50%, -55%);
             width: 240px;
             height: 320px;
-            border: 3px dashed rgba(56, 189, 248, 0.7);
+            border: 3px dashed rgba(56, 189, 248, 0.75);
             border-radius: 50% / 40%;
             z-index: 2;
             pointer-events: none;
-            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.55);
         }
 
         .selfie-header, .selfie-footer {
@@ -918,11 +1049,11 @@
             z-index: 3;
             width: 100%;
             max-width: 400px;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(15, 23, 42, 0.82);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
         }
 
         .selfie-header {
@@ -956,7 +1087,7 @@
         }
 
         .btn-capture:hover {
-            background: linear-gradient(135deg, #1d4ed8 100%, #1e40af 100%);
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
             transform: translateY(-2px);
         }
 
@@ -964,15 +1095,15 @@
         @keyframes wave { 0% { transform: rotate(0deg); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-8deg); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(0deg); } }
         @keyframes scaleUp { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-        .search-box-wrapper { padding: 12px 15px; background: #ffffff; border-bottom: none !important; }
+        .search-box-wrapper { padding: 12px 15px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
         .search-input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; transition: 0.2s; background: #ffffff; }
         .search-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
 
-        .rekap-wrapper { padding: 0 !important; margin: 0 !important; overflow: auto; max-height: 75vh; position: relative; width: 100%; border: none !important; background: #1e293b !important; }
-        
+        .rekap-wrapper { padding: 0 !important; margin: 0 !important; overflow: auto; max-height: 75vh; position: relative; width: 100%; border: none !important; background: #f8fafc !important; }
+
         table.rekap-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; white-space: nowrap; margin: 0 !important; border: none !important; }
         table.rekap-table th, table.rekap-table td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 8px 12px; text-align: center; background: #ffffff; vertical-align: middle; }
-        
+
         table.rekap-table th { background: #1e293b !important; color: #ffffff !important; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; border-right: 1px solid #334155 !important; border-bottom: 1px solid #334155 !important; }
 
         /* --- KOMPAKSI KHUSUS TABEL JADWAL BULANAN (#tabelJadwal) --- */
@@ -1114,9 +1245,9 @@
 </head>
 <body>
 
-<div id="imageModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); align-items: center; justify-content: center;" onclick="closeImageModal()">
+<div id="imageModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.88); align-items: center; justify-content: center;" onclick="closeImageModal()">
     <div style="position: relative; max-width: 90%; max-height: 90%; text-align: center;" onclick="event.stopPropagation()">
-        <span onclick="closeImageModal()" style="position: absolute; top: -40px; right: 0; color: #fff; font-size: 35px; font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</span>
+        <span onclick="closeImageModal()" style="position: absolute; top: -40px; right: 0; color: #fff; font-size: 35px; font-weight: bold; cursor: pointer; background: rgba(15, 23, 42, 0.75); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</span>
         <div id="modalCaption" style="color: #f8fafc; font-size: 13px; font-weight: 700; margin-bottom: 10px; background: rgba(15, 23, 42, 0.85); padding: 6px 14px; border-radius: 999px; display: inline-block; border: 1px solid #334155;"></div>
         <br>
         <img id="modalImg" src="" style="max-width: 100%; max-height: 80vh; border-radius: 12px; border: 3px solid #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.5);" alt="Foto Selfie Full">
@@ -1149,7 +1280,7 @@
         Dashboard
     </button>
 </div>
-    
+
 <div id="selfieModal">
     <video id="selfieVideo" autoplay playsinline></video>
     <div class="selfie-guide-overlay"></div>
@@ -1194,7 +1325,7 @@
             (Ketuk untuk refresh)
         </span>
     </div>
-    
+
     <div class="marquee-box">
         <marquee behavior="scroll" direction="left" scrollamount="5">
             📢 SELFI WAJAH ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.
@@ -1250,7 +1381,7 @@
         <img src="logo.png" alt="Logo MMBC" class="logo-img">
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1>LOG ABSEN HARI INI</h1>
-        <div id="liveClockLog" style="font-size: 12px; color: #64748b; font-weight: 600; margin-top: 4px;">Memuat waktu...</div>
+        <div id="liveClockLog" style="font-size: 12px; color: #cbd5e1; font-weight: 600; margin-top: 4px;">Memuat waktu...</div>
         <div id="statusPrivasiLogBadge" style="margin-top: 6px;"></div>
     </div>
     <div class="search-box-wrapper">
@@ -1267,23 +1398,27 @@
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1>KETENTUAN CUTI</h1>
     </div>
-    <div style="padding: 20px; font-size: 13px; color: #334155; line-height: 1.6; max-height: 75vh; overflow-y: auto;">
-        <h3 style="color: #2563eb; margin-bottom: 12px; font-size: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">📋 Peraturan Cuti MMBC Tour and Travel</h3>
-        
-        <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 10px;">
-            <li><b>a.</b> Konfirmasi Cuti <b>H-1</b> sebelum hari pelaksanaan.</li>
-            <li><b>b.</b> Cuti <b>urgent/mendesak</b> dapat dikondisikan dengan manajemen.</li>
-            <li><b>c.</b> Cuti Libur tanpa komfirmasi , Tidak memotong Cuti (Potong gaji), Batas konfirmasi sebelum jam masuk kerja 06:30 WIB.</li>
-            <li><b>d.</b> Jumlah potong Gaji adalah Floret Perhari,Tidak ada kali 2 atau 3 lagi ( Jumlah gaji pokok di bagi Gaji Harian ).</li>
-            <li><b>e.</b> Jika Cuti minus di akhir bulan, akan dikenakan pemotongan gaji.</li>
-            <li><b>f.</b> Cuti tidak dapat diberikan ke staf lain tidak dapat diperjual belikan.</li>
-            <li><b>g.</b> Satu hari maksimal jumlah cuti/libur hanya bisa 5 staff dalam satu kantor (berlaku Senin s/d Jumat).</li>
-            <li><b>h.</b> Tidak boleh cuti bersamaan dalam divisi/tim yang sama.</li>
-            <li><b>i.</b> Telat lebih dari 5 kali tidak mendapatkan bonus tahunan.</li>
-            <li><b>j.</b> Menabung libur maksimal 1 hari dalam satu bulan (kondisi normal).</li>
-            <li><b>k.</b> Waktu cuti berlaku dan harus dihabiskan sampai 30 September di tahun berjalan.</li>
-            <li><b>l.</b> Jika tidak konsisten, manajemen berhak meninjau ulang kebijakan cuti berikutnya.</li>
-        </ul>
+    <div class="peraturan-body">
+        <div class="peraturan-card-box">
+            <div class="peraturan-title-bar">
+                <span>📋 Peraturan Cuti MMBC Tour and Travel</span>
+            </div>
+
+            <ul class="peraturan-list">
+                <li><b class="poin-huruf">a.</b> Konfirmasi Cuti <b>H-1</b> sebelum hari pelaksanaan.</li>
+                <li><b class="poin-huruf">b.</b> Cuti <b>urgent/mendesak</b> dapat dikondisikan dengan manajemen.</li>
+                <li><b class="poin-huruf">c.</b> Cuti Libur tanpa komfirmasi , Tidak memotong Cuti (Potong gaji), Batas konfirmasi sebelum jam masuk kerja 06:30 WIB.</li>
+                <li><b class="poin-huruf">d.</b> Jumlah potong Gaji adalah Floret Perhari,Tidak ada kali 2 atau 3 lagi ( Jumlah gaji pokok di bagi Gaji Harian ).</li>
+                <li><b class="poin-huruf">e.</b> Jika Cuti minus di akhir bulan, akan dikenakan pemotongan gaji.</li>
+                <li><b class="poin-huruf">f.</b> Cuti tidak dapat diberikan ke staf lain tidak dapat diperjual belikan.</li>
+                <li><b class="poin-huruf">g.</b> Satu hari maksimal jumlah cuti/libur hanya bisa 5 staff dalam satu kantor (berlaku Senin s/d Jumat).</li>
+                <li><b class="poin-huruf">h.</b> Tidak boleh cuti bersamaan dalam divisi/tim yang sama.</li>
+                <li><b class="poin-huruf">i.</b> Telat lebih dari 5 kali tidak mendapatkan bonus tahunan.</li>
+                <li><b class="poin-huruf">j.</b> Menabung libur maksimal 1 hari dalam satu bulan (kondisi normal).</li>
+                <li><b class="poin-huruf">k.</b> Waktu cuti berlaku dan harus dihabiskan sampai 30 September di tahun berjalan.</li>
+                <li><b class="poin-huruf">l.</b> Jika tidak konsisten, manajemen berhak meninjau ulang kebijakan cuti berikutnya.</li>
+            </ul>
+        </div>
     </div>
 </div>
 
@@ -1293,7 +1428,7 @@
         <div class="logo-text">MMBC Tour & Travel</div>
         <h1>Dashboard</h1>
     </div>
-    
+
     <div id="authOverlay" class="login-wrapper">
         <div class="login-notice-box">
             <div class="notice-icon">
@@ -1309,7 +1444,7 @@
             <div class="input-group-custom">
                 <input type="text" id="adminUsernameInput" class="form-control-custom" placeholder="Username...">
             </div>
-            
+
             <div class="input-group-custom">
                 <input type="password" id="adminPassInput" class="form-control-custom" placeholder="Password..." style="padding-right: 45px;">
                 <span onclick="togglePasswordVisibilitas()" class="password-toggle-icon" title="Tampilkan/Sembunyikan Password">
@@ -1318,15 +1453,14 @@
             </div>
 
             <button id="btnLoginAdmin" onclick="cekPasswordAdmin()" class="btn-login-custom">Masuk ke Dashboard</button>
-            
+
             <div id="authError" style="color: #dc2626; font-size: 12px; margin-top: 8px; display: none; text-align: center;">
                 ❌ Password salah!
             </div>
         </div>
     </div>
-    
+
     <div id="adminContentBody" style="display: none;">
-        <!-- Top Profile Bar -->
         <div class="admin-topbar">
             <div class="admin-profile-group">
                 <div class="admin-avatar-circle" id="adminAvatarInitial">A</div>
@@ -1342,7 +1476,6 @@
             </button>
         </div>
 
-        <!-- Body Cards -->
         <div class="admin-body-grid">
             <div>
                 <div class="admin-section-label">
@@ -1382,7 +1515,6 @@
                 </div>
             </div>
 
-            <!-- Panel Pengaturan Wi-Fi (Khusus Admin Staff) -->
             <div id="kotakUpdateIpWifi" class="admin-wifi-panel" style="display: none;">
                 <div class="wifi-panel-header">
                     <div class="wifi-title-row">
@@ -1539,7 +1671,6 @@
 
     renderDropdownBulanJadwal(null, bulanJadwalTerpilih);
 
-    // Hanya 4 user ini yang berhak sebagai Admin Khusus Staff (bisa lihat foto selfie & update IP Wi-Fi)
     const DAFTAR_ADMIN_KHUSUS_STAFF = [
         "rifai", "ahmad rifai alhapid",
         "andri", "andri irawan",
@@ -1673,7 +1804,7 @@
     function switchTab(tabName, btn) {
         document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        
+
         if(tabName === 'scanner') {
             document.getElementById('tab-scanner').classList.add('active');
         } else if(tabName === 'rekap') {
@@ -1705,7 +1836,7 @@
         let inputVal = document.getElementById("adminPassInput").value.trim();
         let errorEl = document.getElementById("authError");
         let btnLogin = document.getElementById("btnLoginAdmin");
-        
+
         if (!inputUser || !inputVal) {
             errorEl.style.display = "block";
             errorEl.innerText = "Username dan Password tidak boleh kosong!";
@@ -1721,7 +1852,7 @@
                 method: "POST",
                 body: JSON.stringify({ action: "login", username: inputUser, password: inputVal })
             });
-            
+
             let textData = await response.text();
             let res;
             try {
@@ -1767,7 +1898,7 @@
 
     function terapkanTampilanAdmin(namaLengkap, username) {
         window.adminLoginNama = username;
-        
+
         let elSalam = document.getElementById("salamNamaAdmin");
         if (elSalam) {
             elSalam.innerText = namaLengkap;
@@ -1788,7 +1919,7 @@
 
         document.getElementById("authOverlay").style.display = "none";
         document.getElementById("adminContentBody").style.display = "block";
-        
+
         const kotakUpdateIp = document.getElementById("kotakUpdateIpWifi");
         if (isKhusus) {
             if (kotakUpdateIp) kotakUpdateIp.style.display = "block";
@@ -1806,7 +1937,7 @@
         localStorage.removeItem("adminNama");
         localStorage.removeItem("adminUsername");
         window.cacheJadwalBulanan = {};
-        
+
         document.getElementById("authOverlay").style.display = "block";
         document.getElementById("adminContentBody").style.display = "none";
         document.getElementById("adminPassInput").value = "";
@@ -1852,7 +1983,7 @@
 
         let msg = document.getElementById("statusMsgAdmin");
         let btnUpdate = event.currentTarget || event.target;
-        
+
         btnUpdate.disabled = true;
         btnUpdate.style.opacity = "0.6";
 
@@ -1902,7 +2033,7 @@
 
         let html = '<table class="rekap-table" id="tabelJadwal">';
         let counterNo = 1;
-        
+
         rows.forEach((row, rowIndex) => {
             if(rowIndex === 0 && (!row[1] || row[1] === "")) return;
 
@@ -1924,7 +2055,7 @@
                 let tag = 'td';
                 let namaStaffCell = textKolomB;
                 let nomorUrut = '';
-                
+
                 if (namaStaffCell !== '' && counterNo <= 45 && !isBarisKhusus) {
                     nomorUrut = counterNo;
                     counterNo++;
@@ -1939,14 +2070,14 @@
                 if (colIndex === row.length - 1) return;
                 let tag = rowIndex === 0 || rowIndex === 1 ? 'th' : 'td';
                 let cellText = cell !== null ? String(cell).trim() : '';
-                
+
                 if (rowIndex === 0 && colIndex === 1) {
                     cellText = '<div style="display: flex; align-items: center; justify-content: center; height: 100%;">Nama</div>';
                 }
                 if (rowIndex === 1 && colIndex === 1) {
                     cellText = "";
                 }
-                    
+
                 if (tag === 'td' && colIndex === 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
                     cellText = `<span class="badge-nama-kapsul">${cellText}</span>`;
                 }
@@ -1961,7 +2092,7 @@
                 if (tag === 'td' && colIndex > 1 && cellText !== '' && !isBarisKhusus && !isBarisKosong) {
                     let upperVal = String(cellText).toUpperCase();
                     let badgeClass = 'badge-shift ';
-                    
+
                     const isJmlOn = colIndex === row.length - 2;
                     const isUangMakan = colIndex === row.length - 1;
 
@@ -1989,7 +2120,7 @@
 
                 let isTotalOnlineRow = textKolomB.includes("Total Staff yang Online");
                 let styleBg = isBarisKhusus ? 'style="background-color: #f1f5f9 !important; font-weight: bold;"' : (isBarisKosong ? 'style="padding: 0; height: 4px; font-size: 0px; background-color: #e2e8f0 !important;"' : '');
-                
+
                 if (isTotalOnlineRow && colIndex > 2 && cellText !== '') {
                     cellText = `<span class="badge-shift shift-s1" style="font-weight: bold;">${cellText}</span>`;
                 }
@@ -2060,7 +2191,7 @@
             container.innerHTML = renderHtmlWajibLogin("Log Absensi");
             return;
         }
-        container.innerHTML = "Memuat log absensi hari ini...";
+        container.innerHTML = "<div style='text-align:center; padding:25px; color:#64748b;'>Memuat log absensi hari ini...</div>";
 
         fetch(API, {
             method: "POST",
@@ -2079,7 +2210,7 @@
 
             let totalData = rows.length - 1;
             let html = '<table class="rekap-table" id="tabelLog">';
-            
+
             rows.forEach((row, rowIndex) => {
                 html += '<tr>';
                 if (rowIndex === 0) {
@@ -2102,7 +2233,7 @@
                     if (tag === 'td') {
                         if (colIndex === 2 && cellText !== "") {
                             cellText = `<span class="badge-nama-kapsul" style="display:block; text-align:center;">${cellText}</span>`;
-                            
+
                             let tanggalAsli = row[0] !== null ? String(row[0]).trim() : '';
                             cellText += `</td><td><span class="badge-shift" style="background:#f1f5f9; color:#334155; font-weight:600;">${tanggalAsli}</span>`;
                         }
@@ -2163,7 +2294,7 @@
                 container.innerHTML = "<div style='text-align:center; padding:20px; color:#475569;'>⚠️ Mencoba memuat ulang log otomatis...</div>";
                 setTimeout(() => loadLogHariIni(retries - 1), 2000);
             } else {
-                container.innerHTML = "❌ Terjadi kesalahan koneksi ke server."; 
+                container.innerHTML = "<div style='text-align:center; padding:20px; color:#dc2626;'>❌ Terjadi kesalahan koneksi ke server.</div>"; 
             }
         });
     }
@@ -2176,7 +2307,7 @@
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImg');
         const modalCap = document.getElementById('modalCaption');
-        
+
         if (!fileIdOrUrl) return;
 
         let fileId = String(fileIdOrUrl).trim();
@@ -2271,7 +2402,7 @@
             }
 
             let html = '<table class="rekap-table" id="tabelLog">';
-            
+
             rows.forEach((row, rowIndex) => {
                 html += '<tr>';
                 if (rowIndex === 0) {
@@ -2291,7 +2422,7 @@
                     if (tag === 'td') {
                         if (colIndex === 2 && cellText !== "") {
                             cellText = `<span class="badge-nama-kapsul" style="display:block; text-align:center;">${cellText}</span>`;
-                            
+
                             let tanggalAsli = row[0] !== null ? String(row[0]).trim() : '';
                             cellText += `</td><td><span class="badge-shift" style="background:#f1f5f9; color:#334155; font-weight:600;">${tanggalAsli}</span>`;
                         }
@@ -2392,14 +2523,14 @@
         if (isCheckingWifi) return;
         isCheckingWifi = true;
         wifiTextEl.innerText = "Mendeteksi jaringan...";
-        
+
         try {
             let controller = new AbortController();
             let timeoutId = setTimeout(() => controller.abort(), 1000); 
-            
+
             let res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
             clearTimeout(timeoutId);
-            
+
             let data = await res.json();
             userIP = data.ip;
 
@@ -2410,7 +2541,7 @@
                 body: JSON.stringify({ action: "getWifiInfo", ip: userIP }) 
             });
             let wifiJson = await wifiRes.json();
-            
+
             let namaJaringanFinal = (wifiJson && wifiJson.wifi) ? wifiJson.wifi : userIP;
             wifiTextEl.innerText = namaJaringanFinal;
 
@@ -2511,7 +2642,7 @@
     function ambilFotoDanKirim() {
         const video = document.getElementById("selfieVideo");
         const canvas = document.createElement("canvas");
-        
+
         if (video.videoWidth === 0 || video.videoHeight === 0) {
             alert("Kamera sedang bersiap, silakan coba ketuk tombol ambil foto sekali lagi.");
             return;
@@ -2521,13 +2652,13 @@
         canvas.width = targetWidth;
         canvas.height = Math.floor(video.videoHeight * (targetWidth / video.videoWidth));
         const ctx = canvas.getContext("2d");
-        
+
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
         const nowWib = new Date();
         const hariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
         const tglStr = hariArr[nowWib.getDay()] + ", " + nowWib.getDate() + " " + namaBulanArr[nowWib.getMonth()] + " " + nowWib.getFullYear() + " | " + nowWib.toLocaleTimeString("id-ID");
-        
+
         const hBox = Math.floor(canvas.height * 0.22);
         ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
         ctx.fillRect(0, canvas.height - hBox, canvas.width, hBox);
@@ -2622,7 +2753,7 @@
 
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                
+
                 function playTone(freq, startTime, duration) {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -2630,10 +2761,10 @@
                     gain.connect(ctx.destination);
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
-                    
+
                     gain.gain.setValueAtTime(0.15, ctx.currentTime + startTime);
                     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
-                    
+
                     osc.start(ctx.currentTime + startTime);
                     osc.stop(ctx.currentTime + startTime + duration);
                 }
@@ -2677,7 +2808,7 @@
 
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            
+
             function playErrorTone(freq, startTime, duration) {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -2685,10 +2816,10 @@
                 gain.connect(ctx.destination);
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
-                
+
                 gain.gain.setValueAtTime(0.15, ctx.currentTime + startTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
-                
+
                 osc.start(ctx.currentTime + startTime);
                 osc.stop(ctx.currentTime + startTime + duration);
             }
@@ -2732,10 +2863,10 @@
                 (decodedText) => {
                     let currentTime = new Date().getTime();
                     if (sedangProses || (currentTime - lastScanTime < 20000)) return; 
-                    
+
                     sedangProses = true;
                     lastScanTime = currentTime;
-                    
+
                     qr.stop().then(() => {
                         jalankanProsesAbsen(decodedText);
                     }).catch(err => {
@@ -2782,7 +2913,7 @@
                 filterTabelJadwal();
             }
         }
-        
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
         updateBodyScannerClass();
     }
@@ -2812,10 +2943,10 @@
                     (decodedText) => {
                         let currentTime = new Date().getTime();
                         if (sedangProses || (currentTime - lastScanTime < 20000)) return; 
-                        
+
                         sedangProses = true;
                         lastScanTime = currentTime;
-                        
+
                         qr.stop().then(() => {
                             jalankanProsesAbsen(decodedText);
                         }).catch(err => {
