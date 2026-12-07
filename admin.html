@@ -4,35 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Update IP Wi-Fi Kantor</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #333; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body, button, input, select { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%); color: #333; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
         
-        .container { width: 100%; max-width: 420px; background: #ffffff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); overflow: hidden; padding: 25px; text-align: center; }
+        .container { width: 100%; max-width: 420px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 20px 45px -10px rgba(2, 6, 23, 0.55); overflow: hidden; padding: 25px; text-align: center; }
         
         .header-brand { margin-bottom: 20px; }
-        .logo-text { font-size: 13px; font-weight: 700; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
-        h1 { font-size: 18px; color: #1e293b; font-weight: 700; }
+        .logo-text { font-size: 12px; font-weight: 700; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+        h1 { font-size: 18px; color: #0f172a; font-weight: 800; }
 
-        .ip-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; color: #475569; }
-        .ip-box b { color: #1e293b; font-size: 16px; display: block; margin-top: 5px; margin-bottom: 2px;}
+        .ip-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 13px; color: #475569; }
+        .ip-box b { color: #0f172a; font-size: 16px; display: block; margin-top: 5px; margin-bottom: 2px; }
         
-        .input-field { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; transition: border-color 0.3s; }
-        .input-field:focus { border-color: #2563eb; }
+        .input-field { width: 100%; padding: 10px 12px; margin-top: 5px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; transition: border-color 0.2s; background: #ffffff; color: #0f172a; }
+        .input-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
 
         .info-text { font-size: 12px; color: #64748b; margin-bottom: 15px; line-height: 1.5; }
 
-        .btn-update { width: 100%; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
-        .btn-update:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-update { width: 100%; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35); }
+        .btn-update:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); transform: translateY(-1px); }
 
         #statusMsg { margin-top: 15px; font-size: 13px; font-weight: 600; }
         .success { color: #059669; }
         .error { color: #dc2626; }
 
-        #authOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; }
-        .auth-card { background: #ffffff; width: 100%; max-width: 360px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); text-align: center; }
-        .auth-card h2 { font-size: 16px; color: #1e293b; margin-bottom: 15px; }
-        .btn-login { width: 100%; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        #authOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; }
+        .auth-card { background: #ffffff; width: 100%; max-width: 360px; padding: 25px; border-radius: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.4); text-align: center; }
+        .auth-card h2 { font-size: 16px; color: #0f172a; margin-bottom: 15px; font-weight: 800; }
+        .btn-login { width: 100%; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 15px; }
         #authError { color: #dc2626; font-size: 12px; margin-top: 10px; display: none; }
     </style>
 </head>
@@ -57,13 +59,14 @@
         <div class="ip-box">
             🌐 Jaringan Wi-Fi Terdeteksi:<br>
             <b id="wifiName" style="color: #2563eb;">Mendeteksi...</b>
-            <span id="currentIp" style="font-size: 13px; color: #64748b; font-weight: bold;">Mencari IP...</span>
+            <span id="currentIp" style="font-size: 13px; color: #64748b; font-weight: 700;">Mencari IP...</span>
             
             <div style="margin-top: 18px; text-align: left; padding-top: 15px; border-top: 1px dashed #cbd5e1;">
-                <label style="font-size: 12px; color: #64748b; font-weight: bold;">Pilih Wi-Fi yang akan diperbarui:</label>
+                <label for="targetWifi" style="font-size: 12px; color: #64748b; font-weight: 700;">Pilih Wi-Fi yang akan diperbarui:</label>
                 <select id="targetWifi" class="input-field">
                     <option value="basecamp">Basecamp MMBC</option>
                     <option value="megavision">Megavision</option>
+                    <option value="mmbc digital">MMBC DIGITAL</option>
                 </select>
             </div>
         </div>
