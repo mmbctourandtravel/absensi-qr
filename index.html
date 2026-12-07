@@ -31,12 +31,13 @@
         .logo-text { font-size: 11px; font-weight: 700; color: #93c5fd; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 2px; }
         h1 { font-size: 17px; color: #f8fafc; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
 
-        /* Scanner & Info Bar (Disamakan dengan warna Silakan scan QR Code untuk absensi) */
+        /* Scanner & Info Bar */
         .clock-box { background: #f8fafc; padding: 10px 14px; text-align: center; font-size: 13.5px; font-weight: 700; color: #334155; border-bottom: 1px solid #e2e8f0; }
-        .wifi-info-box { background: #f8fafc; color: #334155; padding: 10px 16px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-        .wifi-info-box * { pointer-events: none; }
-        .refresh-text-action { color: #334155; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-        .marquee-box { background: #f8fafc; color: #334155; padding: 8px 12px; font-size: 12px; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+        .wifi-info-box { background: #f8fafc; color: #334155; padding: 9px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .btn-refresh-wifi { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(37,99,235,0.28); transition: 0.18s; white-space: nowrap; }
+        .btn-refresh-wifi:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+        .btn-refresh-wifi:active { transform: scale(0.95); }
+        .marquee-box { background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 50%, #eff6ff 100%); color: #1d4ed8; padding: 8px 12px; font-size: 12px; font-weight: 700; border-bottom: 1px solid #bfdbfe; }
         .instruction-sub { font-size: 13px; color: #475569; font-weight: 600; background: #f8fafc; padding: 9px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; }
         .scanner-wrapper { padding: 16px; text-align: center; background: linear-gradient(180deg, #f8fafc, #f1f5f9); }
         #reader { width: 100% !important; border: 1px solid #cbd5e1 !important; border-radius: 14px; overflow: hidden; background: #0f172a; box-shadow: 0 8px 20px -4px rgba(15,23,42,0.15); }
@@ -92,7 +93,7 @@
         .card-text-desc { font-size: 11.5px; color: #475569; line-height: 1.38; }
         .card-chevron { color: #64748b; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.75); border: 1px solid rgba(148,163,184,0.25); }
 
-        /* Wi-Fi Admin Panel (Disamakan dengan background Log Absen & Jadwal Bulanan) */
+        /* Wi-Fi Admin Panel */
         .admin-wifi-panel { background: linear-gradient(135deg, #fff 0%, #eff6ff 60%, #dbeafe 100%); border: 1px solid #bfdbfe; border-radius: 16px; padding: 16px 18px; text-align: left; box-shadow: 0 6px 16px -4px rgba(37,99,235,0.14); }
         .wifi-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 13px; margin-bottom: 13px; border-bottom: 1px solid #bfdbfe; flex-wrap: wrap; }
         .wifi-title-row { display: flex; align-items: center; gap: 10px; }
@@ -258,15 +259,15 @@
         <h1>ABSENSI QR</h1>
     </div>
     <div class="clock-box"><span id="tanggal">Memuat...</span> | <span id="jam">00:00:00</span></div>
-    <div class="wifi-info-box" onclick="deteksiIPDanWifi(true)" title="Ketuk untuk refresh jaringan">
+    <div class="wifi-info-box">
         <span>📡 Jaringan: <b id="namaWifiText">Mendeteksi wifi kantor...</b></span>
-        <span class="refresh-text-action">
+        <button type="button" class="btn-refresh-wifi" onclick="deteksiIPDanWifi(true)" title="Refresh Jaringan">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            (Ketuk untuk refresh)
-        </span>
+            Refresh Wi-Fi
+        </button>
     </div>
     <div class="marquee-box">
-        <marquee scrollamount="5">📢 SELFI WAJAH ✅ SELFI ATAP PLAFON 🧟 ❌  || PASTIKAN SELFI WAJAH UNTUK VALIDASI ABSENSI QR 😊.</marquee>
+        <marquee scrollamount="5">📢 Selfi Wajah Yes ✅ Selfi Atap Plafon No 🧟 ❌  || Pastikan Selfi Absensi QR dengan Wajah sebagai validasi Absen Staff.</marquee>
     </div>
     <div class="instruction-sub">💡 Silakan scan QR Code untuk absensi</div>
     <div class="scanner-wrapper"><div id="reader"></div></div>
