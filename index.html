@@ -133,16 +133,59 @@
             .month-select-wrapper { flex: 1; min-width: 0; }
         }
 
-        /* Overlays & Modals */
+        /* Overlays & Modals + Animasi Karakter Toa */
         #fullScreenOverlay, #imageModal, #privasiModal { position: fixed; inset: 0; background: rgba(15,23,42,0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 20px; text-align: center; }
         #imageModal, #privasiModal { z-index: 999999; }
-        .overlay-card, .privasi-card { background: #fff; width: 100%; max-width: 390px; padding: 28px 20px; border-radius: 22px; border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; position: relative; animation: scaleUp 0.3s ease; }
-        .overlay-icon { font-size: 54px; margin-bottom: 10px; animation: bounceIcon 0.6s infinite alternate; }
-        .overlay-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; text-transform: uppercase; }
-        .overlay-name { font-size: 19px; font-weight: 700; color: #2563eb; margin: 6px 0; background: #eff6ff; padding: 6px 16px; border-radius: 30px; border: 1px solid #bfdbfe; width: 100%; }
-        .overlay-time { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 4px; }
-        .overlay-wifi { font-size: 12px; color: #64748b; margin-bottom: 15px; }
+        .overlay-card, .privasi-card { background: #fff; width: 100%; max-width: 390px; padding: 24px 20px 20px; border-radius: 22px; border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; position: relative; animation: scaleUp 0.3s ease; overflow: hidden; }
+        .overlay-card.is-masuk { border-top: 5px solid #16a34a; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 38%); }
+        .overlay-card.is-pulang { border-top: 5px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 38%); }
+        .overlay-card.is-error { border-top: 5px solid #dc2626; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 38%); }
+
+        .overlay-anim-stage { width: 132px; height: 118px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; position: relative; }
+        .overlay-emoji-fallback { font-size: 54px; animation: bounceIcon 0.6s infinite alternate; }
+
+        /* Animasi SVG Karakter Pembawa Toa */
+        .toa-scene { width: 132px; height: 118px; overflow: visible; }
+        .toa-character { transform-origin: 52px 102px; animation: megaphoneBob 0.9s ease-in-out infinite alternate; }
+        .toa-arm-wave { transform-origin: 73px 68px; animation: armGreet 0.7s ease-in-out infinite alternate; }
+        .toa-wave-1 { opacity: 0; transform-origin: 26px 53px; animation: soundRing 1.2s ease-out infinite; }
+        .toa-wave-2 { opacity: 0; transform-origin: 26px 53px; animation: soundRing 1.2s ease-out 0.35s infinite; }
+        .toa-wave-3 { opacity: 0; transform-origin: 26px 53px; animation: soundRing 1.2s ease-out 0.7s infinite; }
+        .toa-badge-pop { transform-origin: 102px 26px; animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .toa-sparkle { animation: sparklePulse 1.1s ease-in-out infinite alternate; }
+
+        @keyframes megaphoneBob {
+            0% { transform: translateY(0px) rotate(-1.5deg); }
+            100% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes armGreet {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(12deg); }
+        }
+        @keyframes soundRing {
+            0% { opacity: 0.95; transform: scale(0.75); }
+            100% { opacity: 0; transform: scale(1.38); }
+        }
+        @keyframes badgePop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes sparklePulse {
+            0% { opacity: 0.35; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .overlay-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .overlay-name { font-size: 18.5px; font-weight: 700; color: #1d4ed8; margin: 4px 0 8px; background: #eff6ff; padding: 7px 16px; border-radius: 30px; border: 1px solid #bfdbfe; width: 100%; }
+        .overlay-time { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 3px; }
+        .overlay-wifi { font-size: 12px; color: #64748b; margin-bottom: 12px; }
         .overlay-msg-box { background: #f8fafc; padding: 10px 14px; border-radius: 12px; width: 100%; font-size: 13px; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
+        .btn-close-overlay { margin-top: 12px; width: 100%; padding: 10px 16px; border-radius: 11px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.18s; }
+        .btn-close-overlay:hover { background: #e2e8f0; }
+        .overlay-progress-wrap { position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: #e2e8f0; }
+        .overlay-progress-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #2563eb); transform-origin: left; }
+        @keyframes shrinkBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
         .waving-hand { display: inline-block; animation: wave 1.2s infinite; transform-origin: 70% 70%; font-size: 18px; }
         #modalImg { max-width: 100%; max-height: 80vh; border-radius: 14px; border: 3px solid #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
 
@@ -242,13 +285,19 @@
 </div>
 
 <div id="fullScreenOverlay">
-    <div class="overlay-card">
-        <div class="overlay-icon" id="overlayIcon">✅</div>
+    <div class="overlay-card" id="overlayCard">
+        <div class="overlay-anim-stage" id="overlayVisualBox">
+            <div class="overlay-emoji-fallback" id="overlayIcon">✅</div>
+        </div>
         <div class="overlay-title" id="overlayTitle">Absen Berhasil</div>
         <div class="overlay-name" id="overlayName">Nama Staff</div>
         <div class="overlay-time" id="overlayTime"></div>
         <div class="overlay-wifi" id="overlayWifi"></div>
         <div class="overlay-msg-box"><span id="overlayMsg">Pesan mutiara...</span></div>
+        <button type="button" id="btnCloseOverlay" class="btn-close-overlay" onclick="tutupOverlaySekarang()" style="display:none;">Tutup</button>
+        <div class="overlay-progress-wrap" id="overlayProgressWrap" style="display:none;">
+            <div class="overlay-progress-bar" id="overlayProgressBar"></div>
+        </div>
     </div>
 </div>
 
@@ -468,7 +517,7 @@ let bulanJadwalTerpilih = bulanBerjalan;
 window.cacheJadwalBulanan = {};
 window.daftarBulanServer = null;
 
-let qr = null, sedangProses = false, lastScanTime = 0, streamSelfie = null, activeStaffId = "", userIP = "", isCheckingWifi = false, pendingTargetTab = null, searchTimeout = null;
+let qr = null, sedangProses = false, lastScanTime = 0, streamSelfie = null, activeStaffId = "", userIP = "", isCheckingWifi = false, pendingTargetTab = null, searchTimeout = null, overlayTimer = null;
 
 // --- HELPER AUTH & PROFIL ---
 const isUserLoggedIn = () => localStorage.getItem("adminLoggedIn") === "true" && Boolean(localStorage.getItem("adminUsername"));
@@ -931,13 +980,116 @@ async function deteksiIPDanWifi(manual = false) {
     finally { isCheckingWifi = false; }
 }
 
-function tampilkanOverlay(icon, title, name, msg, time = "", wifi = "") {
-    document.getElementById("overlayIcon").innerText = icon;
+// Animasi SVG Karakter Pembawa Toa untuk Absensi Masuk Berhasil
+function getSvgKarakterToa() {
+    return `
+    <svg class="toa-scene" viewBox="0 0 130 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Latar Lingkaran Lembut -->
+        <circle cx="65" cy="60" r="48" fill="#DCFCE7"/>
+        <circle cx="65" cy="60" r="39" fill="#BBF7D0" opacity="0.65"/>
+
+        <!-- Sparkles Bintang -->
+        <path class="toa-sparkle" d="M22 24L24 29L29 31L24 33L22 38L20 33L15 31L20 29L22 24Z" fill="#22C55E"/>
+        <circle class="toa-sparkle" cx="108" cy="76" r="3.5" fill="#F59E0B"/>
+        <circle class="toa-sparkle" cx="24" cy="84" r="2.8" fill="#3B82F6"/>
+
+        <!-- Gelombang Suara dari Toa -->
+        <path class="toa-wave-1" d="M24 44C19 48 19 58 24 62" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+        <path class="toa-wave-2" d="M18 39C11 46 11 60 18 67" stroke="#22C55E" stroke-width="2.8" stroke-linecap="round"/>
+        <path class="toa-wave-3" d="M12 34C3 44 3 62 12 72" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- Karakter Petugas Bawa Toa -->
+        <g class="toa-character">
+            <!-- Badan / Kemeja Oranye -->
+            <rect x="47" y="64" width="28" height="32" rx="10" fill="#F97316"/>
+            <path d="M56 64L61 72L66 64" fill="#FED7AA"/>
+            <!-- Celana -->
+            <path d="M51 92H71V104C71 106.2 69.2 108 67 108H63V98H59V108H55C52.8 108 51 106.2 51 104V92Z" fill="#1E3A8A"/>
+
+            <!-- Tangan Kanan Melambai -->
+            <g class="toa-arm-wave">
+                <path d="M74 68C82 65 86 58 88 50" stroke="#F97316" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="89" cy="48" r="4.5" fill="#FDBA74"/>
+            </g>
+
+            <!-- Kepala & Wajah Tersenyum -->
+            <circle cx="61" cy="47" r="14" fill="#FDBA74"/>
+            <!-- Topi -->
+            <path d="M47 44C47 35.5 53.3 30 61 30C68.7 30 75 35.5 75 44H47Z" fill="#1E293B"/>
+            <path d="M42 44H71C73 44 74 45.5 74 46.5H42C40.5 46.5 40 44 42 44Z" fill="#0F172A"/>
+            <!-- Mata & Senyum -->
+            <circle cx="56" cy="47" r="1.6" fill="#0F172A"/>
+            <circle cx="65" cy="47" r="1.6" fill="#0F172A"/>
+            <path d="M57 52.5C59 55 63 55 65 52.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+
+            <!-- Lengan Kiri & Megafon / Toa -->
+            <path d="M49 69L39 62" stroke="#EA580C" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="38" cy="61" r="4" fill="#FDBA74"/>
+            <!-- Gagang Toa -->
+            <rect x="35" y="57" width="4.5" height="9" rx="2" transform="rotate(-12 35 57)" fill="#334155"/>
+            <!-- Corong Toa Kuning -->
+            <path d="M42 50L26 43V63L42 56V50Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="26" cy="53" rx="3" ry="10" fill="#FEF08A" stroke="#D97706" stroke-width="1.5"/>
+            <rect x="41" y="49.5" width="5" height="7" rx="2" fill="#1E293B"/>
+        </g>
+
+        <!-- Badge Centang Sukses di Pojok Kanan Atas -->
+        <g class="toa-badge-pop">
+            <circle cx="102" cy="26" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+            <path d="M96 26.5L100 30.5L108.5 22" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+    </svg>`;
+}
+
+function tutupOverlaySekarang() {
+    if (overlayTimer) {
+        clearTimeout(overlayTimer);
+        overlayTimer = null;
+    }
+    document.getElementById("fullScreenOverlay").style.display = "none";
+    resetScannerKamera();
+}
+
+function tampilkanOverlay(icon, title, name, msg, time = "", wifi = "", mode = "default", autoCloseMs = 0) {
+    if (overlayTimer) {
+        clearTimeout(overlayTimer);
+        overlayTimer = null;
+    }
+
+    const card = document.getElementById("overlayCard");
+    const visualBox = document.getElementById("overlayVisualBox");
+    const btnClose = document.getElementById("btnCloseOverlay");
+    const progWrap = document.getElementById("overlayProgressWrap");
+    const progBar = document.getElementById("overlayProgressBar");
+
+    card.classList.remove("is-masuk", "is-pulang", "is-error");
+    if (mode === "masuk") {
+        card.classList.add("is-masuk");
+        visualBox.innerHTML = getSvgKarakterToa();
+    } else {
+        if (mode === "pulang") card.classList.add("is-pulang");
+        if (mode === "error") card.classList.add("is-error");
+        visualBox.innerHTML = `<div class="overlay-emoji-fallback">${icon}</div>`;
+    }
+
     document.getElementById("overlayTitle").innerText = title;
     document.getElementById("overlayName").innerText = name;
     document.getElementById("overlayTime").innerText = time;
     document.getElementById("overlayWifi").innerText = wifi;
     document.getElementById("overlayMsg").innerHTML = msg;
+
+    if (autoCloseMs > 0) {
+        btnClose.style.display = "block";
+        progWrap.style.display = "block";
+        progBar.style.animation = "none";
+        void progBar.offsetWidth;
+        progBar.style.animation = `shrinkBar ${autoCloseMs}ms linear forwards`;
+        overlayTimer = setTimeout(tutupOverlaySekarang, autoCloseMs);
+    } else {
+        btnClose.style.display = "none";
+        progWrap.style.display = "none";
+    }
+
     document.getElementById("fullScreenOverlay").style.display = "flex";
 }
 
@@ -1019,21 +1171,21 @@ function handleHasilAbsen(res) {
     if (!res.sukses) return tampilkanPesanError(res.pesan);
     const isPulang = res.tipe === "pulang";
     tampilkanOverlay(
-        isPulang ? "🏡" : "🏢",
+        isPulang ? "🏡" : "📢",
         isPulang ? "Absensi Pulang Berhasil" : "Absensi Masuk Berhasil",
         res.nama,
         isPulang ? `Hati-hati di jalan, selamat beristirahat! <span class="waving-hand">👋</span>` : `Selamat bekerja, semoga harinya menyenangkan! <span class="waving-hand">👋</span>`,
         "📅 " + formatWaktuWIB(),
-        "📡 Jaringan Wi-Fi: " + res.wifi
+        "📡 Jaringan Wi-Fi: " + res.wifi,
+        isPulang ? "pulang" : "masuk",
+        8000
     );
     putarSuaraNotif(true, isPulang ? "Absensi Pulang Berhasil" : "Absensi Masuk Berhasil");
-    setTimeout(() => { document.getElementById("fullScreenOverlay").style.display = "none"; resetScannerKamera(); }, 8000);
 }
 
 function tampilkanPesanError(pesan) {
-    tampilkanOverlay("⚠️", "Perhatian", "Gagal Absen", pesan);
+    tampilkanOverlay("⚠️", "Perhatian", "Gagal Absen", pesan, "", "", "error", 6000);
     putarSuaraNotif(false, "Absensi Gagal. " + pesan);
-    setTimeout(() => { document.getElementById("fullScreenOverlay").style.display = "none"; resetScannerKamera(); }, 6000);
 }
 
 function mulaiScannerQR() {
